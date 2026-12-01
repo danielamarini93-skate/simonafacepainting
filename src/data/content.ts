@@ -36,7 +36,7 @@ export const boroughs = [
   'Streatham', 'Tooting', 'Wimbledon', 'Richmond', 'Kingston upon Thames', 'Sutton', 'Bromley', 'Bexley', 'Ilford',
   'Romford', 'Orpington',
 ];
-export const towns = ['Walton-on-Thames', 'Twickenham', 'Harrow', 'Ealing', 'Enfield', 'Dartford', 'Sevenoaks', 'Essex', 'Surrey'];
+export const towns = ['Walton-on-Thames', 'Esher', 'Weybridge', 'Twickenham', 'Dartford', 'Sevenoaks'];
 
 export interface Faq { id: string; q: string; a: string[]; group: 'Booking' | 'On the day' | 'Safety & products'; }
 export const faqs: Faq[] = [

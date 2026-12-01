@@ -48,7 +48,7 @@ const year = new Date().getFullYear();
   </div>
   <div class="wrap areas">
     <p class="h">Face painter near you</p>
-    <ul>{areas.map((a) => <li><a href={`/face-painter-${a.slug}/`}>{a.name}</a></li>)}</ul>
+    <ul>{areas.filter((a) => !['Surrey', 'Essex'].includes(a.region) || a.county).sort((x, y) => x.name.localeCompare(y.name)).map((a) => <li><a href={`/face-painter-${a.slug}/`}>{a.name}</a></li>)}</ul>
   </div>
   <div class="wrap legal">
     <p>© {year} Simona's Face Painting. DBS checked & fully insured.</p>

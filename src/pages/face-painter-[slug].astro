@@ -6,6 +6,7 @@ import Reviews from '../components/Reviews.astro';
 import CtaBand from '../components/CtaBand.astro';
 import WhatsAppButton from '../components/WhatsAppButton.astro';
 import Icon from '../components/Icon.astro';
+import Logos from '../components/Logos.astro';
 import { areas, getArea, type Area } from '../data/areas';
 import { services } from '../data/services';
 import { pricing } from '../data/content';
@@ -24,10 +25,12 @@ const all = mix();
 const start = (index * 7) % all.length;
 const photos = [...all.slice(start), ...all.slice(0, start)].slice(0, 8);
 const near = a.nearby.map(getArea).filter(Boolean) as Area[];
+const outside = a.region === 'Surrey' || a.region === 'Essex';
 const list = (xs: string[]) => xs.slice(0, -1).join(', ') + ' and ' + xs[xs.length - 1];
 const faqs = [
-  { q: `Do you cover all of ${a.name}?`, a: [`Yes. We travel across ${a.name}, including ${list(a.neighbourhoods.slice(0, 6))}. ${a.name} is within our usual area, so normally there’s no extra travel fee.`] },
+  { q: `Do you cover all of ${a.name}?`, a: [`Yes. We travel across ${a.name}, including ${list(a.neighbourhoods.slice(0, 6))}. ${outside ? 'As it’s outside London, a small travel fee may apply for some locations; we’ll include it in your quote.' : `${a.name} is within our usual area, so normally there’s no extra travel fee.`}`] },
   { q: `How much does a face painter cost in ${a.name}?`, a: [`Private parties start from £${pricing[0].price}, corporate events from £${pricing[1].price} and weddings from £${pricing[2].price}. All paints, glitter and materials are included.`] },
+  { q: `Can I hire a glitter bar in ${a.name}?`, a: [`Yes. Our glitter bar is one of our most popular bookings in ${a.name}: biodegradable, cosmetic-grade glitter, gems and festival looks for adults and children, at birthdays, weddings, ${a.corporate ? 'staff parties, brand activations' : 'hen parties'} and festivals.`] },
   { q: `Can you paint at an outdoor party in ${a.parks[0]}?`, a: [`Yes. We love outdoor parties in places like ${list(a.parks.slice(0, 3))}. Please make sure there’s a shaded or covered spot for us to work, or ask us to bring a gazebo.`] },
   { q: 'How do I book?', a: ['Message Simona on WhatsApp with your date, area or postcode and number of guests, and she’ll reply with availability and a quote, usually the same day.'] },
 ];
@@ -55,7 +58,8 @@ const waText = `Hi Simona! I'd like a quote for an event in ${a.name}.\nDate: \n
     <div class="wrap split">
       <div class="prose" data-reveal>
         <h2>Face painting & glitter across {a.name}</h2>
-        <p>Simona and her team bring professional face painting, a glitter bar and glitter tattoos to birthday parties, christenings, school fairs, weddings and corporate events in {a.name}. We come to you, whether it’s your home, a community hall, a school, a restaurant or a park.</p>
+        <p>Simona and her team bring professional face painting, a glitter bar and glitter tattoos to birthday parties, christenings, school fairs, weddings and corporate events in {a.name}. We come to you, whether it’s your home, a community hall, a school, {a.corporate ? 'an office, a store' : 'a restaurant'} or a park.</p>
+        <p>Our <a href="/services/glitter-bar-kids-adults/">glitter bar</a> is a showstopper for adults and teens: biodegradable glitter, gems and festival looks applied in minutes, perfect for {a.corporate ? 'staff parties, client events and brand activations' : 'birthdays, hen parties and summer events'}.</p>
         <ul class="svc-links">
           {services.map((s) => <li><a href={`/services/${s.slug}/`}><Icon name="sparkle" /> {s.name}</a></li>)}
         </ul>
@@ -70,6 +74,21 @@ const waText = `Hi Simona! I'd like a quote for an event in ${a.name}.\nDate: \n
       </div>
     </div>
   </section>
+
+
+  {a.corporate && (
+    <section class="section section--white">
+      <div class="wrap">
+        <div class="center head">
+          <p class="eyebrow">Corporate events</p>
+          <h2>Glitter bars & face art for businesses in {a.name}</h2>
+          <p class="lead narrow-lead">Staff parties, family days, store openings and brand activations. We’ve worked with teams and customers at Pret A Manger, LinkedIn, Decathlon and the Francis Crick Institute.</p>
+        </div>
+        <Logos />
+        <p class="center btn-row corp-links"><a class="btn btn--pink" href="/corporate-event-face-painting/">Corporate events</a><a class="btn btn--ghost" href="/brand-activation-glitter-bar/">Brand activations</a></p>
+      </div>
+    </section>
+  )}
 
   <section class="section section--pearl">
     <div class="wrap">
@@ -104,7 +123,7 @@ const waText = `Hi Simona! I'd like a quote for an event in ${a.name}.\nDate: \n
       </div>
       {near.length > 0 && (
         <div class="near">
-          <h2 class="h3">Nearby areas</h2>
+          <h2 class="h3">{a.county ? `Towns we cover in ${a.name}` : 'Nearby areas'}</h2>
           <ul class="pills">{near.map((n) => <li><a href={`/face-painter-${n.slug}/`}>Face painter {n.name}</a></li>)}</ul>
         </div>
       )}
@@ -139,4 +158,6 @@ const waText = `Hi Simona! I'd like a quote for an event in ${a.name}.\nDate: \n
   .faq summary::after { content: '+'; float: right; color: var(--pink-text); font-size: 1.3rem; }
   .faq details[open] summary::after { content: '–'; }
   .near { margin-top: 12px; }
+  .narrow-lead { max-width: 640px; margin-inline: auto; }
+  .corp-links { justify-content: center; margin-top: 28px; }
 </style>

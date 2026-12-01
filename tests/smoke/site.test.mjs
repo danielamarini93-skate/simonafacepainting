@@ -73,11 +73,12 @@ test('security headers are configured', () => {
   for (const h of ['Strict-Transport-Security', 'X-Content-Type-Options', 'X-Frame-Options', 'Referrer-Policy']) assert.ok(toml.includes(h), h);
 });
 
-test('hero video has a poster so the page works when autoplay is blocked', async () => {
+test('hero photo loads eagerly and the button is visible on a phone', async () => {
   const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
   await page.goto(BASE + '/');
-  const poster = await page.locator('.hero-media video').getAttribute('poster');
-  assert.ok(poster && poster.endsWith('.webp'));
+  const img = page.locator('.hero-frame img');
+  assert.equal(await img.getAttribute('loading'), 'eager');
+  assert.ok(await img.isVisible());
   assert.ok(await page.locator('.hero .btn--wa').isVisible());
   await page.close();
 });

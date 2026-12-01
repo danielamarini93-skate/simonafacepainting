@@ -16,6 +16,7 @@ import { boroughs } from '../data/content';
 import { areaHref } from '../data/areas';
 import { site, DATE_WA_TEXT } from '../lib/site';
 import simona from '../assets/brand/simona.jpg';
+import heroImg from '../assets/brand/hero-glitter-bar.jpg';
 
 const highlights = mix(30);
 const cardImages = {
@@ -27,19 +28,16 @@ const cardImages = {
 };
 // chosen so the small photo of Simona overlaps only her top, never the face
 const floral = byFile('adults-4a9af00c.jpg')!;
+const corpA = byFile('glitter-bar-642f25d3.jpg')!;
+const corpB = byFile('corporate-ae1a6494.jpg')!;
 ---
 <Base
   title="Face Painter London | Face Painting & Glitter Art | Simona's Face Painting"
   description="Beautiful hand-painted face painting, glitter bar and glitter tattoos for kids’ parties, weddings, festivals and corporate events across London. DBS checked & insured. Message us on WhatsApp."
   heroOverlay
 >
-  <link slot="head" rel="preload" as="image" href="/video/butterfly.webp" fetchpriority="high" />
-
-  <!-- HERO: name, one line, one button. The video does the talking. -->
+  <!-- HERO: name, one line, one button. The glitter bar photo does the talking. -->
   <section class="hero" data-glitter="36">
-    <div class="hero-media">
-      <video data-loop src="/video/butterfly.mp4" poster="/video/butterfly.webp" muted loop playsinline autoplay preload="metadata" width="478" height="850" aria-label="Simona painting a rainbow butterfly on a child's face"></video>
-    </div>
     <div class="wrap hero-inner">
       <div class="hero-copy">
         <h1>
@@ -49,8 +47,8 @@ const floral = byFile('adults-4a9af00c.jpg')!;
         <p class="lead">For parties, weddings and events. From £130.</p>
         <WhatsAppButton label="Get a free quote" message={DATE_WA_TEXT} />
       </div>
-      <div class="hero-frame" aria-hidden="true">
-        <video data-loop src="/video/butterfly.mp4" poster="/video/butterfly.webp" muted loop playsinline autoplay preload="metadata" width="478" height="850"></video>
+      <div class="hero-frame">
+        <Image src={heroImg} alt="Simona's glitter bar set up for an event" widths={[480, 760, 1100]} sizes="(min-width: 960px) 46vw, 100vw" loading="eager" fetchpriority="high" />
       </div>
     </div>
   </section>
@@ -80,6 +78,28 @@ const floral = byFile('adults-4a9af00c.jpg')!;
     </div>
   </section>
 
+  <!-- GLITTER BAR & CORPORATE: the work we want more of -->
+  <section class="section section--pearl corp">
+    <div class="wrap split split--flip">
+      <div data-reveal>
+        <p class="eyebrow">Glitter bars & corporate events</p>
+        <h2>Trusted by <em>big brands</em></h2>
+        <p>Our glitter bar is the station guests queue for. We bring brand-matched glitter looks and face art to staff parties, family fun days, store events and brand activations, for teams and customers at Pret A Manger, LinkedIn, Decathlon and the Francis Crick Institute.</p>
+        <ul class="ticks">
+          <li><Icon name="check" /> Looks matched to your brand colours or campaign</li>
+          <li><Icon name="check" /> Several artists for busy events and big queues</li>
+          <li><Icon name="check" /> Insured, DBS checked, eco glitter</li>
+        </ul>
+        <div class="btn-row"><a class="btn btn--pink" href="/corporate-event-face-painting/">Corporate events</a><a class="btn btn--ghost" href="/services/glitter-bar-kids-adults/">Glitter bar hire</a></div>
+      </div>
+      <div class="corp-art" data-reveal>
+        <Image src={corpA.src} alt={corpA.alt} widths={[400, 720]} sizes="(min-width: 900px) 300px, 50vw" class="c1" />
+        <Image src={corpB.src} alt={corpB.alt} widths={[400, 720]} sizes="(min-width: 900px) 300px, 50vw" class="c2" />
+      </div>
+    </div>
+    <div class="wrap corp-logos"><Logos /></div>
+  </section>
+
   <!-- SERVICES -->
   <section class="section section--dark">
     <div class="wrap">
@@ -99,7 +119,6 @@ const floral = byFile('adults-4a9af00c.jpg')!;
         <h2>“We can't call her a face painter, she's an artist!”</h2>
       </div>
       <Reviews limit={3} />
-      <div class="logos-wrap"><Logos /></div>
     </div>
   </section>
 
@@ -139,7 +158,7 @@ const floral = byFile('adults-4a9af00c.jpg')!;
       <div data-reveal>
         <p class="eyebrow">Areas we cover</p>
         <h2>Face painting across <em>London</em> & beyond</h2>
-        <p>Based in London, we travel up to about an hour by car or public transport, covering every London borough plus nearby towns in Surrey, Kent and Essex.</p>
+        <p>Based in London, we travel up to about an hour by car or public transport, covering every London borough plus nearby towns in Surrey and Essex.</p>
         <a class="btn" href="/areas-we-cover/">See all areas <Icon name="arrow" /></a>
       </div>
       <ul class="pills" data-reveal>
@@ -155,26 +174,24 @@ const floral = byFile('adults-4a9af00c.jpg')!;
 <style>
   /* Hero */
   .hero { position: relative; min-height: 100svh; display: flex; align-items: flex-end; color: var(--pearl); background: var(--ink); overflow: hidden; padding: 110px 0 44px; }
-  /* Phone: video sits at the top at its natural shape; the text goes below the child's face */
-  .hero-media { position: absolute; top: 0; left: 0; width: 100%; height: min(calc(100vw * 850 / 478), 76svh); overflow: hidden; }
-  .hero-media video { width: 100%; height: 100%; object-fit: cover; object-position: 50% 20%; }
-  /* clear at the top so the video shows; dark only where the text sits */
-  .hero-media::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(9,8,11,.3) 0%, rgba(9,8,11,0) 16%, rgba(9,8,11,0) 62%, rgba(9,8,11,.75) 84%, var(--ink) 100%); }
-  .hero-inner { position: relative; z-index: 2; display: grid; gap: 48px; align-items: center; width: min(100% - 2 * var(--gutter), var(--wrap)); }
-  .hero-copy { max-width: 620px; }
+  /* Phone: the photo fills the top of the screen; the text sits over its faded bottom edge */
+  .hero-frame { position: absolute; top: 0; left: 0; width: 100%; height: min(150vw, 80svh); overflow: hidden; }
+  .hero-frame :global(img) { width: 100%; height: 100%; object-fit: cover; object-position: 50% 40%; }
+  .hero-frame::after { content: ''; position: absolute; inset: 0; background: linear-gradient(180deg, rgba(9,8,11,.35) 0%, rgba(9,8,11,0) 18%, rgba(9,8,11,0) 55%, rgba(9,8,11,.82) 82%, var(--ink) 100%); }
+  .hero-inner { display: grid; gap: 48px; align-items: center; width: min(100% - 2 * var(--gutter), var(--wrap)); }
+  .hero-copy { position: relative; z-index: 2; max-width: 620px; }
   .hero h1 { margin: 0 0 .5em; }
   .hero h1 .display { display: block; font-style: italic; font-size: clamp(3.4rem, 9vw, 6.8rem); line-height: 1.05; padding: .02em .12em .06em 0; margin-left: -.02em; background: var(--grad-text); -webkit-background-clip: text; background-clip: text; color: transparent; overflow: visible; }
   .hero h1 .h1-sub { display: block; font-family: var(--font-body); font-size: clamp(.78rem, 1.2vw, .98rem); font-weight: 400; letter-spacing: .3em; text-transform: uppercase; margin-top: .9em; color: var(--pearl); }
   .hero .lead { color: rgba(243,250,243,.86); margin-bottom: 1.4em; }
   @media (max-width: 520px) { .hero h1 .h1-sub { letter-spacing: .18em; font-size: .72rem; } }
-  .hero-frame { display: none; position: relative; justify-self: end; width: min(400px, 100%); }
-  .hero-frame video { width: 100%; aspect-ratio: 478/850; object-fit: cover; border-radius: 999px 999px var(--radius-lg) var(--radius-lg); border: 1px solid rgba(255,255,255,.14); box-shadow: 0 40px 140px -40px rgba(150,80,210,.5); }
   @media (min-width: 960px) {
     .hero { align-items: center; padding: 120px 0 72px; }
-    .hero-media { display: none; }
     .hero { background: radial-gradient(1100px 760px at 82% 38%, var(--glow-rose), transparent 70%), radial-gradient(1000px 700px at 5% 95%, var(--glow-violet), transparent 70%), var(--ink); }
-    .hero-inner { grid-template-columns: 1.15fr .85fr; }
-    .hero-frame { display: block; }
+    .hero-inner { position: relative; z-index: 2; grid-template-columns: 1fr 1fr; gap: clamp(32px, 4vw, 64px); }
+    /* Desktop: a big arch that uses the full height of the screen */
+    .hero-frame { position: relative; inset: auto; justify-self: end; width: 100%; max-width: 640px; height: min(80vh, 820px); border-radius: 999px 999px var(--radius-lg) var(--radius-lg); border: 1px solid rgba(255,255,255,.14); box-shadow: 0 40px 140px -40px rgba(150,80,210,.5); }
+    .hero-frame::after { display: none; }
   }
 
   .trust-band { padding: 28px 0; border-bottom: 1px solid var(--line); }
@@ -192,7 +209,11 @@ const floral = byFile('adults-4a9af00c.jpg')!;
   .duo :global(.video-loop) { aspect-ratio: 9/16; }
   .duo :global(.video-loop:last-child) { margin-top: 48px; }
 
-  .logos-wrap { margin-top: clamp(48px, 6vw, 80px); }
+  .corp-art { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: start; }
+  .corp-art :global(img) { width: 100%; aspect-ratio: 3/4; object-fit: cover; border-radius: var(--radius-lg); }
+  .corp-art :global(.c1) { border-radius: 999px 999px var(--radius-lg) var(--radius-lg); }
+  .corp-art :global(.c2) { margin-top: 56px; }
+  .corp-logos { margin-top: clamp(40px, 5vw, 64px); }
 
   .pills { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
   .pills li { padding: 8px 16px; border-radius: 2px; background: var(--paper); border: 1px solid var(--line); font-size: .92rem; }
