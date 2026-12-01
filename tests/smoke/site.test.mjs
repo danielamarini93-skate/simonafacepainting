@@ -76,7 +76,7 @@ test('security headers are configured', () => {
 test('hero photo loads eagerly and the button is visible on a phone', async () => {
   const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
   await page.goto(BASE + '/');
-  const img = page.locator('.hero-frame img');
+  const img = page.locator('.hero-frame img').first();
   assert.equal(await img.getAttribute('loading'), 'eager');
   assert.ok(await img.isVisible());
   assert.ok(await page.locator('.hero .btn--wa').isVisible());
