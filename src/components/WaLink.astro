@@ -1,12 +1,8 @@
 ---
-// Small secondary "or WhatsApp" text link, shown next to a quote button.
+// Secondary WhatsApp button (outline), shown next to a quote / contact button.
 import Icon from './Icon.astro';
 import { whatsappUrl } from '../lib/site';
 interface Props { message?: string; label?: string; }
-const { message, label = 'or message on WhatsApp' } = Astro.props;
+const { message, label = 'WhatsApp' } = Astro.props;
 ---
-<a class="wa-link" href={whatsappUrl(message)} target="_blank" rel="noopener" data-track="whatsapp"><Icon name="whatsapp" /> {label}</a>
-<style>
-  .wa-link { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; color: var(--muted-on-dark, inherit); text-decoration: underline; text-underline-offset: 4px; font-size: .95rem; }
-  .wa-link :global(svg) { width: 18px; height: 18px; }
-</style>
+<a class="btn btn--ghost wa-out" href={whatsappUrl(message)} target="_blank" rel="noopener" data-track="whatsapp"><Icon name="whatsapp" /> {label}</a>
