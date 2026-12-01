@@ -32,7 +32,7 @@ const others = occasions.filter((x) => x.slug !== o.slug);
     <div class="wrap split">
       <div class="prose" data-reveal>
         {o.intro.map((p, i) => <p class={i === 0 ? 'lead strong' : ''}>{p}</p>)}
-        <div class="btn-row cta-row"><QuoteButton event={o.name} /><WaLink message={o.waText} /></div>
+        <div class="btn-row cta-row"><QuoteButton event={o.name} corporate={o.corporate} label={o.corporate ? 'Get a corporate quote' : 'Get a free quote'} /><WaLink message={o.waText} /></div>
       </div>
       <aside class="card" data-reveal>
         <p class="eyebrow">Perfect for</p>

@@ -1,0 +1,89 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Logos from '../components/Logos.astro';
+import Reviews from '../components/Reviews.astro';
+import CtaBand from '../components/CtaBand.astro';
+import QuoteButton from '../components/QuoteButton.astro';
+import Icon from '../components/Icon.astro';
+import { occasions } from '../data/occasions';
+import { byFile } from '../lib/gallery';
+import { breadcrumbSchema, serviceSchema } from '../lib/schema';
+const groups = [
+  { title: 'Corporate events', slugs: ['corporate-event-face-painting', 'corporate-party-entertainment', 'family-fun-day-face-painting', 'corporate-summer-party-entertainment', 'corporate-christmas-party-entertainment'] },
+  { title: 'Glitter bars', slugs: ['corporate-glitter-bar', 'luxury-glitter-bar'] },
+  { title: 'Brand & experiential', slugs: ['brand-activation-glitter-bar', 'product-launch-entertainment', 'store-event-face-painting'] },
+  { title: 'Seasonal & large-scale events', slugs: ['pride-glitter-face-paint', 'halloween-face-painting-london', 'easter-face-painting', 'christmas-face-painting-london', 'festival-glitter-bar', 'football-face-painting'] },
+].map((g) => ({ ...g, items: g.slugs.map((s) => occasions.find((o) => o.slug === s)!).filter(Boolean) }));
+const hero = byFile('corporate-ae1a6494.jpg');
+const crumbs = [{ name: 'Corporate & brand entertainment', path: '/corporate-brand-entertainment/' }];
+const path = '/corporate-brand-entertainment/';
+const desc = 'Corporate and brand entertainment in London: luxury and corporate glitter bars, face painting for corporate family days, staff parties, brand activations, product launches and seasonal events.';
+---
+<Base title="Corporate & Brand Entertainment London | Glitter Bars & Face Art" description={desc} image={hero?.src.src} schema={[serviceSchema('Corporate & brand entertainment', desc, path), breadcrumbSchema(crumbs)]}>
+  <PageHero title="Corporate & brand entertainment" lead="Glitter bars and face art for companies, agencies and brands across London." image={hero?.src} imageAlt={hero?.alt} crumbs={crumbs} />
+
+  <section class="section section--white">
+    <div class="wrap"><Logos /></div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split">
+      <div data-reveal>
+        <p class="eyebrow">A professional supplier for premium events</p>
+        <h2>Entertainment your guests <em>queue for</em></h2>
+        <p>We work with HR and people teams, event agencies and brand marketers to bring glitter bars and face art to corporate family days, employee events, staff parties, brand activations and product launches.</p>
+        <p>Every booking comes with professional, DBS-checked artists, Public Liability Insurance, brand-matched designs and enough artists to keep queues short.</p>
+        <div class="btn-row cta-row"><QuoteButton label="Get a corporate quote" corporate /><a class="btn btn--ghost" href="/corporate-portfolio/">See our portfolio</a></div>
+      </div>
+      <ul class="why" data-reveal>
+        <li><Icon name="check" /> Brand-matched glitter and face art</li>
+        <li><Icon name="check" /> Luxury and corporate glitter bars</li>
+        <li><Icon name="check" /> Several artists for large events</li>
+        <li><Icon name="check" /> Insurance, DBS and risk information</li>
+        <li><Icon name="check" /> Easy to work with for agencies and venues</li>
+      </ul>
+    </div>
+  </section>
+
+  {groups.map((g, gi) => (
+    <section class:list={['section', { 'section--pearl': gi % 2 === 0 }]}>
+      <div class="wrap">
+        <h2 class="gh">{g.title}</h2>
+        <ul class="evs">
+          {g.items.map((o) => { const p = byFile(o.heroImage); return (
+            <li>
+              <a href={`/${o.slug}/`}>
+                {p && <Image src={p.src} alt={p.alt} widths={[400, 640]} sizes="(min-width: 900px) 280px, 50vw" />}
+                <span class="name">{o.name}</span>
+                <span class="lead-s">{o.lead}</span>
+              </a>
+            </li>
+          ); })}
+        </ul>
+      </div>
+    </section>
+  ))}
+
+  <section class="section section--white">
+    <div class="wrap">
+      <div class="center head"><p class="eyebrow">Kind words</p><h2>What clients say</h2></div>
+      <Reviews limit={3} />
+    </div>
+  </section>
+
+  <CtaBand title="Planning a corporate or brand event?" text="Tell us your date, venue and guest numbers and we’ll send a tailored proposal, usually within one working day." />
+</Base>
+<style>
+  .why { list-style: none; padding: 0; margin: 0; display: grid; gap: 12px; align-content: center; }
+  .why li { display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; border: 1px solid var(--line); border-radius: var(--radius); }
+  .why :global(svg) { width: 18px; height: 18px; color: var(--pink); flex: none; margin-top: 3px; }
+  .gh { margin-bottom: 24px; }
+  .head { margin-bottom: 32px; }
+  .evs { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; grid-template-columns: repeat(auto-fill, minmax(min(46%, 240px), 1fr)); }
+  .evs a { display: grid; gap: 6px; text-decoration: none; color: inherit; }
+  .evs :global(img) { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: var(--radius); }
+  .name { font-family: var(--font-head); font-size: 1.25rem; margin-top: 6px; }
+  .lead-s { color: var(--muted); font-size: .92rem; }
+</style>

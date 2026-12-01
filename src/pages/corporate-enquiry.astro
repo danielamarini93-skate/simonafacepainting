@@ -1,0 +1,95 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Logos from '../components/Logos.astro';
+import Icon from '../components/Icon.astro';
+import { site, whatsappUrl } from '../lib/site';
+import { breadcrumbSchema } from '../lib/schema';
+const crumbs = [{ name: 'Corporate & brand entertainment', path: '/corporate-brand-entertainment/' }, { name: 'Corporate enquiry', path: '/corporate-enquiry/' }];
+const types = ['Corporate family day / employee event', 'Staff or client party', 'Summer party', 'Christmas party', 'Brand activation / experiential', 'Product launch', 'Store or shopping centre event', 'Pride celebration', 'Halloween / Easter / seasonal', 'Festival or large-scale event', 'Sports club / match day', 'Other'];
+---
+<Base title="Corporate Enquiry | Face Painting & Glitter Bar for Companies" description="Corporate enquiry form for face painting, glitter bars and glitter tattoos at company events, brand activations and family days in London. We reply with a tailored quote." schema={[breadcrumbSchema(crumbs)]} heroCta>
+  <PageHero compact title="Corporate enquiry" lead="Tell us about your event and we’ll send a tailored proposal and quote, usually within one working day." crumbs={crumbs} cta={false} />
+  <section class="section contact-section">
+    <div class="wrap contact">
+      <form class="card form" id="quote" name="corporate-enquiry" method="POST" action="/thanks/" data-netlify="true" netlify-honeypot="website">
+        <input type="hidden" name="form-name" value="corporate-enquiry" />
+        <p class="hp"><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off" /></label></p>
+        <div class="row">
+          <label>Name*<input name="name" required autocomplete="name" /></label>
+          <label>Job title<input name="job-title" autocomplete="organization-title" /></label>
+        </div>
+        <div class="row">
+          <label>Company / agency*<input name="company" required autocomplete="organization" /></label>
+          <label>Work email*<input name="email" type="email" required autocomplete="email" /></label>
+        </div>
+        <label>Phone<input name="phone" type="tel" autocomplete="tel" /></label>
+        <div class="row">
+          <label>Event type<select name="event-type">{types.map((t) => <option>{t}</option>)}</select></label>
+          <label>Event date<input name="date" type="date" /></label>
+        </div>
+        <div class="row">
+          <label>Venue / postcode<input name="venue" /></label>
+          <label>Expected guests<input name="guests" inputmode="numeric" /></label>
+        </div>
+        <fieldset class="checks">
+          <legend>Services you’re interested in</legend>
+          <label><input type="checkbox" name="services" value="Glitter bar" /> Glitter bar</label>
+          <label><input type="checkbox" name="services" value="Face painting" /> Face painting</label>
+          <label><input type="checkbox" name="services" value="Glitter tattoos" /> Glitter tattoos</label>
+          <label><input type="checkbox" name="services" value="Brand-matched designs" /> Brand-matched designs</label>
+        </fieldset>
+        <label>Timings, budget or anything else<textarea name="message" rows="4" placeholder="Event hours, number of artists, brand colours, venue access…"></textarea></label>
+        <button class="btn btn--wa" type="submit"><Icon name="mail" /> Send corporate enquiry</button>
+        <p class="muted small">We’ll reply by email. Insurance, DBS and risk information available on request.</p>
+      </form>
+      <div class="side">
+        <p class="ways-h">Trusted by teams at</p>
+        <Logos />
+        <ul class="why">
+          <li><Icon name="check" /> Public Liability Insurance & DBS checked artists</li>
+          <li><Icon name="check" /> Brand-matched glitter and face art</li>
+          <li><Icon name="check" /> Several artists for large events</li>
+          <li><Icon name="check" /> Invoicing and paperwork for procurement</li>
+        </ul>
+        <p class="muted">Prefer to talk? Call <a href={site.phoneHref}>{site.phoneDisplay}</a>, email <a href={`mailto:${site.email}`}>{site.email}</a> or <a href={whatsappUrl("Hi Simona! I'd like to discuss a corporate event.")} target="_blank" rel="noopener" data-track="whatsapp">message on WhatsApp</a>.</p>
+        <p><a href="/corporate-portfolio/">See our corporate portfolio →</a></p>
+      </div>
+    </div>
+  </section>
+</Base>
+<script>
+  const q = new URLSearchParams(location.search);
+  const ev = q.get('event')?.toLowerCase();
+  const sel = document.querySelector<HTMLSelectElement>('select[name="event-type"]');
+  if (ev && sel) {
+    const words = ev.split(/[^a-z]+/).filter((w) => w.length > 3);
+    const opt = [...sel.options].find((o) => words.some((w) => o.text.toLowerCase().includes(w.replace(/s$/, ''))));
+    if (opt) sel.value = opt.text;
+  }
+</script>
+<style>
+  .contact-section { padding-top: 20px; }
+  .contact { display: grid; gap: 32px; align-items: start; }
+  @media (min-width: 960px) { .contact { grid-template-columns: 1.2fr .8fr; } }
+  .form { display: grid; gap: 14px; }
+  .row { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); }
+  label { display: grid; gap: 6px; font-weight: 500; font-size: .9rem; }
+  input, select, textarea { font: inherit; font-weight: 400; padding: 12px 14px; border-radius: 3px; border: 1px solid var(--line); background: var(--cream); color: var(--text); min-height: 48px; width: 100%; }
+  input:focus, select:focus, textarea:focus { outline: 2px solid var(--pink); border-color: transparent; }
+  .checks { border: 0; padding: 0; margin: 0; display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); }
+  .checks legend { font-weight: 500; font-size: .9rem; margin-bottom: 8px; }
+  .checks label { display: flex; align-items: center; gap: 10px; font-weight: 400; min-height: 44px; }
+  .checks input { width: 20px; height: 20px; min-height: 0; accent-color: var(--pink); }
+  .hp { position: absolute; left: -9999px; }
+  .form .btn { justify-self: start; }
+  .small { font-size: .85rem; margin: 0; }
+  .ways-h { margin: 0 0 12px; font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted-on-dark); }
+  .side { display: grid; gap: 20px; }
+  .side :global(.logos .eyebrow) { display: none; }
+  .why { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+  .why li { display: flex; gap: 10px; align-items: flex-start; }
+  .why :global(svg) { width: 18px; height: 18px; color: var(--pink); flex: none; margin-top: 3px; }
+  .side a { color: var(--pink-text); }
+  #quote { scroll-margin-top: 96px; }
+</style>

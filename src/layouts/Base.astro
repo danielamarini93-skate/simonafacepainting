@@ -23,6 +23,7 @@ const ogImage = new URL(image, site.url).href;
 const allSchema = [businessSchema(), ...schema];
 const cfToken = import.meta.env.PUBLIC_CF_BEACON_TOKEN;
 const gscToken = import.meta.env.PUBLIC_GSC_VERIFICATION;
+const ga4 = import.meta.env.PUBLIC_GA4_ID; // e.g. G-XXXXXXX; analytics only load after consent
 ---
 <!doctype html>
 <html lang="en-GB">
@@ -55,6 +56,12 @@ const gscToken = import.meta.env.PUBLIC_GSC_VERIFICATION;
   </head>
   <body class:list={[{ 'hero-cta': heroOverlay || heroCta, 'home-hero': heroOverlay || ownTopCta }]}>
     <a class="skip" href="#main">Skip to content</a>
+    {ga4 && (
+      <div class="consent" data-consent hidden>
+        <p>We use Google Analytics cookies to see how visitors use this site. <a href="/privacy-policy/">Privacy policy</a></p>
+        <div><button type="button" class="btn btn--wa" data-consent-yes>Accept</button><button type="button" class="btn btn--ghost" data-consent-no>Decline</button></div>
+      </div>
+    )}
     <Header overlay={heroOverlay} />
     <main id="main"><slot /></main>
     <Footer />
@@ -100,6 +107,27 @@ const gscToken = import.meta.env.PUBLIC_GSC_VERIFICATION;
         if (a) (window as any).dataLayer?.push({ event: (a as HTMLElement).dataset.track + '_click', page: location.pathname });
       });
     </script>
+    {ga4 && (
+      <script is:inline define:vars={{ ga4 }}>
+        (function () {
+          var KEY = 'sfp-consent', box = document.querySelector('[data-consent]');
+          function load() {
+            var s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ga4; document.head.appendChild(s);
+            window.dataLayer = window.dataLayer || []; window.gtag = function () { dataLayer.push(arguments); };
+            gtag('js', new Date()); gtag('config', ga4);
+            document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('[data-track]'); if (a) gtag('event', 'generate_lead', { method: a.dataset.track, page_path: location.pathname }); });
+            document.addEventListener('submit', function (e) { if (e.target.matches && e.target.matches('form[data-netlify]')) gtag('event', 'generate_lead', { method: e.target.getAttribute('name') }); });
+          }
+          var v = null; try { v = localStorage.getItem(KEY); } catch (e) {}
+          if (v === 'yes') load();
+          else if (v !== 'no' && box) {
+            box.hidden = false;
+            box.querySelector('[data-consent-yes]').onclick = function () { try { localStorage.setItem(KEY, 'yes'); } catch (e) {} box.hidden = true; load(); };
+            box.querySelector('[data-consent-no]').onclick = function () { try { localStorage.setItem(KEY, 'no'); } catch (e) {} box.hidden = true; };
+          }
+        })();
+      </script>
+    )}
     {cfToken && (
       <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: cfToken })}></script>
     )}
@@ -124,6 +152,12 @@ const gscToken = import.meta.env.PUBLIC_GSC_VERIFICATION;
   body.home-hero:not(.scrolled-past) .header-cta,
   body.home-hero:not(.scrolled-past) .call-mobile { display: none; }
   .wa-fab svg { width: 30px; height: 30px; }
+  .consent { position: relative; z-index: 60; display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; justify-content: center; padding: 12px var(--gutter); background: var(--ink-2); border-bottom: 1px solid var(--line-dark); font-size: .9rem; }
+  .consent[hidden] { display: none; }
+  .consent p { margin: 0; }
+  .consent a { color: var(--pink-text); }
+  .consent div { display: flex; gap: 8px; }
+  .consent .btn { min-height: 40px; padding: .5em 1.1em; font-size: .85rem; }
   @media (min-width: 900px) {
     .wa-fab { display: grid; }
   }

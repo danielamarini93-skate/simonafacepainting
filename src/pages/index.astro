@@ -44,7 +44,7 @@ const corpB = byFile('corporate-ae1a6494.jpg')!;
 ---
 <Base
   title="Face Painter London | Professional Face Painting & Glitter Bar Hire | Simona's"
-  description="Beautiful hand-painted face painting, glitter bar and glitter tattoos for kids’ parties, weddings, festivals and corporate events across London. DBS checked & insured. Message us on WhatsApp."
+  description="Professional face painting services in London: children’s parties, weddings and festivals, plus luxury and corporate glitter bars for brands and corporate events. DBS checked & insured."
   heroOverlay
 >
   <!-- HERO: name, one line, one button. The glitter bar photo does the talking. -->
@@ -171,11 +171,11 @@ const corpB = byFile('corporate-ae1a6494.jpg')!;
       <div data-reveal>
         <p class="eyebrow">Areas we cover</p>
         <h2>Book a face painter <em>near you</em></h2>
-        <p>Based in London, we travel up to about an hour by car or public transport, covering every London borough plus nearby towns in Surrey and Essex.</p>
+        <p>Based in London, we cover every borough, from Central London, the City and Canary Wharf to Kensington, Chelsea, Greenwich and the suburbs, plus nearby towns.</p>
         <a class="btn" href="/areas-we-cover/">See all areas <Icon name="arrow" /></a>
       </div>
       <ul class="pills" data-reveal>
-        {boroughs.slice(0, 18).map((b) => { const h = areaHref(b); return <li>{h ? <a href={h}>{b}</a> : b}</li>; })}
+        {['Central London', 'City of London', 'Canary Wharf', 'Westminster', 'Kensington & Chelsea', 'Greenwich', 'Camden', 'Islington', 'Hackney', 'Southwark', 'Lambeth', 'Wandsworth', 'South London', 'East London', 'North London', 'West London'].map((b) => { const h = areaHref(b); return <li>{h ? <a href={h}>{b}</a> : b}</li>; })}
         <li class="plus"><a href="/areas-we-cover/">+ many more</a></li>
       </ul>
     </div>

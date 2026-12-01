@@ -72,7 +72,7 @@ export const areas: Area[] = [
     parks: ['Richmond Park', 'Bushy Park', 'Marble Hill Park', 'Old Deer Park'],
     nearby: ['kingston', 'wandsworth', 'hammersmith-and-fulham', 'hounslow', 'staines-upon-thames'],
     intro: 'Garden parties in Kew, weddings by the river in Richmond and fun days in Twickenham: we love painting across the borough.' },
-  { slug: 'westminster', corporate: true, name: 'Westminster & Central London', region: 'Central London', photo: 'corporate',
+  { slug: 'westminster', corporate: true, name: 'Westminster', region: 'Central London', photo: 'corporate',
     neighbourhoods: ['Mayfair', 'Marylebone', 'Soho', 'Covent Garden', 'Paddington', 'Pimlico', 'St John’s Wood', 'Victoria', 'Fitzrovia'],
     parks: ['Hyde Park', 'Regent’s Park', 'St James’s Park', 'Green Park'],
     nearby: ['kensington-and-chelsea', 'camden', 'southwark', 'lambeth', 'city-of-london', 'brent'],
@@ -102,11 +102,11 @@ export const areas: Area[] = [
     parks: ['Hampstead Heath', 'Primrose Hill', 'Waterlow Park', 'Coram’s Fields'],
     nearby: ['islington', 'westminster', 'hackney', 'barnet', 'brent', 'haringey'],
     intro: 'Hampstead garden parties, Kentish Town birthdays and King’s Cross corporate events: we cover the whole of Camden.' },
-  { slug: 'tower-hamlets', corporate: true, name: 'Tower Hamlets & Canary Wharf', region: 'East London', photo: 'corporate',
+  { slug: 'tower-hamlets', corporate: true, name: 'Tower Hamlets', region: 'East London', photo: 'corporate',
     neighbourhoods: ['Canary Wharf', 'Bow', 'Bethnal Green', 'Whitechapel', 'Limehouse', 'Wapping', 'Mile End', 'Isle of Dogs', 'Stepney'],
     parks: ['Victoria Park', 'Mile End Park', 'Mudchute Park', 'Island Gardens'],
-    nearby: ['hackney', 'southwark', 'greenwich', 'newham', 'city-of-london'],
-    intro: 'Corporate family days in Canary Wharf and community fun days in Bow and Bethnal Green.' },
+    nearby: ['hackney', 'southwark', 'greenwich', 'newham', 'city-of-london', 'canary-wharf'],
+    intro: 'Community fun days in Bow and Bethnal Green, family parties in Wapping and Limehouse, and corporate family days on the Isle of Dogs.' },
 
   // ---- the rest of London's boroughs ----
   { slug: 'city-of-london', name: 'City of London', region: 'Central London', photo: 'corporate', corporate: true,
@@ -184,6 +184,40 @@ export const areas: Area[] = [
     parks: ['Lloyd Park', 'Walthamstow Wetlands', 'Ridgeway Park', 'Leyton Jubilee Park'],
     nearby: ['hackney', 'haringey', 'redbridge', 'newham', 'enfield', 'epping-forest'],
     intro: 'Walthamstow street parties, Leytonstone birthdays and Chingford fun days, with face paint and festival glitter.' },
+
+  // ---- Central London & business districts ----
+  { slug: 'central-london', name: 'Central London', region: 'Central London', photo: 'corporate', corporate: true,
+    neighbourhoods: ['Soho', 'Mayfair', 'Covent Garden', 'Marylebone', 'Fitzrovia', 'Bloomsbury', 'King’s Cross', 'Southbank', 'Holborn', 'St James’s', 'Victoria', 'Knightsbridge'],
+    parks: ['Hyde Park', 'Regent’s Park', 'St James’s Park', 'Coram’s Fields'],
+    nearby: ['westminster', 'city-of-london', 'canary-wharf', 'camden', 'kensington-and-chelsea', 'southwark'],
+    intro: 'Brand activations in Soho, staff parties in Mayfair, store events in Covent Garden and launches on the Southbank: a professional face painter for Central London.' },
+  { slug: 'canary-wharf', name: 'Canary Wharf', region: 'East London', photo: 'corporate', corporate: true,
+    neighbourhoods: ['Canary Wharf', 'Isle of Dogs', 'Wood Wharf', 'Heron Quays', 'South Quay', 'Crossrail Place', 'Limehouse', 'Blackwall'],
+    parks: ['Jubilee Park', 'Canada Square Park', 'Mudchute Park', 'Island Gardens'],
+    nearby: ['tower-hamlets', 'city-of-london', 'newham', 'greenwich', 'central-london'],
+    intro: 'Corporate family days, staff parties, office summer and Christmas events and brand activations across the Canary Wharf estate.' },
+
+  // ---- London regions (overview pages) ----
+  { slug: 'south-london', name: 'South London', region: 'South London', photo: 'kids', county: true,
+    neighbourhoods: ['Brixton', 'Clapham', 'Peckham', 'Dulwich', 'Battersea', 'Wimbledon', 'Croydon', 'Greenwich', 'Bromley', 'Lewisham', 'Richmond', 'Kingston'],
+    parks: ['Clapham Common', 'Brockwell Park', 'Crystal Palace Park', 'Greenwich Park', 'Dulwich Park'],
+    nearby: ['lambeth', 'southwark', 'wandsworth', 'lewisham', 'greenwich', 'croydon', 'bromley', 'merton', 'sutton', 'kingston', 'richmond', 'bexley'],
+    intro: 'Birthday parties, school fairs, weddings and corporate events across every South London borough, from Battersea to Bromley.' },
+  { slug: 'east-london', name: 'East London', region: 'East London', photo: 'corporate', county: true,
+    neighbourhoods: ['Shoreditch', 'Hackney', 'Stratford', 'Canary Wharf', 'Bethnal Green', 'Walthamstow', 'Ilford', 'Romford', 'Wanstead', 'Bow'],
+    parks: ['Victoria Park', 'Queen Elizabeth Olympic Park', 'London Fields', 'Valentines Park'],
+    nearby: ['hackney', 'tower-hamlets', 'canary-wharf', 'newham', 'waltham-forest', 'redbridge', 'barking-and-dagenham', 'havering'],
+    intro: 'Brand events in Shoreditch and Stratford, corporate family days in Canary Wharf and family parties right across East London.' },
+  { slug: 'north-london', name: 'North London', region: 'North London', photo: 'kids', county: true,
+    neighbourhoods: ['Islington', 'Camden', 'Hampstead', 'Highgate', 'Crouch End', 'Muswell Hill', 'Finchley', 'Hendon', 'Enfield', 'Wembley', 'Harrow'],
+    parks: ['Hampstead Heath', 'Alexandra Park', 'Finsbury Park', 'Highbury Fields', 'Trent Park'],
+    nearby: ['islington', 'camden', 'haringey', 'barnet', 'enfield', 'brent', 'harrow'],
+    intro: 'Hampstead garden parties, Crouch End birthdays and King’s Cross corporate events across North London.' },
+  { slug: 'west-london', name: 'West London', region: 'West London', photo: 'adults', county: true,
+    neighbourhoods: ['Kensington', 'Chelsea', 'Notting Hill', 'Fulham', 'Hammersmith', 'Chiswick', 'Ealing', 'Acton', 'Brentford', 'Uxbridge'],
+    parks: ['Holland Park', 'Ravenscourt Park', 'Gunnersbury Park', 'Bishops Park', 'Walpole Park'],
+    nearby: ['kensington-and-chelsea', 'hammersmith-and-fulham', 'hounslow', 'ealing', 'hillingdon', 'brent'],
+    intro: 'Elegant parties in Kensington and Chelsea, Chiswick garden parties and corporate events across West London.' },
 
   // ---- Surrey ----
   { slug: 'surrey', name: 'Surrey', region: 'Surrey', photo: 'adults', county: true,
@@ -264,7 +298,7 @@ const ALIASES: Record<string, string> = {
   Streatham: 'lambeth', Battersea: 'wandsworth', Tooting: 'wandsworth', Orpington: 'bromley',
   Newham: 'newham', Ilford: 'redbridge', Romford: 'havering', Bexley: 'bexley', Brent: 'brent', Wembley: 'brent', Chiswick: 'hounslow',
   Harrow: 'harrow', Ealing: 'ealing', Enfield: 'enfield', 'Walton-on-Thames': 'walton-on-thames', Esher: 'walton-on-thames', Weybridge: 'walton-on-thames',
-  Stratford: 'newham', Walthamstow: 'waltham-forest', Loughton: 'epping-forest', Chigwell: 'epping-forest', Grays: 'thurrock', Billericay: 'basildon',
+  Stratford: 'newham', 'Canary Wharf': 'canary-wharf', 'Central London': 'central-london', 'City of London': 'city-of-london', 'South London': 'south-london', 'East London': 'east-london', 'North London': 'north-london', 'West London': 'west-london', Westminster: 'westminster', Greenwich: 'greenwich', Camden: 'camden', Islington: 'islington', Hackney: 'hackney', Southwark: 'southwark', Lambeth: 'lambeth', Wandsworth: 'wandsworth', Chelsea: 'kensington-and-chelsea', Kensington: 'kensington-and-chelsea', Walthamstow: 'waltham-forest', Loughton: 'epping-forest', Chigwell: 'epping-forest', Grays: 'thurrock', Billericay: 'basildon',
 };
 export function areaHref(name: string): string | undefined {
   const slug = ALIASES[name] ?? areas.find((a) => a.name === name || a.name.startsWith(name + ' '))?.slug;

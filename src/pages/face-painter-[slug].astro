@@ -124,7 +124,7 @@ const waText = `Hi Simona! I'd like a quote for an event in ${a.name}.\nDate: \n
       </div>
       {near.length > 0 && (
         <div class="near">
-          <h2 class="h3">{a.county ? `Towns we cover in ${a.name}` : 'Nearby areas'}</h2>
+          <h2 class="h3">{a.county ? (outside ? `Towns we cover in ${a.name}` : `Boroughs we cover in ${a.name}`) : 'Nearby areas'}</h2>
           <ul class="pills">{near.map((n) => <li><a href={`/face-painter-${n.slug}/`}>Face painter {n.name}</a></li>)}</ul>
         </div>
       )}
