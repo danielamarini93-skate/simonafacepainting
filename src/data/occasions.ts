@@ -186,13 +186,13 @@ export const occasions: Occasion[] = [
   {
     slug: 'corporate-christmas-party-entertainment',
     name: 'Christmas parties',
-    title: 'Christmas Party Glitter Bar & Face Art',
-    metaTitle: 'Corporate Christmas Party Entertainment London | Glitter Bar',
-    metaDescription: 'Christmas party entertainment for companies in London: a festive glitter bar for staff, Christmas face painting for families and grotto events. Book early for December.',
+    title: 'Work Christmas Party Glitter Bar & Face Art',
+    metaTitle: 'Work Christmas Party Entertainment London | Glitter Bar',
+    metaDescription: 'Work Christmas party ideas for London offices and companies: a festive glitter bar for staff, plus Christmas face painting for family parties and grottos.',
     lead: 'Gold, silver and snowflake sparkle for the office party.',
     heroImage: 'adults-8f283a17.jpg',
     intro: [
-      'Add some sparkle to the office Christmas party. Our festive glitter bar gives staff gold, silver and snowflake looks before the party gets going, and works brilliantly at venues, bars and restaurants.',
+      'Looking for work Christmas party ideas that everyone joins in? Our festive glitter bar gives staff gold, silver and snowflake looks before the party gets going, and works brilliantly at venues, bars and restaurants.',
       'For family Christmas parties and grottos, we add festive face painting for children: reindeer, elves, snowmen and Grinches.',
     ],
     includes: [
