@@ -4,6 +4,8 @@ import logo from '../assets/brand/logo.jpg';
 import Icon from './Icon.astro';
 import { site, whatsappUrl } from '../lib/site';
 import { services } from '../data/services';
+import { occasions } from '../data/occasions';
+import { areas } from '../data/areas';
 const year = new Date().getFullYear();
 ---
 <footer class="site-footer">
@@ -29,7 +31,10 @@ const year = new Date().getFullYear();
         <li><a href="/areas-we-cover/">Areas we cover</a></li>
         <li><a href="/about/">About Simona</a></li>
         <li><a href="/faqs/">FAQs</a></li>
+        <li><a href="/reviews/">Reviews</a></li>
       </ul>
+      <p class="h sp">Events</p>
+      <ul>{occasions.map((o) => <li><a href={`/${o.slug}/`}>{o.name}</a></li>)}</ul>
     </div>
     <div>
       <p class="h">Get in touch</p>
@@ -40,6 +45,10 @@ const year = new Date().getFullYear();
         <li><span><Icon name="pin" /> London & surrounding areas</span></li>
       </ul>
     </div>
+  </div>
+  <div class="wrap areas">
+    <p class="h">Face painter near you</p>
+    <ul>{areas.map((a) => <li><a href={`/face-painter-${a.slug}/`}>{a.name}</a></li>)}</ul>
   </div>
   <div class="wrap legal">
     <p>© {year} Simona's Face Painting. DBS checked & fully insured.</p>
@@ -66,6 +75,10 @@ const year = new Date().getFullYear();
   .social a { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--line-dark); opacity: 1; }
   .social a:hover { background: var(--pink); border-color: var(--pink); text-decoration: none; }
   .social :global(svg) { width: 20px; height: 20px; }
+  .sp { margin-top: 24px; }
+  .areas { margin-top: 40px; }
+  .areas ul { display: flex; flex-wrap: wrap; gap: 6px 16px; }
+  .areas li { margin: 0; font-size: .92rem; }
   .legal { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; margin-top: 48px; padding-top: 24px; border-top: 1px solid var(--line-dark); font-size: .85rem; color: var(--muted-on-dark); }
   .legal p { margin: 0; }
 </style>

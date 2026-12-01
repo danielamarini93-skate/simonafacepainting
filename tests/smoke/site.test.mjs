@@ -43,6 +43,23 @@ test('every URL from the old WordPress sitemap still exists, with a unique title
   }
 });
 
+test('every page in the sitemap: unique title & description, one H1, no broken internal links', async () => {
+  const xml = readFileSync('dist/sitemap-0.xml', 'utf8');
+  const urls = [...xml.matchAll(/<loc>https:\/\/simonafacepainting\.co\.uk([^<]*)<\/loc>/g)].map((m) => m[1]);
+  assert.ok(urls.length >= 35, `only ${urls.length} pages in sitemap`);
+  const titles = new Map(), descs = new Map(), links = new Set();
+  for (const u of urls) {
+    const html = await (await fetch(BASE + u)).text();
+    const t = html.match(/<title>([^<]+)<\/title>/)[1];
+    const d = html.match(/<meta name="description" content="([^"]+)"/)[1];
+    assert.ok(!titles.has(t), `${u} duplicates the title of ${titles.get(t)}`); titles.set(t, u);
+    assert.ok(!descs.has(d), `${u} duplicates the description of ${descs.get(d)}`); descs.set(d, u);
+    assert.equal((html.match(/<h1[\s>]/g) || []).length, 1, `one h1 on ${u}`);
+    for (const m of html.matchAll(/href="(\/[^"#?]*)"/g)) if (!m[1].startsWith('/_astro') && !/\.(png|jpg|webp|xml|ico)$/.test(m[1])) links.add(m[1]);
+  }
+  for (const l of links) assert.equal((await fetch(BASE + l)).status, 200, `broken internal link ${l}`);
+});
+
 test('hacked and placeholder WordPress pages are marked gone (410)', () => {
   const toml = readFileSync('netlify.toml', 'utf8');
   for (const p of ['/landing-1/', '/landing-2/', '/landing-3/', '/amen/']) {

@@ -1,0 +1,95 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import GalleryGrid from '../components/GalleryGrid.astro';
+import Reviews from '../components/Reviews.astro';
+import Logos from '../components/Logos.astro';
+import CtaBand from '../components/CtaBand.astro';
+import WhatsAppButton from '../components/WhatsAppButton.astro';
+import FaqList from '../components/FaqList.astro';
+import Icon from '../components/Icon.astro';
+import { occasions, type Occasion } from '../data/occasions';
+import { pick, byFile } from '../lib/gallery';
+import { site } from '../lib/site';
+import { faqSchema, serviceSchema, breadcrumbSchema } from '../lib/schema';
+
+export function getStaticPaths() {
+  return occasions.map((o) => ({ params: { occasion: o.slug }, props: { o } }));
+}
+const { o } = Astro.props as { o: Occasion };
+const path = `/${o.slug}/`;
+const hero = byFile(o.heroImage) ?? pick({ categories: o.gallery, featured: true })[0];
+const photos = pick({ categories: o.gallery, featured: true }).slice(0, 12);
+const faqs = o.faqs.map((f, i) => ({ id: `${o.slug}-${i}`, group: 'Booking' as const, q: f.q, a: [f.a] }));
+const crumbs = [{ name: o.name, path }];
+const others = occasions.filter((x) => x.slug !== o.slug);
+---
+<Base title={o.metaTitle} description={o.metaDescription} image={hero?.src.src} schema={[serviceSchema(o.title, o.metaDescription, path), faqSchema(faqs), breadcrumbSchema(crumbs)]}>
+  <PageHero title={o.title} lead={o.lead} image={hero?.src} imageAlt={hero?.alt} crumbs={crumbs} />
+
+  <section class="section">
+    <div class="wrap split">
+      <div class="prose" data-reveal>
+        {o.intro.map((p, i) => <p class={i === 0 ? 'lead strong' : ''}>{p}</p>)}
+        <div class="btn-row"><WhatsAppButton label="Get a free quote" message={o.waText} /></div>
+      </div>
+      <aside class="card" data-reveal>
+        <p class="eyebrow">Perfect for</p>
+        <ul class="good">{o.goodFor.map((g) => <li><Icon name="sparkle" /> {g}</li>)}</ul>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section section--pearl">
+    <div class="wrap">
+      <ul class="grid grid-3 inc">
+        {o.includes.map((h) => <li class="card" data-reveal><span class="num"><Icon name="sparkle" /></span><h3>{h.title}</h3><p class="muted">{h.text}</p></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="center head"><p class="eyebrow">Portfolio</p><h2>Designs we love</h2></div>
+      <GalleryGrid items={photos} id="occasion-gallery" eager={0} />
+    </div>
+  </section>
+
+  {o.slug === 'corporate-event-face-painting' && (
+    <section class="section section--white"><div class="wrap"><Logos /></div></section>
+  )}
+
+  <section class="section">
+    <div class="wrap">
+      <div class="center head"><p class="eyebrow">Kind words</p><h2>What clients say</h2></div>
+      <Reviews limit={3} />
+    </div>
+  </section>
+
+  <section class="section section--white">
+    <div class="wrap narrow">
+      <h2>Good to know</h2>
+      <FaqList items={faqs} />
+      <h2 class="h3 mt">Other events we cover</h2>
+      <ul class="pills">{others.map((x) => <li><a href={`/${x.slug}/`}>{x.name}</a></li>)}<li><a href="/services/childrens-face-painting/">Children’s parties</a></li></ul>
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>
+
+<style>
+  .strong { color: var(--text); }
+  .good { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+  .good li { display: flex; gap: 10px; align-items: center; }
+  .good :global(svg) { width: 16px; height: 16px; color: var(--pink-text); flex: none; }
+  .inc { list-style: none; margin: 0; padding: 0; }
+  .num { display: inline-grid; place-items: center; width: 44px; height: 44px; border-radius: 50%; background: var(--pink-soft); color: var(--pink-text); margin-bottom: 14px; }
+  .num :global(svg) { width: 20px; height: 20px; }
+  .head { margin-bottom: 32px; }
+  .h3 { font-size: 1.25rem; }
+  .mt { margin-top: 40px; }
+  .pills { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .pills li { padding: 7px 14px; border-radius: 999px; background: var(--cream); border: 1px solid var(--line); font-size: .92rem; }
+  .pills a { text-decoration: none; color: var(--pink-text); }
+</style>

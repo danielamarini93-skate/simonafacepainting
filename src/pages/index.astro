@@ -13,6 +13,7 @@ import CtaBand from '../components/CtaBand.astro';
 import Icon from '../components/Icon.astro';
 import { pick, byFile, mix } from '../lib/gallery';
 import { boroughs } from '../data/content';
+import { areaHref } from '../data/areas';
 import { site, DATE_WA_TEXT } from '../lib/site';
 import simona from '../assets/brand/simona.jpg';
 
@@ -142,7 +143,7 @@ const floral = byFile('adults-4a9af00c.jpg')!;
         <a class="btn" href="/areas-we-cover/">See all areas <Icon name="arrow" /></a>
       </div>
       <ul class="pills" data-reveal>
-        {boroughs.slice(0, 18).map((b) => <li>{b}</li>)}
+        {boroughs.slice(0, 18).map((b) => { const h = areaHref(b); return <li>{h ? <a href={h}>{b}</a> : b}</li>; })}
         <li class="plus"><a href="/areas-we-cover/">+ many more</a></li>
       </ul>
     </div>
@@ -195,6 +196,7 @@ const floral = byFile('adults-4a9af00c.jpg')!;
 
   .pills { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
   .pills li { padding: 8px 16px; border-radius: 2px; background: var(--paper); border: 1px solid var(--line); font-size: .92rem; }
+  .pills a { color: inherit; text-decoration: none; }
   .pills .plus { background: var(--pink-soft); border-color: transparent; }
   .pills .plus a { text-decoration: none; font-weight: 500; color: var(--pink-text); }
 
