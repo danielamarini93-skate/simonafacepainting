@@ -100,7 +100,7 @@ export const designs: Design[] = [
     slug: 'princess',
     name: 'Princess & fairy',
     title: 'Princess & Fairy Face Paint Ideas',
-    metaTitle: 'Princess Face Paint Ideas | Princess Party Face Painting',
+    metaTitle: 'Princess & Fairy Face Painter | Princess Party Ideas',
     metaDescription: 'Princess and fairy face paint ideas: crowns, tiaras, snow queens and fairy wings with glitter and gems. Real photos from London princess parties. Book a face painter.',
     lead: 'Crowns, tiaras, snow queens and fairy wings.',
     photos: ['kids-c0bd6932.jpg', 'kids-cc8cd90b.jpg', 'kids-628d8d47.jpg', 'kids-0fab9442.jpg', 'kids-9f26ee8a.jpg', 'glitter-tattoos-368badaf.jpg'],

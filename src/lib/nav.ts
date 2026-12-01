@@ -1,6 +1,6 @@
 import { services } from '../data/services';
 import { occasions } from '../data/occasions';
-const featuredEvents = ['corporate-event-face-painting', 'brand-activation-glitter-bar', 'family-fun-day-face-painting', 'wedding-face-painting', 'halloween-face-painting-london', 'christmas-face-painting-london'];
+const featuredEvents = ['corporate-event-face-painting', 'brand-activation-glitter-bar', 'family-fun-day-face-painting', 'football-face-painting', 'wedding-face-painting', 'halloween-face-painting-london', 'christmas-face-painting-london'];
 export const nav = [
   { href: '/about/', label: 'About' },
   { href: '/services/', label: 'Services', children: services.map((s) => ({ href: `/services/${s.slug}/`, label: s.name })) },

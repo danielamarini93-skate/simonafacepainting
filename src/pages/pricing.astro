@@ -8,10 +8,10 @@ import Reviews from '../components/Reviews.astro';
 import Icon from '../components/Icon.astro';
 import { pricing, getFaqs } from '../data/content';
 import { faqSchema, breadcrumbSchema } from '../lib/schema';
-const faqs = getFaqs(['minimum-booking', 'faces-per-hour', 'planning', 'packages', 'setup', 'areas']);
+const faqs = getFaqs(['cost', 'minimum-booking', 'faces-per-hour', 'planning', 'packages', 'setup', 'areas']);
 const included = ['Professional face paints, cosmetic glitters & make-up', 'All brushes, sponges & hygiene supplies', 'Design boards for guests to choose from', 'Friendly, DBS-checked & insured artist', 'Set-up and pack-down (not counted in your booked time)'];
 ---
-<Base title="Face Painting Prices London | Parties from £130" description="Face painting prices in London: private parties from £130, corporate events from £160. All materials included. Get a free, tailored quote." schema={[faqSchema(faqs), breadcrumbSchema([{ name: 'Pricing', path: '/pricing/' }])]} heroCta ownTopCta>
+<Base title="How Much Does a Face Painter Cost? | London Prices from £130" description="Face painter prices and hire costs in London: private parties from £130, corporate events from £160. All paints, glitter and materials included. Get a free quote." schema={[faqSchema(faqs), breadcrumbSchema([{ name: 'Pricing', path: '/pricing/' }])]} heroCta ownTopCta>
   <PageHero eyebrow="Pricing" title="Simple, transparent pricing" lead="All paints, glitter and materials included." crumbs={[{ name: 'Pricing', path: '/pricing/' }]} />
 
   <section class="section plans-section">

@@ -50,7 +50,7 @@ export const services: Service[] = [
     heroImage: 'kids-1bf337db.jpg',
     name: "Children's Face Painting",
     title: "Children's Face Painting in London",
-    metaTitle: "Children's Face Painting London | Kids' Party Face Painter",
+    metaTitle: "Kids' Party Face Painter London | Children's Face Painting",
     metaDescription:
       "Kids' party face painter in London. Unicorns, superheroes, tigers & princesses painted with skin-safe paints. DBS checked, insured. Message us on WhatsApp.",
     tagline: 'Unicorns, superheroes and tigers that make little faces light up.',
@@ -73,7 +73,7 @@ export const services: Service[] = [
     heroImage: 'glitter-bar-642f25d3.jpg',
     name: 'Glitter Bar',
     title: 'Glitter Bar Hire in London: Kids (7+) & Adults',
-    metaTitle: 'Glitter Bar Hire London | Festival Glitter for Kids & Adults',
+    metaTitle: 'Glitter Bar Hire London | Glitter Face Painter for Events',
     metaDescription:
       'Glitter bar hire in London for weddings, festivals, birthdays and corporate events. Eco-friendly biodegradable glitter applied by professional artists.',
     tagline: 'Instant sparkle and glam: festival glitter for faces, hair and body.',

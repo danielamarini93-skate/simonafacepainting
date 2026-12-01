@@ -7,7 +7,7 @@ import { occasions } from '../data/occasions';
 import { byFile } from '../lib/gallery';
 import { breadcrumbSchema } from '../lib/schema';
 const groups = [
-  { title: 'Corporate & brand events', slugs: ['corporate-event-face-painting', 'brand-activation-glitter-bar', 'store-event-face-painting', 'family-fun-day-face-painting', 'pride-glitter-face-paint'] },
+  { title: 'Corporate, brand & sports events', slugs: ['corporate-event-face-painting', 'brand-activation-glitter-bar', 'store-event-face-painting', 'family-fun-day-face-painting', 'football-face-painting', 'pride-glitter-face-paint'] },
   { title: 'Parties & celebrations', slugs: ['wedding-face-painting', 'hen-party-glitter-bar', 'teen-party-glitter-bar', 'baby-shower-glitter-bar', 'festival-glitter-bar', 'school-fair-face-painting'] },
   { title: 'Seasonal & cultural', slugs: ['halloween-face-painting-london', 'christmas-face-painting-london', 'easter-face-painting', 'eid-diwali-face-painting'] },
 ].map((g) => ({ ...g, items: g.slugs.map((s) => occasions.find((o) => o.slug === s)!).filter(Boolean) }));
