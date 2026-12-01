@@ -30,7 +30,7 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
       </ul>
     </nav>
 
-    <a class="btn btn--wa header-cta" href={whatsappUrl()} target="_blank" rel="noopener" data-track="whatsapp"><Icon name="whatsapp" /> Get a quote</a>
+    <a class="btn btn--wa header-cta" href="/contact/#quote" data-track="quote"><Icon name="mail" /> Get a quote</a>
 
     <a class="call-mobile" href={site.phoneHref} aria-label={`Call Simona on ${site.phoneDisplay}`}><Icon name="phone" /></a>
     <details class="nav-mobile">
@@ -45,7 +45,8 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
             </li>
           ))}
         </ul>
-        <a class="btn btn--wa" href={whatsappUrl()} target="_blank" rel="noopener" data-track="whatsapp"><Icon name="whatsapp" /> Message on WhatsApp</a>
+        <a class="btn btn--wa" href="/contact/#quote" data-track="quote"><Icon name="mail" /> Get a free quote</a>
+        <a class="btn btn--ghost drawer-wa" href={whatsappUrl()} target="_blank" rel="noopener" data-track="whatsapp"><Icon name="whatsapp" /> WhatsApp</a>
       </div>
     </details>
   </div>
@@ -93,6 +94,7 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
   .drawer a:not(.btn) { display: block; padding: 11px 8px; text-decoration: none; font-family: var(--font-head); font-size: 1.15rem; border-bottom: 1px solid var(--line-dark); }
   .drawer ul ul a:not(.btn) { font-family: var(--font-body); font-size: .98rem; padding-left: 20px; color: var(--muted-on-dark); }
   .drawer .btn { width: 100%; }
+  .drawer .drawer-wa { margin-top: 10px; }
 
   @media (min-width: 1080px) {
     .nav-desktop { display: block; }

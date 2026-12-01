@@ -1,9 +1,10 @@
 ---
-import WhatsAppButton from './WhatsAppButton.astro';
+import QuoteButton from './QuoteButton.astro';
+import { whatsappUrl } from '../lib/site';
 import Icon from './Icon.astro';
 import { site } from '../lib/site';
 interface Props { title?: string; text?: string; }
-const { title = 'Let’s add some sparkle to your event', text = 'Tell us your date, area and number of guests on WhatsApp and Simona will reply with availability and a quote, usually the same day.' } = Astro.props;
+const { title = 'Let’s add some sparkle to your event', text = 'Tell us your date, area and number of guests and Simona will reply with availability and a quote, usually the same day.' } = Astro.props;
 ---
 <section class="cta section section--dark">
   <div class="wrap center narrow">
@@ -11,8 +12,9 @@ const { title = 'Let’s add some sparkle to your event', text = 'Tell us your d
     <h2>{title}</h2>
     <p class="lead">{text}</p>
     <div class="btn-row">
-      <WhatsAppButton />
-      <a class="btn btn--ghost" href={site.phoneHref}><Icon name="phone" /> Call {site.phoneDisplay}</a>
+      <QuoteButton />
+      <a class="btn btn--ghost" href={whatsappUrl()} target="_blank" rel="noopener" data-track="whatsapp"><Icon name="whatsapp" /> WhatsApp</a>
+      <a class="btn btn--ghost" href={site.phoneHref}><Icon name="phone" /> Call</a>
     </div>
   </div>
 </section>

@@ -1,0 +1,12 @@
+---
+// Main call to action: opens the enquiry form on the Contact page (by email),
+// pre-selecting the event type / area when given. WhatsApp stays as a second option.
+import Icon from './Icon.astro';
+interface Props { label?: string; event?: string; area?: string; class?: string; }
+const { label = 'Get a free quote', event, area, class: cls = '' } = Astro.props;
+const q = new URLSearchParams();
+if (event) q.set('event', event);
+if (area) q.set('area', area);
+const href = `/contact/${q.size ? `?${q}` : ''}#quote`;
+---
+<a class={`btn btn--wa btn--quote ${cls}`} href={href} data-track="quote"><Icon name="mail" /> <span>{label}</span></a>

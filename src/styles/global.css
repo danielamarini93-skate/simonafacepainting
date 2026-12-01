@@ -151,3 +151,4 @@ p { margin: 0 0 1em; text-wrap: pretty; }
 
 /* Content starts close under the short page header */
 .page-hero.compact + .section { padding-top: 28px; }
+.cta-row { align-items: center; }

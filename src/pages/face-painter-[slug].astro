@@ -4,7 +4,8 @@ import PageHero from '../components/PageHero.astro';
 import GalleryGrid from '../components/GalleryGrid.astro';
 import Reviews from '../components/Reviews.astro';
 import CtaBand from '../components/CtaBand.astro';
-import WhatsAppButton from '../components/WhatsAppButton.astro';
+import QuoteButton from '../components/QuoteButton.astro';
+import WaLink from '../components/WaLink.astro';
 import Icon from '../components/Icon.astro';
 import Logos from '../components/Logos.astro';
 import { areas, getArea, type Area } from '../data/areas';
@@ -63,7 +64,7 @@ const waText = `Hi Simona! I'd like a quote for an event in ${a.name}.\nDate: \n
         <ul class="svc-links">
           {services.map((s) => <li><a href={`/services/${s.slug}/`}><Icon name="sparkle" /> {s.name}</a></li>)}
         </ul>
-        <div class="btn-row"><WhatsAppButton label={`Get a quote in ${a.name}`} message={waText} /></div>
+        <div class="btn-row cta-row"><QuoteButton label={`Get a quote in ${a.name}`} area={a.name} /><WaLink message={waText} /></div>
       </div>
       <div class="card" data-reveal>
         <h2 class="h3">Neighbourhoods we cover in {a.name}</h2>

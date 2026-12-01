@@ -1,7 +1,7 @@
 ---
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
-import WhatsAppButton from '../components/WhatsAppButton.astro';
+import QuoteButton from '../components/QuoteButton.astro';
 import FaqList from '../components/FaqList.astro';
 import CtaBand from '../components/CtaBand.astro';
 import Reviews from '../components/Reviews.astro';
@@ -28,7 +28,7 @@ const included = ['Professional face paints, cosmetic glitters & make-up', 'All 
             <h2>{p.name}</h2>
             <p class="price"><small>from</small> £{p.price}</p>
             <p class="muted">{p.text}</p>
-            <WhatsAppButton label="Get a quote" message={`Hi Simona! I'd like a quote (${p.name}).\nDate: \nArea / postcode: \nNumber of guests: `} />
+            <QuoteButton label="Get a quote" event={p.name} />
           </li>
         ))}
       </ul>

@@ -1,0 +1,48 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { occasions } from '../data/occasions';
+import { byFile } from '../lib/gallery';
+import { breadcrumbSchema } from '../lib/schema';
+const groups = [
+  { title: 'Corporate & brand events', slugs: ['corporate-event-face-painting', 'brand-activation-glitter-bar', 'store-event-face-painting', 'family-fun-day-face-painting', 'pride-glitter-face-paint'] },
+  { title: 'Parties & celebrations', slugs: ['wedding-face-painting', 'hen-party-glitter-bar', 'teen-party-glitter-bar', 'baby-shower-glitter-bar', 'festival-glitter-bar', 'school-fair-face-painting'] },
+  { title: 'Seasonal & cultural', slugs: ['halloween-face-painting-london', 'christmas-face-painting-london', 'easter-face-painting', 'eid-diwali-face-painting'] },
+].map((g) => ({ ...g, items: g.slugs.map((s) => occasions.find((o) => o.slug === s)!).filter(Boolean) }));
+const crumbs = [{ name: 'Events', path: '/events/' }];
+---
+<Base title="Events We Cover | Face Painting & Glitter Bars for Every Occasion" description="Face painting and glitter bars for corporate events, brand activations, weddings, hen parties, festivals, school fairs, Halloween, Christmas, Easter, Eid and Diwali across London." schema={[breadcrumbSchema(crumbs)]}>
+  <PageHero title="Events we cover" lead="From brand launches to birthday parties, Halloween to Diwali." crumbs={crumbs} />
+  {groups.map((g, gi) => (
+    <section class:list={['section', { 'section--pearl': gi % 2 === 1 }]}>
+      <div class="wrap">
+        <h2 class="gh">{g.title}</h2>
+        <ul class="evs">
+          {g.items.map((o) => { const p = byFile(o.heroImage); return (
+            <li>
+              <a href={`/${o.slug}/`}>
+                {p && <Image src={p.src} alt={p.alt} widths={[400, 640]} sizes="(min-width: 900px) 280px, 50vw" />}
+                <span class="name">{o.name}</span>
+                <span class="lead-s">{o.lead}</span>
+              </a>
+            </li>
+          ); })}
+        </ul>
+        {gi === 0 && <p class="port"><a href="/corporate-portfolio/">See our corporate portfolio →</a></p>}
+      </div>
+    </section>
+  ))}
+  <CtaBand />
+</Base>
+<style>
+  .gh { margin-bottom: 24px; }
+  .evs { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; grid-template-columns: repeat(auto-fill, minmax(min(46%, 240px), 1fr)); }
+  .evs a { display: grid; gap: 6px; text-decoration: none; color: inherit; }
+  .evs :global(img) { width: 100%; aspect-ratio: 1; object-fit: cover; border-radius: var(--radius-lg); }
+  .name { font-family: var(--font-head); font-size: 1.25rem; margin-top: 6px; }
+  .lead-s { color: var(--muted); font-size: .92rem; }
+  .port { margin-top: 24px; }
+  .port a { color: var(--pink-text); }
+</style>

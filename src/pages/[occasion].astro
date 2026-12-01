@@ -5,7 +5,8 @@ import GalleryGrid from '../components/GalleryGrid.astro';
 import Reviews from '../components/Reviews.astro';
 import Logos from '../components/Logos.astro';
 import CtaBand from '../components/CtaBand.astro';
-import WhatsAppButton from '../components/WhatsAppButton.astro';
+import QuoteButton from '../components/QuoteButton.astro';
+import WaLink from '../components/WaLink.astro';
 import FaqList from '../components/FaqList.astro';
 import Icon from '../components/Icon.astro';
 import { occasions, type Occasion } from '../data/occasions';
@@ -31,7 +32,7 @@ const others = occasions.filter((x) => x.slug !== o.slug);
     <div class="wrap split">
       <div class="prose" data-reveal>
         {o.intro.map((p, i) => <p class={i === 0 ? 'lead strong' : ''}>{p}</p>)}
-        <div class="btn-row"><WhatsAppButton label="Get a free quote" message={o.waText} /></div>
+        <div class="btn-row cta-row"><QuoteButton event={o.name} /><WaLink message={o.waText} /></div>
       </div>
       <aside class="card" data-reveal>
         <p class="eyebrow">Perfect for</p>
