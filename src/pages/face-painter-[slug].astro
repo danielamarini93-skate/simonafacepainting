@@ -45,7 +45,7 @@ const schema = {
   areaServed: [{ '@type': 'AdministrativeArea', name: a.name }, ...a.neighbourhoods.map((n) => ({ '@type': 'Place', name: n }))],
 };
 const crumbs = [{ name: 'Areas we cover', path: '/areas-we-cover/' }, { name: a.name, path }];
-const waText = `Hi Simona! I'd like a quote for an event in ${a.name}.\nDate: \nPostcode: \nNumber of guests: `;
+const waText = `Hello Simona, I would like a quote for an event in ${a.name}.\nDate: \nPostcode: \nNumber of guests: `;
 ---
 <Base
   title={[`Face Painter ${a.name} | Parties, Glitter & Events`, `Face Painter ${a.name} | Parties & Events`, `Face Painter ${a.name}`].find((t) => t.length <= 60)}

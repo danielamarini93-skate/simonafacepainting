@@ -46,7 +46,7 @@ export const occasions: Occasion[] = [
     gallery: ['corporate', 'adults', 'glitter-bar'],
     brands: true,
     corporate: true,
-    waText: "Hi Simona! I'd like a quote for a corporate event.\nCompany / venue: \nDate: \nNumber of guests: ",
+    waText: "Hello Simona, I would like a quote for a corporate event.\nCompany / venue: \nDate: \nNumber of guests: ",
   },
   {
     slug: 'corporate-glitter-bar',
@@ -74,7 +74,7 @@ export const occasions: Occasion[] = [
     gallery: ['glitter-bar', 'corporate', 'adults'],
     brands: true,
     corporate: true,
-    waText: "Hi Simona! I'd like a quote for a corporate glitter bar.\nCompany: \nDate & venue: \nNumber of guests: ",
+    waText: "Hello Simona, I would like a quote for a corporate glitter bar.\nCompany: \nDate & venue: \nNumber of guests: ",
   },
   {
     slug: 'luxury-glitter-bar',
@@ -100,7 +100,7 @@ export const occasions: Occasion[] = [
       { q: 'How do I book?', a: 'Send us your date, venue and guest numbers and we’ll put together a tailored quote.' },
     ],
     gallery: ['glitter-bar', 'adults'],
-    waText: "Hi Simona! I'd like a quote for a luxury glitter bar.\nEvent: \nDate & venue: \nNumber of guests: ",
+    waText: "Hello Simona, I would like a quote for a luxury glitter bar.\nEvent: \nDate & venue: \nNumber of guests: ",
   },
   {
     slug: 'product-launch-entertainment',
@@ -127,7 +127,7 @@ export const occasions: Occasion[] = [
     gallery: ['glitter-bar', 'corporate', 'adults'],
     brands: true,
     corporate: true,
-    waText: "Hi Simona! I'd like a quote for a product launch.\nBrand / agency: \nDate & venue: \nExpected guests: ",
+    waText: "Hello Simona, I would like a quote for a product launch.\nBrand / agency: \nDate & venue: \nExpected guests: ",
   },
   {
     slug: 'corporate-party-entertainment',
@@ -154,7 +154,7 @@ export const occasions: Occasion[] = [
     gallery: ['adults', 'glitter-bar', 'corporate'],
     brands: true,
     corporate: true,
-    waText: "Hi Simona! I'd like a quote for a corporate party.\nCompany: \nDate & venue: \nNumber of guests: ",
+    waText: "Hello Simona, I would like a quote for a corporate party.\nCompany: \nDate & venue: \nNumber of guests: ",
   },
   {
     slug: 'corporate-summer-party-entertainment',
@@ -181,7 +181,7 @@ export const occasions: Occasion[] = [
     gallery: ['adults', 'glitter-bar', 'kids'],
     brands: true,
     corporate: true,
-    waText: "Hi Simona! I'd like a quote for a summer party.\nCompany: \nDate & venue: \nNumber of guests: ",
+    waText: "Hello Simona, I would like a quote for a summer party.\nCompany: \nDate & venue: \nNumber of guests: ",
   },
   {
     slug: 'corporate-christmas-party-entertainment',
@@ -208,7 +208,7 @@ export const occasions: Occasion[] = [
     gallery: ['adults', 'glitter-bar', 'seasonal'],
     brands: true,
     corporate: true,
-    waText: "Hi Simona! I'd like a quote for a Christmas party.\nCompany: \nDate & venue: \nNumber of guests: ",
+    waText: "Hello Simona, I would like a quote for a Christmas party.\nCompany: \nDate & venue: \nNumber of guests: ",
   },
   {
     slug: 'halloween-glitter-bar',
@@ -233,7 +233,7 @@ export const occasions: Occasion[] = [
       { q: 'Can you combine glitter and face painting?', a: 'Yes. Many events book both: glitter for adults and Halloween face painting for anyone who wants the full look.' },
     ],
     gallery: ['seasonal', 'glitter-bar'],
-    waText: "Hi Simona! I'd like a quote for a Halloween glitter bar.\nDate: \nVenue: \nNumber of guests: ",
+    waText: "Hello Simona, I would like a quote for a Halloween glitter bar.\nDate: \nVenue: \nNumber of guests: ",
   },
   {
     slug: 'birthday-party-face-painter-london',
@@ -259,7 +259,7 @@ export const occasions: Occasion[] = [
       { q: 'What age is face painting for?', a: 'From age 3. Younger children can have a small design on the hand or arm.' },
     ],
     gallery: ['kids', 'glitter-tattoos'],
-    waText: "Hi Simona! I'd like a quote for a birthday party.\nDate: \nArea / postcode: \nNumber of children: ",
+    waText: "Hello Simona, I would like a quote for a birthday party.\nDate: \nArea / postcode: \nNumber of children: ",
   },
   {
     slug: 'private-party-face-painting',
@@ -284,7 +284,7 @@ export const occasions: Occasion[] = [
       { q: 'How much does it cost?', a: 'Private parties start from £130, including all materials.' },
     ],
     gallery: ['adults', 'kids', 'glitter-bar'],
-    waText: "Hi Simona! I'd like a quote for a private party.\nOccasion: \nDate: \nArea / postcode: \nNumber of guests: ",
+    waText: "Hello Simona, I would like a quote for a private party.\nOccasion: \nDate: \nArea / postcode: \nNumber of guests: ",
   },
   {
     slug: 'brand-activation-glitter-bar',
@@ -312,7 +312,7 @@ export const occasions: Occasion[] = [
     gallery: ['glitter-bar', 'adults', 'corporate'],
     brands: true,
     corporate: true,
-    waText: "Hi Simona! I'd like a quote for a brand activation.\nBrand / agency: \nDate & venue: \nExpected footfall: ",
+    waText: "Hello Simona, I would like a quote for a brand activation.\nBrand / agency: \nDate & venue: \nExpected footfall: ",
   },
   {
     slug: 'store-event-face-painting',
@@ -340,7 +340,7 @@ export const occasions: Occasion[] = [
     gallery: ['corporate', 'kids', 'glitter-tattoos'],
     brands: true,
     corporate: true,
-    waText: "Hi Simona! I'd like a quote for an in-store event.\nStore / centre: \nDate: \nHours: ",
+    waText: "Hello Simona, I would like a quote for an in-store event.\nStore / centre: \nDate: \nHours: ",
   },
   {
     slug: 'family-fun-day-face-painting',
@@ -368,7 +368,7 @@ export const occasions: Occasion[] = [
     gallery: ['corporate', 'kids', 'glitter-tattoos'],
     brands: true,
     corporate: true,
-    waText: "Hi Simona! I'd like a quote for a family fun day.\nCompany: \nDate & venue: \nExpected number of children: ",
+    waText: "Hello Simona, I would like a quote for a family fun day.\nCompany: \nDate & venue: \nExpected number of children: ",
   },
   {
     slug: 'football-face-painting',
@@ -396,7 +396,7 @@ export const occasions: Occasion[] = [
     gallery: ['corporate', 'kids', 'glitter-tattoos'],
     brands: true,
     corporate: true,
-    waText: "Hi Simona! I'd like a quote for a football / sports event.\nClub / team: \nDate & venue: \nExpected number of fans: ",
+    waText: "Hello Simona, I would like a quote for a football / sports event.\nClub / team: \nDate & venue: \nExpected number of fans: ",
   },
   {
     slug: 'festival-glitter-bar',
@@ -422,7 +422,7 @@ export const occasions: Occasion[] = [
       { q: 'Is your glitter biodegradable?', a: 'Yes. We use eco-friendly, cosmetic-grade biodegradable glitter.' },
     ],
     gallery: ['glitter-bar', 'adults'],
-    waText: "Hi Simona! I'd like a quote for a festival.\nFestival: \nDates: \nExpected attendance: ",
+    waText: "Hello Simona, I would like a quote for a festival.\nFestival: \nDates: \nExpected attendance: ",
   },
   {
     slug: 'hen-party-glitter-bar',
@@ -448,7 +448,7 @@ export const occasions: Occasion[] = [
       { q: 'How much does it cost?', a: 'Private bookings start from £130. Tell us your group size and we’ll send a quote.' },
     ],
     gallery: ['glitter-bar', 'adults'],
-    waText: "Hi Simona! I'd like a glitter bar for a hen party.\nDate: \nArea / venue: \nNumber of guests: ",
+    waText: "Hello Simona, I would like a glitter bar for a hen party.\nDate: \nArea / venue: \nNumber of guests: ",
   },
   {
     slug: 'teen-party-glitter-bar',
@@ -474,7 +474,7 @@ export const occasions: Occasion[] = [
       { q: 'How much does it cost?', a: 'Private parties start from £130. Message us with your date and number of guests.' },
     ],
     gallery: ['glitter-bar'],
-    waText: "Hi Simona! I'd like a glitter bar for a teen party.\nDate: \nArea / venue: \nNumber of guests: ",
+    waText: "Hello Simona, I would like a glitter bar for a teen party.\nDate: \nArea / venue: \nNumber of guests: ",
   },
   {
     slug: 'wedding-face-painting',
@@ -500,7 +500,7 @@ export const occasions: Occasion[] = [
       { q: 'Do you need a table and space at the venue?', a: 'Just a small area with good light is ideal. We can bring a table and chairs if needed.' },
     ],
     gallery: ['adults', 'glitter-bar', 'kids'],
-    waText: "Hi Simona! I'd love a quote for our wedding.\nDate: \nVenue: \nNumber of guests: ",
+    waText: "Hello Simona, I would like a quote for our wedding.\nDate: \nVenue: \nNumber of guests: ",
   },
   {
     slug: 'school-fair-face-painting',
@@ -526,7 +526,7 @@ export const occasions: Occasion[] = [
       { q: 'What do you need on the day?', a: 'A covered spot if it’s outdoors and good light. We can bring a gazebo, table and chairs if needed.' },
     ],
     gallery: ['kids', 'glitter-tattoos'],
-    waText: "Hi Simona! I'd like a quote for a school fair / fun day.\nSchool or event: \nDate: \nExpected number of children: ",
+    waText: "Hello Simona, I would like a quote for a school fair / fun day.\nSchool or event: \nDate: \nExpected number of children: ",
   },
   {
     slug: 'easter-face-painting',
@@ -551,7 +551,7 @@ export const occasions: Occasion[] = [
       { q: 'Can you work at a garden centre or shop?', a: 'Yes. We work at garden centres, cafés and shopping centres, often for the whole day.' },
     ],
     gallery: ['kids', 'glitter-tattoos'],
-    waText: "Hi Simona! I'd like a quote for an Easter event.\nDate: \nVenue / area: \nNumber of children: ",
+    waText: "Hello Simona, I would like a quote for an Easter event.\nDate: \nVenue / area: \nNumber of children: ",
   },
   {
     slug: 'pride-glitter-face-paint',
@@ -578,7 +578,7 @@ export const occasions: Occasion[] = [
     gallery: ['adults', 'glitter-bar', 'glitter-tattoos'],
     brands: true,
     corporate: true,
-    waText: "Hi Simona! I'd like a quote for a Pride event.\nDate: \nVenue / company: \nNumber of guests: ",
+    waText: "Hello Simona, I would like a quote for a Pride event.\nDate: \nVenue / company: \nNumber of guests: ",
   },
   {
     slug: 'baby-shower-glitter-bar',
@@ -603,7 +603,7 @@ export const occasions: Occasion[] = [
       { q: 'How much does it cost?', a: 'Private bookings start from £130. Tell us your guest numbers for a quote.' },
     ],
     gallery: ['glitter-bar', 'adults'],
-    waText: "Hi Simona! I'd like a glitter bar for a baby shower.\nDate: \nArea / venue: \nNumber of guests: ",
+    waText: "Hello Simona, I would like a glitter bar for a baby shower.\nDate: \nArea / venue: \nNumber of guests: ",
   },
   {
     slug: 'eid-diwali-face-painting',
@@ -628,7 +628,7 @@ export const occasions: Occasion[] = [
       { q: 'Do you work at community centres?', a: 'Yes, and we can bring several artists for large community events.' },
     ],
     gallery: ['kids', 'adults', 'glitter-tattoos'],
-    waText: "Hi Simona! I'd like a quote for a celebration.\nOccasion: \nDate: \nArea / venue: \nNumber of guests: ",
+    waText: "Hello Simona, I would like a quote for a celebration.\nOccasion: \nDate: \nArea / venue: \nNumber of guests: ",
   },
   {
     slug: 'halloween-face-painting-london',
@@ -654,7 +654,7 @@ export const occasions: Occasion[] = [
       { q: 'Are the designs suitable for young children?', a: 'Yes. Little ones can choose friendly designs like pumpkins, bats, cats and ghosts.' },
     ],
     gallery: ['seasonal'],
-    waText: "Hi Simona! I'd like a quote for a Halloween event.\nDate: \nArea / venue: \nNumber of guests: ",
+    waText: "Hello Simona, I would like a quote for a Halloween event.\nDate: \nArea / venue: \nNumber of guests: ",
   },
   {
     slug: 'christmas-face-painting-london',
@@ -679,7 +679,7 @@ export const occasions: Occasion[] = [
       { q: 'Do you do Christmas staff parties?', a: 'Yes. Glitter looks and festive face art work really well for adults at staff parties.' },
     ],
     gallery: ['seasonal', 'kids'],
-    waText: "Hi Simona! I'd like a quote for a Christmas event.\nDate: \nArea / venue: \nNumber of guests: ",
+    waText: "Hello Simona, I would like a quote for a Christmas event.\nDate: \nArea / venue: \nNumber of guests: ",
   },
 ];
 

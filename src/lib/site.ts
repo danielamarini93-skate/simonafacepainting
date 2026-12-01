@@ -15,10 +15,10 @@ export const site = {
 };
 
 export const DEFAULT_WA_TEXT =
-  "Hi Simona! I'd love a quote for my event.\nDate: \nArea / postcode: \nNumber of guests: \nType of event: ";
+  "Hello Simona, I would like a quote for an event.\nDate: \nArea / postcode: \nNumber of guests: \nType of event: ";
 
 export function whatsappUrl(text: string = DEFAULT_WA_TEXT): string {
   return `https://wa.me/${site.phoneE164}?text=${encodeURIComponent(text)}`;
 }
 
-export const DATE_WA_TEXT = "Hi Simona! Could I have a free quote?\nDate: \nArea / postcode: \nType of event: \nNumber of guests: ";
+export const DATE_WA_TEXT = "Hello Simona, I would like a quote for an event.\nDate: \nArea / postcode: \nType of event: \nNumber of guests: ";
