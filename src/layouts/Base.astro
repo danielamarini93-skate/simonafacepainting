@@ -123,9 +123,6 @@ const gscToken = import.meta.env.PUBLIC_GSC_VERIFICATION;
   /* Home page: the hero's own button is the WhatsApp at the top, so the bar waits */
   body.home-hero:not(.scrolled-past) .header-cta,
   body.home-hero:not(.scrolled-past) .call-mobile { display: none; }
-  /* home: the big logo is in the hero, so the small header logo waits until you scroll */
-  body.hero-cta.home-hero:not(.scrolled-past) .site-header.overlay .badge { opacity: 0; }
-  .site-header .badge { transition: opacity .3s ease; }
   .wa-fab svg { width: 30px; height: 30px; }
   @media (min-width: 900px) {
     .wa-fab { display: grid; }
