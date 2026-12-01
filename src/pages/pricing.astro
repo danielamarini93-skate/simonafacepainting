@@ -11,14 +11,14 @@ import { faqSchema, breadcrumbSchema } from '../lib/schema';
 const faqs = getFaqs(['minimum-booking', 'faces-per-hour', 'planning', 'packages', 'setup', 'areas']);
 const included = ['Professional face paints, cosmetic glitters & make-up', 'All brushes, sponges & hygiene supplies', 'Design boards for guests to choose from', 'Friendly, DBS-checked & insured artist', 'Set-up and pack-down (not counted in your booked time)'];
 ---
-<Base title="Face Painting Prices London | Parties from £130" description="Face painting prices in London: 1 hour from £130, private parties from £160 (2 hrs), corporate events from £190 and weddings from £320. All materials included. Get a tailored quote on WhatsApp." schema={[faqSchema(faqs), breadcrumbSchema([{ name: 'Pricing', path: '/pricing/' }])]} heroCta ownTopCta>
+<Base title="Face Painting Prices London | Parties from £130" description="Face painting prices in London: private parties from £130, corporate events from £160 and weddings from £320. All materials included. Get a tailored quote on WhatsApp." schema={[faqSchema(faqs), breadcrumbSchema([{ name: 'Pricing', path: '/pricing/' }])]} heroCta ownTopCta>
   <PageHero eyebrow="Pricing" title="Simple, transparent pricing" lead="All paints, glitter and materials included." crumbs={[{ name: 'Pricing', path: '/pricing/' }]} />
 
   <section class="section plans-section">
     <div class="wrap">
       <ul class="summary" aria-label="Starting prices">
         {pricing.map((p, i) => (
-          <li><a href={`#plan-${i}`}><span class="s-name">{p.name}</span><span class="s-price"><small>from</small> £{p.price}</span><span class="s-meta">{p.hours === 1 ? '1 hour' : `${p.hours} hrs min`}</span></a></li>
+          <li><a href={`#plan-${i}`}><span class="s-name">{p.name}</span><span class="s-price"><small>from</small> £{p.price}</span></a></li>
         ))}
       </ul>
       <ul class="plans">
@@ -27,12 +27,8 @@ const included = ['Professional face paints, cosmetic glitters & make-up', 'All 
             {p.popular && <span class="tag">Most booked</span>}
             <h2>{p.name}</h2>
             <p class="price"><small>from</small> £{p.price}</p>
-            <ul class="facts">
-              <li><Icon name="check" /> {p.hours === 1 ? '1 hour' : `Minimum ${p.hours} hours`}</li>
-              <li><Icon name="check" /> {p.guests}</li>
-            </ul>
             <p class="muted">{p.text}</p>
-            <WhatsAppButton label="Get a quote" message={`Hi Simona! I'd like a quote for ${p.name.toLowerCase().replace(/s$/, '')}.\nDate: \nArea / postcode: \nNumber of guests: `} />
+            <WhatsAppButton label="Get a quote" message={`Hi Simona! I'd like a quote (${p.name}).\nDate: \nArea / postcode: \nNumber of guests: `} />
           </li>
         ))}
       </ul>
@@ -81,16 +77,15 @@ const included = ['Professional face paints, cosmetic glitters & make-up', 'All 
 </Base>
 <style>
   .plans-section { padding-top: 20px; }
-  .summary { list-style: none; margin: 0 0 28px; padding: 0; display: grid; grid-template-columns: repeat(2, 1fr); gap: 8px; }
+  .summary { list-style: none; margin: 0 0 28px; padding: 0; display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
   .summary a { display: grid; gap: 2px; padding: 14px 8px; text-align: center; text-decoration: none; border: 1px solid var(--line); border-radius: var(--radius-lg); background: var(--paper); }
-  .summary li:nth-child(2) a { border-color: rgba(155,47,217,.65); background: linear-gradient(160deg, rgba(106,47,224,.22), var(--paper)); }
+  .summary li:first-child a { border-color: rgba(155,47,217,.65); background: linear-gradient(160deg, rgba(106,47,224,.22), var(--paper)); }
   .s-name { font-size: .78rem; letter-spacing: .08em; text-transform: uppercase; color: var(--muted); }
   .s-price { font-family: var(--font-head); font-size: 1.7rem; line-height: 1.1; }
   .s-price small { font-family: var(--font-body); font-size: .62rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
   .s-meta { font-size: .78rem; color: var(--pink-text); }
   .plan { scroll-margin-top: 90px; }
   @media (min-width: 900px) { .summary { display: none; } }
-  @media (min-width: 1100px) { .plans { grid-template-columns: repeat(4, 1fr) !important; } }
   .plans { list-style: none; margin: 0; padding: 0; display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 300px), 1fr)); }
   .plan { position: relative; display: flex; flex-direction: column; gap: 6px; padding: 36px 30px; border-radius: var(--radius-lg); background: var(--paper); border: 1px solid var(--line); }
   .plan.popular { background: linear-gradient(160deg, rgba(106,47,224,.22), rgba(195,39,159,.1) 45%, var(--paper) 75%); border-color: rgba(155,47,217,.65); box-shadow: 0 30px 70px -30px rgba(155,47,217,.6); }
