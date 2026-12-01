@@ -90,11 +90,11 @@ test('no more than one WhatsApp button is visible in the first screen of each pa
       await page.goto(BASE + u); await page.waitForTimeout(500);
       // the three plan cards on /pricing/ are one choice (pick a package), counted once
       const n = await page.evaluate(() => [...document.querySelectorAll('a[href*="wa.me"]:not(.plan a)')].filter((a) => {
+        if (a.closest('details:not([open])')) return false; // inside the closed mobile menu
         const r = a.getBoundingClientRect(); let e = a, op = 1;
         while (e) { const cs = getComputedStyle(e); if (cs.display === 'none') return false; op *= +cs.opacity; e = e.parentElement; }
         return r.width > 0 && r.bottom > 0 && r.top < innerHeight && op > 0.1;
       }).length + (document.querySelector('.plan a[href*="wa.me"]') && [...document.querySelectorAll('.plan a[href*="wa.me"]')].some((a) => { const r = a.getBoundingClientRect(); return r.bottom > 0 && r.top < innerHeight && getComputedStyle(a).display !== 'none'; }) ? 1 : 0));
-      // contact page: the header's 'Get a quote' stays visible by request, next to the page's own WhatsApp card
       const max = u === '/contact/' && vp.width >= 1080 ? 2 : 1;
       assert.ok(n <= max, `${u} at ${vp.width}px shows ${n} WhatsApp buttons`);
       if (u === '/') assert.equal(n, 1, 'home hero keeps its WhatsApp button');
@@ -103,15 +103,19 @@ test('no more than one WhatsApp button is visible in the first screen of each pa
   }
 });
 
-test('nothing is fixed to the bottom of the screen on phones', async () => {
+test('on phones only the small WhatsApp bubble is fixed to the screen, and only after scrolling', async () => {
   const page = await browser.newPage({ viewport: { width: 390, height: 844 } });
-  await page.goto(BASE + '/pricing/'); await page.mouse.wheel(0, 2000); await page.waitForTimeout(600);
-  const fixed = await page.evaluate(() => [...document.querySelectorAll('body *')].filter((e) => {
+  const fixedBottom = () => page.evaluate(() => [...document.querySelectorAll('body *')].filter((e) => {
     const cs = getComputedStyle(e); const r = e.getBoundingClientRect();
     if (e.closest('details:not([open])')) return false; // closed menu
-    return cs.position === 'fixed' && cs.display !== 'none' && +cs.opacity > 0.1 && r.height > 0 && r.bottom >= innerHeight - 4;
+    return cs.position === 'fixed' && cs.display !== 'none' && +cs.opacity > 0.1 && r.height > 0 && r.bottom >= innerHeight - 40;
   }).map((e) => e.className));
-  assert.deepEqual(fixed, []);
+  await page.goto(BASE + '/pricing/'); await page.waitForTimeout(400);
+  assert.deepEqual(await fixedBottom(), [], 'nothing at the bottom before scrolling');
+  await page.mouse.wheel(0, 2000); await page.waitForTimeout(600);
+  assert.deepEqual(await fixedBottom(), ['wa-fab']);
+  const box = await page.locator('.wa-fab').boundingBox();
+  assert.ok(box.width <= 60 && box.x > 300, 'small bubble on the right');
   await page.close();
 });
 

@@ -7,6 +7,10 @@ import { services } from '../data/services';
 import { occasions } from '../data/occasions';
 import { areas } from '../data/areas';
 const year = new Date().getFullYear();
+const pick = (slugs: string[]) => slugs.map((sl) => occasions.find((o) => o.slug === sl)!).filter(Boolean);
+const privateEvents = pick(['birthday-party-face-painter-london', 'private-party-face-painting', 'wedding-face-painting', 'festival-glitter-bar', 'hen-party-glitter-bar', 'teen-party-glitter-bar', 'baby-shower-glitter-bar', 'school-fair-face-painting']);
+const corporateEvents = pick(['corporate-event-face-painting', 'corporate-glitter-bar', 'luxury-glitter-bar', 'family-fun-day-face-painting', 'corporate-party-entertainment', 'corporate-summer-party-entertainment', 'corporate-christmas-party-entertainment', 'brand-activation-glitter-bar', 'product-launch-entertainment', 'store-event-face-painting', 'football-face-painting']);
+const seasonalEvents = pick(['halloween-face-painting-london', 'halloween-glitter-bar', 'christmas-face-painting-london', 'easter-face-painting', 'pride-glitter-face-paint', 'eid-diwali-face-painting']);
 ---
 <footer class="site-footer">
   <div class="wrap cols">
@@ -20,38 +24,49 @@ const year = new Date().getFullYear();
       </div>
     </div>
     <div>
-      <p class="h">Services</p>
-      <ul>{services.map((s) => <li><a href={`/services/${s.slug}/`}>{s.name}</a></li>)}</ul>
-    </div>
-    <div>
-      <p class="h">Explore</p>
+      <details class="fg" open data-fold><summary class="h">Services</summary>
       <ul>
-        <li><a href="/gallery/">Gallery</a></li>
-        <li><a href="/pricing/">Pricing</a></li>
-        <li><a href="/areas-we-cover/">Areas we cover</a></li>
-        <li><a href="/events/">All events</a></li>
+        {services.map((s) => <li><a href={`/services/${s.slug}/`}>{s.name}</a></li>)}
         <li><a href="/face-paint-ideas/">Face paint ideas</a></li>
-        <li><a href="/corporate-portfolio/">Corporate portfolio</a></li>
-        <li><a href="/about/">About Simona</a></li>
-        <li><a href="/faqs/">FAQs</a></li>
-        <li><a href="/reviews/">Reviews</a></li>
-      </ul>
-      <p class="h sp">Events</p>
-      <ul>{occasions.map((o) => <li><a href={`/${o.slug}/`}>{o.name}</a></li>)}</ul>
+        <li><a href="/pricing/">Pricing</a></li>
+      </ul></details>
+      <details class="fg sp" open data-fold><summary class="h">Private events</summary>
+      <ul>{privateEvents.map((o) => <li><a href={`/${o.slug}/`}>{o.name}</a></li>)}</ul></details>
     </div>
     <div>
-      <p class="h">Get in touch</p>
+      <details class="fg" open data-fold><summary class="h">Corporate</summary>
+      <ul>
+        <li><a href="/corporate-brand-entertainment/">Corporate & brand events</a></li>
+        {corporateEvents.map((o) => <li><a href={`/${o.slug}/`}>{o.name}</a></li>)}
+        <li><a href="/corporate-portfolio/">Our corporate work</a></li>
+        <li><a href="/corporate-enquiry/">Corporate enquiry</a></li>
+      </ul></details>
+      <details class="fg sp" open data-fold><summary class="h">Seasonal</summary>
+      <ul>{seasonalEvents.map((o) => <li><a href={`/${o.slug}/`}>{o.name}</a></li>)}</ul></details>
+    </div>
+    <div>
+      <details class="fg" open data-fold><summary class="h">Simona's Face Painting</summary>
+      <ul>
+        <li><a href="/about/">About Simona</a></li>
+        <li><a href="/gallery/">Gallery</a></li>
+        <li><a href="/reviews/">Reviews</a></li>
+        <li><a href="/faqs/">FAQs</a></li>
+        <li><a href="/insurance-dbs-safety/">Insurance, DBS & safety</a></li>
+        <li><a href="/events/">All events</a></li>
+        <li><a href="/areas-we-cover/">Areas we cover</a></li>
+        <li><a href="/contact/">Contact us</a></li>
+      </ul></details>
+      <details class="fg sp" open><summary class="h">Get in touch</summary>
       <ul class="contact">
-        <li><a href={whatsappUrl()} target="_blank" rel="noopener" data-track="whatsapp"><Icon name="whatsapp" /> WhatsApp</a></li>
-        <li><a href={site.phoneHref}><Icon name="phone" /> {site.phoneDisplay}</a></li>
+        <li><a href={whatsappUrl()} target="_blank" rel="noopener" data-track="whatsapp"><Icon name="whatsapp" /> WhatsApp {site.phoneDisplay}</a></li>
         <li><a href={`mailto:${site.email}`}><Icon name="mail" /> {site.email}</a></li>
         <li><span><Icon name="pin" /> London & surrounding areas</span></li>
-      </ul>
+      </ul></details>
     </div>
   </div>
   <div class="wrap areas">
-    <p class="h">Face painter near you</p>
-    <ul>{areas.filter((a) => !['Surrey', 'Essex'].includes(a.region) || a.county).sort((x, y) => x.name.localeCompare(y.name)).map((a) => <li><a href={`/face-painter-${a.slug}/`}>{a.name}</a></li>)}</ul>
+    <details class="fg" open data-fold><summary class="h">Face painter near you</summary>
+      <ul>{areas.filter((a) => !['Surrey', 'Essex'].includes(a.region) || a.county).sort((x, y) => x.name.localeCompare(y.name)).map((a) => <li><a href={`/face-painter-${a.slug}/`}>{a.name}</a></li>)}</ul></details>
   </div>
   <div class="wrap legal">
     <p>© {year} Simona's Face Painting. DBS checked & fully insured.</p>
@@ -59,17 +74,24 @@ const year = new Date().getFullYear();
   </div>
 </footer>
 
+<script>
+  // Phones: footer link groups start folded (tap a heading to open). Without JS they stay open.
+  if (matchMedia('(max-width: 899px)').matches) document.querySelectorAll<HTMLDetailsElement>('[data-fold]').forEach((d) => (d.open = false));
+</script>
+
 <style>
-  .site-footer { background: var(--ink); color: var(--pearl); padding: 72px 0 110px; border-top: 1px solid var(--line-dark); }
-  .cols { display: grid; gap: 36px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); }
-  .cols > :first-child { grid-column: span 1; }
-  @media (min-width: 900px) { .cols { grid-template-columns: 1.4fr 1fr 1fr 1.3fr; } }
+  .site-footer { background: var(--ink); color: var(--pearl); padding: 72px 0 96px; border-top: 1px solid var(--line-dark); }
+  .cols { display: grid; gap: 36px 24px; grid-template-columns: 1fr 1fr; }
+  .cols > :first-child { grid-column: 1 / -1; }
+  @media (min-width: 900px) { .cols > :first-child { grid-column: auto; } }
+  @media (min-width: 900px) { .cols { grid-template-columns: 1.3fr 1fr 1fr 1.1fr; } }
   .brand { display: block; width: 160px; margin-bottom: 16px; opacity: 1; }
   .brand :global(img) { width: 100%; height: auto; }
   .muted-dark { color: var(--muted-on-dark); font-size: .95rem; max-width: 34ch; }
   .h { font-family: var(--font-body); font-weight: 500; letter-spacing: .22em; text-transform: uppercase; font-size: .8rem; color: var(--pink-text); margin-bottom: .8em; }
   ul { list-style: none; margin: 0; padding: 0; }
-  li { margin-bottom: .45em; }
+  li { margin-bottom: .15em; }
+  li a { display: inline-block; padding: 5px 0; }
   a { text-decoration: none; color: var(--pearl); opacity: .88; }
   a:hover { opacity: 1; color: #fff; text-decoration: underline; text-underline-offset: 4px; }
   .contact a, .contact span { display: inline-flex; gap: 10px; align-items: center; overflow-wrap: anywhere; font-size: .95rem; }
@@ -79,6 +101,19 @@ const year = new Date().getFullYear();
   .social a:hover { background: var(--pink); border-color: var(--pink); text-decoration: none; }
   .social :global(svg) { width: 20px; height: 20px; }
   .sp { margin-top: 24px; }
+  .fg > summary { list-style: none; cursor: default; }
+  .fg > summary::-webkit-details-marker { display: none; }
+  @media (max-width: 899px) {
+    .cols { grid-template-columns: 1fr; gap: 0; }
+    .cols > :first-child { margin-bottom: 24px; }
+    .fg { border-top: 1px solid var(--line-dark); }
+    .fg.sp { margin-top: 0; }
+    .fg > summary { cursor: pointer; display: flex; justify-content: space-between; align-items: center; min-height: 52px; margin: 0; }
+    .fg > summary::after { content: '+'; font-size: 1.3rem; letter-spacing: 0; color: var(--pearl); }
+    .fg[open] > summary::after { content: '–'; }
+    .fg > ul { padding-bottom: 14px; }
+    .areas { margin-top: 0; border-bottom: 1px solid var(--line-dark); }
+  }
   .areas { margin-top: 40px; }
   .areas ul { display: flex; flex-wrap: wrap; gap: 6px 16px; }
   .areas li { margin: 0; font-size: .92rem; }

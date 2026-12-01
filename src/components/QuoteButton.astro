@@ -3,7 +3,7 @@
 // pre-selecting the event type / area when given. WhatsApp stays as a second option.
 import Icon from './Icon.astro';
 interface Props { label?: string; event?: string; area?: string; class?: string; corporate?: boolean; }
-const { label = 'Get a free quote', event, area, class: cls = '', corporate = false } = Astro.props;
+const { label = 'Contact us', event, area, class: cls = '', corporate = false } = Astro.props;
 const q = new URLSearchParams();
 if (event) q.set('event', event);
 if (area) q.set('area', area);

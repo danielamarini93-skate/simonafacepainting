@@ -23,7 +23,7 @@ export const occasions: Occasion[] = [
   {
     slug: 'corporate-event-face-painting',
     name: 'Corporate events',
-    title: 'Corporate Face Painting & Event Entertainment in London',
+    title: 'Corporate Face Painting in London',
     metaTitle: 'Corporate Face Painting & Event Entertainment London',
     metaDescription: 'Face painting and glitter bars for staff parties, family fun days, store events and brand activations in London. Trusted by Pret, LinkedIn & Decathlon.',
     lead: 'Staff parties, family days, store events and brand activations.',
@@ -132,7 +132,7 @@ export const occasions: Occasion[] = [
   {
     slug: 'corporate-party-entertainment',
     name: 'Corporate parties',
-    title: 'Corporate Party Entertainment: Face Art & Glitter Bars',
+    title: 'Glitter Bars & Face Art for Corporate Parties',
     metaTitle: 'Corporate Party Entertainment London | Glitter Bar',
     metaDescription: 'Corporate party entertainment in London: a glitter bar, face art and glitter tattoos for staff parties, office celebrations and client events. Trusted by Pret & LinkedIn.',
     lead: 'Give your team something to queue for, and remember.',
@@ -159,7 +159,7 @@ export const occasions: Occasion[] = [
   {
     slug: 'corporate-summer-party-entertainment',
     name: 'Summer parties',
-    title: 'Corporate Summer Party Entertainment',
+    title: 'Summer Party Glitter & Face Painting',
     metaTitle: 'Corporate Summer Party Entertainment London',
     metaDescription: 'Summer party entertainment for companies in London: face painting for families, a festival glitter bar for adults and glitter tattoos. Outdoor-ready with gazebo.',
     lead: 'Festival glitter for the team, face painting for the families.',
@@ -186,7 +186,7 @@ export const occasions: Occasion[] = [
   {
     slug: 'corporate-christmas-party-entertainment',
     name: 'Christmas parties',
-    title: 'Corporate Christmas Party Entertainment',
+    title: 'Christmas Party Glitter Bar & Face Art',
     metaTitle: 'Corporate Christmas Party Entertainment London | Glitter Bar',
     metaDescription: 'Christmas party entertainment for companies in London: a festive glitter bar for staff, Christmas face painting for families and grotto events. Book early for December.',
     lead: 'Gold, silver and snowflake sparkle for the office party.',
@@ -289,7 +289,7 @@ export const occasions: Occasion[] = [
   {
     slug: 'brand-activation-glitter-bar',
     name: 'Brand activations',
-    title: 'Brand Activation & Experiential Marketing Entertainment',
+    title: 'Glitter Bars & Face Art for Brand Activations',
     metaTitle: 'Brand Activation & Experiential Entertainment London',
     metaDescription: 'A glitter bar or face art station for brand activations, product launches, pop-ups and PR events in London. Brand-matched looks guests share. Trusted by Pret & LinkedIn.',
     lead: 'A queue-worthy, photo-ready station in your brand colours.',
@@ -373,7 +373,7 @@ export const occasions: Occasion[] = [
   {
     slug: 'football-face-painting',
     name: 'Football & sports teams',
-    title: 'Football Face Paint & Sports Team Face Painting',
+    title: 'Face Painting for Football Clubs & Sports Teams',
     metaTitle: 'Football Face Paint London | Sports Clubs & Match Days',
     metaDescription: 'Football face paint and glitter for football clubs, sports teams, match days, fan zones and family days in London. Club colours, crests and England flags by a professional face painter.',
     lead: 'Club colours, flags and crests for match days and fan zones.',
@@ -401,7 +401,7 @@ export const occasions: Occasion[] = [
   {
     slug: 'festival-glitter-bar',
     name: 'Festivals',
-    title: 'Festival Face Painter & Glitter Bar',
+    title: 'Festival Face Painting & Glitter Bar',
     metaTitle: 'Festival Face Painting London | Festival Glitter Bar',
     metaDescription: 'Festival glitter bar and face painting for music festivals, food festivals, summer fairs and outdoor events. Eco glitter, gems and pay-per-face options.',
     lead: 'Eco glitter, gems and bold face art for festival crowds.',
@@ -531,7 +531,7 @@ export const occasions: Occasion[] = [
   {
     slug: 'easter-face-painting',
     name: 'Easter',
-    title: 'Easter Face Painting & Easter Family Events in London',
+    title: 'Easter Face Painting & Family Events in London',
     metaTitle: 'Easter Face Painting London | Egg Hunts & Spring Events',
     metaDescription: 'Easter face painting and glitter tattoos for egg hunts, spring fairs, shopping centres and family parties in London, Surrey and Essex. Bunnies, chicks, flowers and butterflies.',
     lead: 'Bunnies, chicks, flower crowns and spring butterflies.',

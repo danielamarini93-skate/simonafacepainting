@@ -1,0 +1,45 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import FaqList from '../components/FaqList.astro';
+import CtaBand from '../components/CtaBand.astro';
+import QuoteButton from '../components/QuoteButton.astro';
+import WaLink from '../components/WaLink.astro';
+import Icon from '../components/Icon.astro';
+import { getFaqs } from '../data/content';
+import { breadcrumbSchema, faqSchema } from '../lib/schema';
+const crumbs = [{ name: 'Insurance, DBS & safety', path: '/insurance-dbs-safety/' }];
+const faqs = getFaqs(['age', 'products', 'skin', 'cannot-paint', 'consent']);
+const items = [
+  { title: 'Public Liability Insurance', text: 'We’re fully insured for face painting and glitter at private and public events. Event organisers and venues can have a copy of our insurance certificate before the day.' },
+  { title: 'DBS checked', text: 'Our artists hold DBS checks for working with children, so schools, nurseries, councils and family events can book with confidence.' },
+  { title: 'Skin-safe products', text: 'We only use professional face paints made for skin (FDA and EU compliant) and cosmetic-grade, biodegradable glitter. Never craft glitter or acrylics.' },
+  { title: 'Hygiene on the day', text: 'Fresh sponges for every guest, brushes cleaned between faces, and a clean, tidy station from set-up to pack-down.' },
+  { title: 'Children come first', text: 'We ask parents before photographing children, never paint anyone with broken skin or infections, and paint small arm designs for under-3s if parents prefer.' },
+  { title: 'Paperwork for venues', text: 'Need something for your venue, school or events team? Ask and we’ll send our insurance and DBS details, and answer any risk assessment questions.' },
+];
+---
+<Base title="Insurance, DBS & Safety | Simona's Face Painting" description="Simona's Face Painting is fully insured with Public Liability Insurance, DBS checked and uses skin-safe paints and biodegradable glitter. Certificates available for venues." schema={[faqSchema(faqs), breadcrumbSchema(crumbs)]}>
+  <PageHero title="Insurance, DBS & safety" lead="Everything schools, venues and corporate event teams usually ask for before booking." crumbs={crumbs} />
+  <section class="section">
+    <div class="wrap">
+      <ul class="grid grid-3 safe">
+        {items.map((i) => <li class="card" data-reveal><span class="num"><Icon name="check" /></span><h2 class="h3">{i.title}</h2><p class="muted">{i.text}</p></li>)}
+      </ul>
+      <div class="btn-row cta-row docs"><QuoteButton label="Request our certificates" event="Insurance / DBS documents" /><WaLink message={"Hi Simona! Could you send your insurance and DBS details for our event?"} /></div>
+    </div>
+  </section>
+  <section class="section section--white">
+    <div class="wrap narrow">
+      <h2>Safety questions</h2>
+      <FaqList items={faqs} />
+    </div>
+  </section>
+  <CtaBand />
+</Base>
+<style>
+  .safe { list-style: none; margin: 0; padding: 0; }
+  .safe .h3 { font-size: 1.25rem; margin: 10px 0 6px; }
+  .safe :global(svg) { width: 20px; height: 20px; color: var(--pink); }
+  .docs { margin-top: 32px; }
+</style>

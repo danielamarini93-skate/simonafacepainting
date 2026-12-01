@@ -28,7 +28,7 @@ const included = ['Professional face paints, cosmetic glitters & make-up', 'All 
             <h2>{p.name}</h2>
             <p class="price"><small>from</small> £{p.price}</p>
             <p class="muted">{p.text}</p>
-            <QuoteButton label="Get a quote" event={p.name} />
+            <QuoteButton event={p.name} corporate={p.name.startsWith('Corporate')} />
           </li>
         ))}
       </ul>

@@ -64,7 +64,7 @@ const waText = `Hi Simona! I'd like a quote for an event in ${a.name}.\nDate: \n
         <ul class="svc-links">
           {services.map((s) => <li><a href={`/services/${s.slug}/`}><Icon name="sparkle" /> {s.name}</a></li>)}
         </ul>
-        <div class="btn-row cta-row"><QuoteButton label={`Get a quote in ${a.name}`} area={a.name} /><WaLink message={waText} /></div>
+        <div class="btn-row cta-row"><QuoteButton area={a.name} corporate={a.corporate} /><WaLink message={waText} /></div>
       </div>
       <div class="card" data-reveal>
         <h2 class="h3">Neighbourhoods we cover in {a.name}</h2>

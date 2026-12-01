@@ -22,7 +22,7 @@ export const services: Service[] = [
     slug: 'face-painting-children-adults',
     heroImage: 'adults-8b7c9753.jpg',
     name: 'Face Painting for Events',
-    title: 'Face Painting for Events, Weddings & Adults in London',
+    title: 'Face Painting for Events & Adults in London',
     metaTitle: 'Event & Adult Face Painting London | Weddings, Festivals',
     metaDescription:
       'Face painting for London events of every size: weddings, festivals, corporate family days and adult parties. Multiple artists, skin-safe paints, insured.',
@@ -72,7 +72,7 @@ export const services: Service[] = [
     slug: 'glitter-bar-kids-adults',
     heroImage: 'glitter-bar-642f25d3.jpg',
     name: 'Glitter Bar',
-    title: 'Glitter Bar Hire in London: Kids (7+) & Adults',
+    title: 'Glitter Bar Hire in London',
     metaTitle: 'Glitter Bar Hire London | Glitter Face Painter for Events',
     metaDescription:
       'Glitter bar hire in London for weddings, festivals, birthdays and corporate events. Eco-friendly biodegradable glitter applied by professional artists.',

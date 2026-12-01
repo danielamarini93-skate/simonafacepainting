@@ -32,7 +32,7 @@ const others = occasions.filter((x) => x.slug !== o.slug);
     <div class="wrap split">
       <div class="prose" data-reveal>
         {o.intro.map((p, i) => <p class={i === 0 ? 'lead strong' : ''}>{p}</p>)}
-        <div class="btn-row cta-row"><QuoteButton event={o.name} corporate={o.corporate} label={o.corporate ? 'Get a corporate quote' : 'Get a free quote'} /><WaLink message={o.waText} /></div>
+        <div class="btn-row cta-row"><QuoteButton event={o.name} corporate={o.corporate} /><WaLink message={o.waText} /></div>
       </div>
       <aside class="card" data-reveal>
         <p class="eyebrow">Perfect for</p>
@@ -51,7 +51,7 @@ const others = occasions.filter((x) => x.slug !== o.slug);
 
   <section class="section">
     <div class="wrap">
-      <div class="center head"><p class="eyebrow">Portfolio</p><h2>Designs we love</h2></div>
+      <div class="center head"><p class="eyebrow">Portfolio</p><h2>Recent work</h2></div>
       <GalleryGrid items={photos} id="occasion-gallery" eager={0} />
     </div>
   </section>
@@ -62,16 +62,16 @@ const others = occasions.filter((x) => x.slug !== o.slug);
 
   <section class="section">
     <div class="wrap">
-      <div class="center head"><p class="eyebrow">Kind words</p><h2>What clients say</h2></div>
+      <div class="center head"><p class="eyebrow">Kind words</p><h2>{o.corporate ? 'What clients say' : 'What families and hosts say'}</h2></div>
       <Reviews limit={3} />
     </div>
   </section>
 
   <section class="section section--white">
     <div class="wrap narrow">
-      <h2>Good to know</h2>
+      <h2>{o.name}: your questions</h2>
       <FaqList items={faqs} />
-      <h2 class="h3 mt">Other events we cover</h2>
+      <h2 class="h3 mt">We also cover</h2>
       <ul class="pills">{others.map((x) => <li><a href={`/${x.slug}/`}>{x.name}</a></li>)}<li><a href="/services/childrens-face-painting/">Children’s parties</a></li></ul>
     </div>
   </section>

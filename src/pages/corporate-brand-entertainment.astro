@@ -6,6 +6,7 @@ import Logos from '../components/Logos.astro';
 import Reviews from '../components/Reviews.astro';
 import CtaBand from '../components/CtaBand.astro';
 import QuoteButton from '../components/QuoteButton.astro';
+import WaLink from '../components/WaLink.astro';
 import Icon from '../components/Icon.astro';
 import { occasions } from '../data/occasions';
 import { byFile } from '../lib/gallery';
@@ -35,13 +36,13 @@ const desc = 'Corporate and brand entertainment in London: luxury and corporate 
         <h2>Entertainment your guests <em>queue for</em></h2>
         <p>We work with HR and people teams, event agencies and brand marketers to bring glitter bars and face art to corporate family days, employee events, staff parties, brand activations and product launches.</p>
         <p>Every booking comes with professional, DBS-checked artists, Public Liability Insurance, brand-matched designs and enough artists to keep queues short.</p>
-        <div class="btn-row cta-row"><QuoteButton label="Get a corporate quote" corporate /><a class="btn btn--ghost" href="/corporate-portfolio/">See our portfolio</a></div>
+        <div class="btn-row cta-row"><QuoteButton corporate /><WaLink message={"Hi Simona! I'd like to talk about a corporate event."} /><a class="btn btn--ghost" href="/corporate-portfolio/">See our portfolio</a></div>
       </div>
       <ul class="why" data-reveal>
         <li><Icon name="check" /> Brand-matched glitter and face art</li>
         <li><Icon name="check" /> Luxury and corporate glitter bars</li>
         <li><Icon name="check" /> Several artists for large events</li>
-        <li><Icon name="check" /> Insurance, DBS and risk information</li>
+        <li><Icon name="check" /> <a href="/insurance-dbs-safety/">Insurance, DBS and safety information</a></li>
         <li><Icon name="check" /> Easy to work with for agencies and venues</li>
       </ul>
     </div>

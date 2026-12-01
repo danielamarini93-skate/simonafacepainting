@@ -3,7 +3,7 @@ import { Image } from 'astro:assets';
 import logo from '../assets/brand/logo-transparent.png';
 import Icon from './Icon.astro';
 import { nav } from '../lib/nav';
-import { whatsappUrl, site } from '../lib/site';
+import { whatsappUrl } from '../lib/site';
 interface Props { overlay?: boolean }
 const { overlay = false } = Astro.props;
 const path = Astro.url.pathname;
@@ -30,23 +30,30 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
       </ul>
     </nav>
 
-    <a class="btn btn--wa header-cta" href="/contact/#quote" data-track="quote"><Icon name="mail" /> Get a quote</a>
+    <a class="btn btn--wa header-cta" href="/contact/#quote" data-track="quote"><Icon name="mail" /> Contact us</a>
 
-    <a class="call-mobile" href={site.phoneHref} aria-label={`Call Simona on ${site.phoneDisplay}`}><Icon name="phone" /></a>
     <details class="nav-mobile">
       <summary aria-label="Open menu"><Icon name="menu" /></summary>
       <div class="drawer">
-        <ul>
-          <li><a href="/">Home</a></li>
-          {nav.map((item) => (
-            <li>
-              <a href={item.href}>{item.label}</a>
-              {item.children && <ul>{item.children.map((c) => <li><a href={c.href}>{c.label}</a></li>)}</ul>}
-            </li>
-          ))}
-        </ul>
-        <a class="btn btn--wa" href="/contact/#quote" data-track="quote"><Icon name="mail" /> Get a free quote</a>
-        <a class="btn btn--ghost drawer-wa" href={whatsappUrl()} target="_blank" rel="noopener" data-track="whatsapp"><Icon name="whatsapp" /> WhatsApp</a>
+        <nav aria-label="Mobile">
+          <ul class="m-list">
+            <li><a href="/">Home</a></li>
+            {nav.map((item) => item.children ? (
+              <li>
+                <details class="m-group">
+                  <summary>{item.label}<span class="chev" aria-hidden="true"></span></summary>
+                  <ul>{item.children.map((c) => <li><a href={c.href}>{c.label}</a></li>)}</ul>
+                </details>
+              </li>
+            ) : (
+              <li><a href={item.href}>{item.label}</a></li>
+            ))}
+          </ul>
+        </nav>
+        <div class="m-ctas">
+          <a class="btn btn--wa" href="/contact/#quote" data-track="quote"><Icon name="mail" /> Contact us</a>
+          <a class="btn btn--ghost" href={whatsappUrl()} target="_blank" rel="noopener" data-track="whatsapp"><Icon name="whatsapp" /> WhatsApp</a>
+        </div>
       </div>
     </details>
   </div>
@@ -84,21 +91,24 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
   .sub a { text-transform: none; letter-spacing: .02em; font-size: .95rem; border-radius: 3px; }
   .header-cta { display: none; min-height: 44px; padding: .7em 1.2em; font-size: .88rem; }
 
-  .call-mobile { width: 48px; height: 48px; display: grid; place-items: center; border-radius: 3px; border: 1px solid var(--line-dark); color: var(--pearl); }
-  .call-mobile :global(svg) { width: 22px; height: 22px; }
   .nav-mobile { position: relative; }
-  .nav-mobile summary { list-style: none; cursor: pointer; width: 48px; height: 48px; display: grid; place-items: center; border-radius: 3px; border: 1px solid var(--line-dark); }
-  .nav-mobile summary::-webkit-details-marker { display: none; }
-  .drawer { position: fixed; left: 12px; right: 12px; top: 84px; max-height: calc(100dvh - 100px); overflow: auto; padding: 18px; background: var(--ink-2); border: 1px solid var(--line-dark); border-radius: 3px; box-shadow: var(--shadow); }
-  .drawer ul { list-style: none; margin: 0 0 16px; padding: 0; }
-  .drawer a:not(.btn) { display: block; padding: 11px 8px; text-decoration: none; font-family: var(--font-head); font-size: 1.15rem; border-bottom: 1px solid var(--line-dark); }
-  .drawer ul ul a:not(.btn) { font-family: var(--font-body); font-size: .98rem; padding-left: 20px; color: var(--muted-on-dark); }
-  .drawer .btn { width: 100%; }
-  .drawer .drawer-wa { margin-top: 10px; }
+  .nav-mobile > summary { list-style: none; cursor: pointer; width: 48px; height: 48px; display: grid; place-items: center; border-radius: 3px; border: 1px solid var(--line-dark); }
+  .nav-mobile > summary::-webkit-details-marker { display: none; }
+  .drawer { position: fixed; left: 12px; right: 12px; top: 84px; max-height: calc(100dvh - 100px); overflow: auto; padding: 8px 18px 18px; background: var(--ink-2); border: 1px solid var(--line-dark); border-radius: 3px; box-shadow: var(--shadow); }
+  .m-list, .m-list ul { list-style: none; margin: 0; padding: 0; }
+  .m-list > li { border-bottom: 1px solid var(--line-dark); }
+  .m-list > li > a, .m-group > summary { display: flex; align-items: center; justify-content: space-between; min-height: 52px; padding: 0 4px; text-decoration: none; font-family: var(--font-head); font-size: 1.2rem; color: var(--pearl); cursor: pointer; list-style: none; }
+  .m-group > summary::-webkit-details-marker { display: none; }
+  .chev { width: 10px; height: 10px; border-right: 1.5px solid currentColor; border-bottom: 1.5px solid currentColor; transform: rotate(45deg); margin: -4px 6px 0 0; transition: transform .2s ease; }
+  .m-group[open] .chev { transform: rotate(-135deg); margin-top: 4px; }
+  .m-group ul { padding: 0 0 10px 12px; }
+  .m-group ul a { display: flex; align-items: center; min-height: 44px; padding: 0 4px; text-decoration: none; font-size: 1rem; color: var(--muted-on-dark); }
+  .m-ctas { display: grid; gap: 10px; margin-top: 18px; }
+  .m-ctas .btn { width: 100%; }
 
   @media (min-width: 1080px) {
     .nav-desktop { display: block; }
     .header-cta { display: inline-flex; }
-    .nav-mobile, .call-mobile { display: none; }
+    .nav-mobile { display: none; }
   }
 </style>
