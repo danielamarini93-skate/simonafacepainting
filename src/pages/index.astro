@@ -230,7 +230,7 @@ const corpB = byFile('corporate-ae1a6494.jpg')!;
   .ticks :global(svg) { color: var(--pink); flex: none; margin-top: 4px; width: 20px; height: 20px; }
 
   .intro-art { position: relative; padding-bottom: 40px; }
-  .intro-art :global(.a1) { width: 82%; aspect-ratio: 4/5; object-fit: cover; border-radius: 240px 240px var(--radius-lg) var(--radius-lg); }
+  .intro-art :global(.a1) { width: 82%; aspect-ratio: 4/5; object-fit: cover; border-radius: var(--radius); }
   .intro-art :global(.a2) { position: absolute; right: 0; bottom: 0; width: 36%; aspect-ratio: 3/4; object-fit: cover; border-radius: var(--radius-lg); border: 4px solid var(--ink); box-shadow: 0 18px 40px -18px rgba(0,0,0,.7); }
 
   .duo { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
@@ -239,7 +239,7 @@ const corpB = byFile('corporate-ae1a6494.jpg')!;
 
   .corp-art { display: grid; grid-template-columns: 1fr 1fr; gap: 14px; align-items: start; }
   .corp-art :global(img) { width: 100%; aspect-ratio: 3/4; object-fit: cover; border-radius: var(--radius-lg); }
-  .corp-art :global(.c1) { border-radius: 999px 999px var(--radius-lg) var(--radius-lg); }
+  .corp-art :global(.c1) { border-radius: var(--radius); }
   .corp-art :global(.c2) { margin-top: 56px; }
   .corp-logos { margin-top: clamp(40px, 5vw, 64px); }
 
@@ -249,16 +249,16 @@ const corpB = byFile('corporate-ae1a6494.jpg')!;
   .pills .plus { background: var(--pink-soft); border-color: transparent; }
   .pills .plus a { text-decoration: none; font-weight: 500; color: var(--pink-text); }
 
-  /* Arch reveal: the arch opens like a window as it scrolls into view (browsers that support scroll-driven animation) */
+  /* Photo reveal: the photo opens like a window as it scrolls into view (browsers that support scroll-driven animation) */
   @supports (animation-timeline: view()) {
     @media (prefers-reduced-motion: no-preference) {
-      .intro-art :global(.a1) { animation: arch-open linear both; animation-timeline: view(); animation-range: entry 5% cover 45%; }
+      .intro-art :global(.a1) { animation: photo-open linear both; animation-timeline: view(); animation-range: entry 5% cover 45%; }
       .intro-art :global(.a2) { animation: inset-rise linear both; animation-timeline: view(); animation-range: entry 20% cover 50%; }
     }
   }
-  @keyframes arch-open {
-    from { clip-path: inset(30% 38% 0 38% round 240px 240px 6px 6px); transform: scale(1.06); filter: saturate(.6); }
-    to { clip-path: inset(0 0 0 0 round 240px 240px 6px 6px); transform: none; filter: none; }
+  @keyframes photo-open {
+    from { clip-path: inset(30% 38% 0 38% round 4px); transform: scale(1.06); filter: saturate(.6); }
+    to { clip-path: inset(0 0 0 0 round 4px); transform: none; filter: none; }
   }
   @keyframes inset-rise { from { transform: translateY(40px) rotate(4deg); opacity: 0; } to { transform: none; opacity: 1; } }
 </style>

@@ -20,7 +20,7 @@ const { eyebrow, title, lead, image, imageAlt = '', crumbs = [], cta = true, com
 </section>
 <style>
   .page-hero.compact { padding: 28px 0 8px; }
-  /* short header text; a header photo keeps its full, big arch */
+  /* short header text; a header photo keeps its full size */
   .page-hero.compact .inner { gap: 24px; }
   .page-hero.compact:has(.art) { padding-bottom: 32px; }
   .page-hero.compact h1 { font-size: clamp(1.9rem, 4vw, 2.8rem); margin-bottom: .3em; }
@@ -30,7 +30,7 @@ const { eyebrow, title, lead, image, imageAlt = '', crumbs = [], cta = true, com
   @media (min-width: 900px) { .inner.has-img { grid-template-columns: 1.2fr .8fr; } }
   .lead { color: var(--muted-on-dark); }
   .art { justify-self: center; width: min(440px, 100%); }
-  .art :global(img) { width: 100%; aspect-ratio: 4/5; object-fit: cover; border-radius: 220px 220px var(--radius-lg) var(--radius-lg); box-shadow: 0 30px 80px -30px rgba(155,47,217,.5); }
+  .art :global(img) { width: 100%; aspect-ratio: 4/5; object-fit: cover; border-radius: var(--radius); box-shadow: 0 30px 80px -30px rgba(155,47,217,.5); }
   .crumbs { display: flex; flex-wrap: wrap; gap: 8px; font-size: .85rem; color: var(--muted-on-dark); margin-bottom: 18px; }
   .crumbs a { color: inherit; }
   h1 { max-width: 20ch; }
