@@ -30,7 +30,7 @@ const outside = a.region === 'Surrey' || a.region === 'Essex';
 const list = (xs: string[]) => xs.slice(0, -1).join(', ') + ' and ' + xs[xs.length - 1];
 const faqs = [
   { q: `Do you cover all of ${a.name}?`, a: [`Yes. We travel across ${a.name}, including ${list(a.neighbourhoods.slice(0, 6))}. ${outside ? 'As it’s outside London, a small travel fee may apply for some locations; we’ll include it in your quote.' : `${a.name} is within our usual area, so normally there’s no extra travel fee.`}`] },
-  { q: `How much does a face painter cost in ${a.name}?`, a: [`Private parties start from £${pricing[0].price}, corporate events from £${pricing[1].price} and weddings from £${pricing[2].price}. All paints, glitter and materials are included.`] },
+  { q: `How much does a face painter cost in ${a.name}?`, a: [`Private parties start from £${pricing[0].price}, corporate events from £${pricing[1].price} and weddings are quoted individually. All paints, glitter and materials are included.`] },
   { q: `Can I hire a glitter bar in ${a.name}?`, a: [`Yes. Our glitter bar is one of our most popular bookings in ${a.name}: biodegradable, cosmetic-grade glitter, gems and festival looks for adults and children, at birthdays, weddings, ${a.corporate ? 'staff parties, brand activations' : 'hen parties'} and festivals.`] },
   { q: `Can you paint at an outdoor party in ${a.parks[0]}?`, a: [`Yes. We love outdoor parties in places like ${list(a.parks.slice(0, 3))}. Please make sure there’s a shaded or covered spot for us to work, or ask us to bring a gazebo.`] },
   { q: 'How do I book?', a: ['Message Simona on WhatsApp with your date, area or postcode and number of guests, and she’ll reply with availability and a quote, usually the same day.'] },

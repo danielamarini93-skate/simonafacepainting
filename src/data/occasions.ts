@@ -210,7 +210,7 @@ export const occasions: Occasion[] = [
     name: 'Weddings',
     title: 'Wedding Face Painting & Glitter Bar in London',
     metaTitle: 'Wedding Face Painting & Glitter Bar | London',
-    metaDescription: 'Elegant face art and a glitter bar for wedding guests of all ages in London and the surrounding areas. Packages from £320. DBS checked & insured.',
+    metaDescription: 'Elegant face art and a glitter bar for wedding guests of all ages in London and the surrounding areas. Tailored quotes, DBS checked & insured.',
     lead: 'Elegant face art and glitter for guests of every age.',
     heroImage: 'adults-78a94b70.jpg',
     intro: [
@@ -224,7 +224,7 @@ export const occasions: Occasion[] = [
     ],
     goodFor: ['Drinks receptions', 'Children’s corners', 'Evening parties', 'Hen parties', 'Engagement parties'],
     faqs: [
-      { q: 'How much does wedding face painting cost?', a: 'Wedding packages start from £320. We’ll tailor a quote to your timings and guest numbers.' },
+      { q: 'How much does wedding face painting cost?', a: 'Every wedding is different, so we tailor a quote to your timings and guest numbers. Send us your date and venue.' },
       { q: 'Can you paint adults as well as children?', a: 'Yes. Adults usually choose elegant eye designs, florals, pearls or glitter, while children pick their favourite characters.' },
       { q: 'Do you need a table and space at the venue?', a: 'Just a small area with good light is ideal. We can bring a table and chairs if needed.' },
     ],

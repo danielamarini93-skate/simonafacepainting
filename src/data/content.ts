@@ -27,7 +27,6 @@ export const trust = [
 export const pricing = [
   { name: 'Private Parties', price: 130, text: 'Birthdays, christenings and family celebrations at home or at your venue.', popular: true },
   { name: 'Corporate Events', price: 160, text: 'Staff parties, family fun days, brand activations and store events.' },
-  { name: 'Weddings', price: 320, text: 'Elegant face art and glitter for guests of all ages, styled to your day.' },
 ];
 
 export const boroughs = [
