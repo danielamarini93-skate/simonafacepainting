@@ -8,7 +8,7 @@ const v = videos.find((x) => x.id === id)!;
   {eager ? (
     <video data-loop src={v.src} poster={v.poster} muted loop playsinline autoplay preload="auto" width={v.width} height={v.height} aria-label={v.title}></video>
   ) : (
-    <video data-loop data-src={v.src} poster={v.poster} muted loop playsinline preload="none" width={v.width} height={v.height} aria-label={v.title}></video>
+    <video data-loop data-src={v.src} data-poster={v.poster} muted loop playsinline preload="none" width={v.width} height={v.height} aria-label={v.title}></video>
   )}
 </figure>
 <style>

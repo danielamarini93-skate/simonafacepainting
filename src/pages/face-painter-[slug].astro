@@ -48,7 +48,7 @@ const crumbs = [{ name: 'Areas we cover', path: '/areas-we-cover/' }, { name: a.
 const waText = `Hi Simona! I'd like a quote for an event in ${a.name}.\nDate: \nPostcode: \nNumber of guests: `;
 ---
 <Base
-  title={`Face Painter ${a.name} | Kids’ Parties, Glitter & Events`}
+  title={[`Face Painter ${a.name} | Parties, Glitter & Events`, `Face Painter ${a.name} | Parties & Events`, `Face Painter ${a.name}`].find((t) => t.length <= 60)}
   description={`Face painting & glitter for parties and events in ${a.name}: ${a.neighbourhoods.slice(0, 3).join(', ')} & more. From £${pricing[0].price}, DBS checked & insured. WhatsApp Simona.`}
   image={hero?.src.src}
   schema={[schema, faqSchema(faqs), breadcrumbSchema(crumbs)]}

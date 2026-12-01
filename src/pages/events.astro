@@ -13,7 +13,7 @@ const groups = [
 ].map((g) => ({ ...g, items: g.slugs.map((s) => occasions.find((o) => o.slug === s)!).filter(Boolean) }));
 const crumbs = [{ name: 'Events', path: '/events/' }];
 ---
-<Base title="Events We Cover | Face Painting & Glitter Bars for Every Occasion" description="Face painting and glitter bars for corporate events, brand activations, weddings, hen parties, festivals, school fairs, Halloween, Christmas, Easter, Eid and Diwali across London." schema={[breadcrumbSchema(crumbs)]}>
+<Base title="Events We Cover | Face Painting & Glitter Bars" description="Face painting and glitter bars for corporate events, brand activations, weddings, hen parties, festivals, school fairs, Halloween, Christmas, Easter, Eid and Diwali across London." schema={[breadcrumbSchema(crumbs)]}>
   <PageHero title="Events we cover" lead="From brand launches to birthday parties, Halloween to Diwali." crumbs={crumbs} />
   {groups.map((g, gi) => (
     <section class:list={['section', { 'section--pearl': gi % 2 === 1 }]}>

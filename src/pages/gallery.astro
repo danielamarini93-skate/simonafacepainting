@@ -11,12 +11,12 @@ import videos from '../data/videos.json';
 const order = ['kids', 'adults', 'glitter-bar', 'glitter-tattoos', 'seasonal', 'corporate'];
 const items = [...gallery].sort((a, b) => Number(!!b.featured) - Number(!!a.featured) || order.indexOf(a.category) - order.indexOf(b.category));
 ---
-<Base title="Face Painting Gallery | Kids, Adults, Glitter & Halloween Designs" description="Browse our face painting portfolio: children's designs, adult face art, glitter bar looks, glitter tattoos and Halloween & Day of the Dead designs from London events." schema={[breadcrumbSchema([{ name: 'Gallery', path: '/gallery/' }])]}>
+<Base title="Face Painting Gallery | Kids, Adults & Glitter Designs" description="Browse our face painting portfolio: children's designs, adult face art, glitter bar looks, glitter tattoos and Halloween & Day of the Dead designs from London events." schema={[breadcrumbSchema([{ name: 'Gallery', path: '/gallery/' }])]}>
   <PageHero compact title="Gallery" lead="Real designs from London parties and events. Tap a photo to see it larger." crumbs={[{ name: 'Gallery', path: '/gallery/' }]} cta={false} />
   <section class="section deck-section">
     <div class="wrap center">
       <h2 class="sr-only">Favourite designs</h2>
-      <GalleryWall items={mix(42)} rows={3} />
+      <GalleryWall items={mix(42)} rows={3} eager={3} />
     </div>
   </section>
   <section class="section">

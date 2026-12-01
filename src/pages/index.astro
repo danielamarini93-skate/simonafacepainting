@@ -18,6 +18,7 @@ import { areaHref } from '../data/areas';
 import { site, DATE_WA_TEXT } from '../lib/site';
 import simona from '../assets/brand/simona.jpg';
 import slide1 from '../assets/hero/slide-1.jpg';
+import fontTitle from '@fontsource/playfair-display/files/playfair-display-latin-400-italic.woff2?url';
 import slide2 from '../assets/hero/slide-2.jpg';
 import slide3 from '../assets/hero/slide-3.jpg';
 import slide4 from '../assets/hero/slide-4.jpg';
@@ -43,10 +44,11 @@ const corpA = byFile('glitter-bar-642f25d3.jpg')!;
 const corpB = byFile('corporate-ae1a6494.jpg')!;
 ---
 <Base
-  title="Face Painter London | Professional Face Painting & Glitter Bar Hire | Simona's"
+  title="Simona's Face Painting | Professional Face Painter London"
   description="Professional face painting services in London: children’s parties, weddings and festivals, plus luxury and corporate glitter bars for brands and corporate events. DBS checked & insured."
   heroOverlay
 >
+  <link slot="head" rel="preload" href={fontTitle} as="font" type="font/woff2" crossorigin />
   <!-- HERO: name, one line, one button. The glitter bar photo does the talking. -->
   <section class="hero" data-glitter="36">
     <div class="wrap hero-inner">
@@ -58,10 +60,14 @@ const corpB = byFile('corporate-ae1a6494.jpg')!;
         <p class="lead">For parties, weddings and events. From £130.</p>
         <div class="hero-ctas"><QuoteButton label="Contact us" /><WaLink message={DATE_WA_TEXT} /></div>
       </div>
-      <div class="hero-frame">
-        {slides.map((sl, i) => (
-          <Image src={sl.src} alt={sl.alt} class="slide" widths={[480, 760, 1000]} sizes="(min-width: 960px) 620px, 100vw" loading={i === 0 ? 'eager' : 'lazy'} fetchpriority={i === 0 ? 'high' : 'auto'} />
-        ))}
+      <div class="hero-frame" data-slides>
+        <Image src={slides[0].src} alt={slides[0].alt} class="slide" widths={[480, 760, 1000]} sizes="(min-width: 960px) 620px, 100vw" loading="eager" fetchpriority="high" />
+        {/* the other photos download only after the page has loaded, so the first one shows fast */}
+        <template>
+          {slides.slice(1).map((sl) => (
+            <Image src={sl.src} alt={sl.alt} class="slide" widths={[480, 760, 1000]} sizes="(min-width: 960px) 620px, 100vw" />
+          ))}
+        </template>
       </div>
     </div>
   </section>
@@ -184,6 +190,22 @@ const corpB = byFile('corporate-ae1a6494.jpg')!;
   <CtaBand />
 </Base>
 
+<script>
+  // Hero slideshow: add the other photos after the page has loaded, then start the crossfade
+  const frame = document.querySelector<HTMLElement>('[data-slides]');
+  const tpl = frame?.querySelector('template');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches || (navigator as any).connection?.saveData;
+  if (frame && tpl && !still) {
+    const start = () => {
+      frame.append(tpl.content.cloneNode(true));
+      const next = frame.querySelectorAll('img')[1];
+      const go = () => frame.classList.add('cycling');
+      if (!next || next.complete) go(); else { next.addEventListener('load', go, { once: true }); next.addEventListener('error', go, { once: true }); }
+    };
+    if (document.readyState === 'complete') setTimeout(start, 600); else addEventListener('load', () => setTimeout(start, 600), { once: true });
+  }
+</script>
+
 <style>
   /* Hero */
   .hero { position: relative; display: flex; align-items: flex-start; color: var(--pearl); background: var(--ink); overflow: hidden; padding: 92px 0 56px; }
@@ -194,10 +216,10 @@ const corpB = byFile('corporate-ae1a6494.jpg')!;
   .hero-frame :global(.slide:first-child) { opacity: 1; }
   /* Slow crossfade with a gentle zoom, like a short video (16s loop, 4s per photo) */
   @media (prefers-reduced-motion: no-preference) {
-    .hero-frame :global(.slide) { animation: hero-slide 16s linear infinite both; }
-    .hero-frame :global(.slide:nth-child(2)) { animation-delay: -12s; }
-    .hero-frame :global(.slide:nth-child(3)) { animation-delay: -8s; }
-    .hero-frame :global(.slide:nth-child(4)) { animation-delay: -4s; }
+    .hero-frame.cycling :global(.slide) { animation: hero-slide 16s linear infinite both; }
+    .hero-frame.cycling :global(.slide:nth-of-type(2)) { animation-delay: -12s; }
+    .hero-frame.cycling :global(.slide:nth-of-type(3)) { animation-delay: -8s; }
+    .hero-frame.cycling :global(.slide:nth-of-type(4)) { animation-delay: -4s; }
   }
   @keyframes hero-slide {
     0% { opacity: 1; transform: scale(1.08); }
@@ -208,12 +230,13 @@ const corpB = byFile('corporate-ae1a6494.jpg')!;
   }
   .hero-inner { display: grid; gap: 28px; align-items: center; width: min(100% - 2 * var(--gutter), var(--wrap)); }
   .hero-copy { position: relative; z-index: 2; max-width: 620px; }
-  .hero h1 { margin: 0 0 .5em; }
+  .hero h1 { margin: 0; }
   .hero h1 .display { display: block; font-style: italic; font-size: clamp(3.4rem, 9vw, 6.8rem); line-height: 1.05; padding: .02em .12em .06em 0; margin-left: -.02em; background: var(--grad-text); -webkit-background-clip: text; background-clip: text; color: transparent; overflow: visible; }
-  .hero h1 .h1-sub { display: block; font-family: var(--font-body); font-size: clamp(.78rem, 1.2vw, .98rem); font-weight: 400; letter-spacing: .2em; line-height: 1.7; text-transform: uppercase; margin-top: .9em; color: var(--pearl); max-width: 27em; }
-  .hero .lead { color: rgba(243,250,243,.86); margin-bottom: 1.4em; }
+  /* subtitle and price line read as one block, then a clear gap before the buttons */
+  .hero h1 .h1-sub { display: block; font-family: var(--font-body); font-size: clamp(1.15rem, 1.9vw, 1.45rem); font-weight: 400; letter-spacing: .005em; line-height: 1.35; text-transform: none; margin-top: .55em; color: var(--pearl); max-width: 19em; }
+  .hero .lead { color: rgba(243,250,243,.72); font-size: clamp(.98rem, 1.2vw, 1.08rem); margin: .5em 0 1.7em; }
   .hero-ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
-  @media (max-width: 520px) { .hero h1 .h1-sub { letter-spacing: .12em; font-size: .72rem; } }
+
   @media (min-width: 960px) {
     .hero { min-height: 100svh; align-items: center; padding: 120px 0 72px; }
     .hero { background: radial-gradient(1100px 760px at 82% 38%, var(--glow-rose), transparent 70%), radial-gradient(1000px 700px at 5% 95%, var(--glow-violet), transparent 70%), var(--ink); }

@@ -5,6 +5,8 @@ import Footer from '../components/Footer.astro';
 import Icon from '../components/Icon.astro';
 import { site, whatsappUrl } from '../lib/site';
 import { businessSchema } from '../lib/schema';
+import fontBody from '@fontsource/jost/files/jost-latin-400-normal.woff2?url';
+import fontHead from '@fontsource/playfair-display/files/playfair-display-latin-400-normal.woff2?url';
 
 interface Props {
   title: string;
@@ -16,9 +18,13 @@ interface Props {
   heroCta?: boolean; // page's first screen already has its own WhatsApp button (phone bar waits)
   ownTopCta?: boolean; // ...and the header's 'Get a quote' button waits too
 }
-const { title, description, image = '/og-image.jpg', schema = [], heroOverlay = false, noindex = false, heroCta = false, ownTopCta = false } = Astro.props;
+const { title, description: rawDescription, image = '/og-image.jpg', schema = [], heroOverlay = false, noindex = false, heroCta = false, ownTopCta = false } = Astro.props;
+// Google shows ~155-160 characters of a description: trim long ones at a word boundary
+const description = rawDescription.length <= 160 ? rawDescription : rawDescription.slice(0, 157).replace(/[\s,;:&–-]+\S*$/, '').replace(/[.,;:]$/, '') + '…';
 const canonical = new URL(Astro.url.pathname, site.url).href;
-const fullTitle = title.includes('Simona') ? title : `${title} | Simona's Face Painting`;
+// Google shows ~60 characters of a title: add the brand only when it fits
+const brand = " | Simona's Face Painting";
+const fullTitle = title.includes('Simona') || title.length + brand.length > 60 ? title : `${title}${brand}`;
 const ogImage = new URL(image, site.url).href;
 const allSchema = [businessSchema(), ...schema];
 const cfToken = import.meta.env.PUBLIC_CF_BEACON_TOKEN;
@@ -40,6 +46,8 @@ const ga4 = import.meta.env.PUBLIC_GA4_ID; // e.g. G-XXXXXXX; analytics only loa
     <link rel="icon" href="/favicon-192.png" sizes="192x192" />
     <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="preload" href={fontBody} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={fontHead} as="font" type="font/woff2" crossorigin />
 
     <meta property="og:type" content="website" />
     <meta property="og:locale" content="en_GB" />
@@ -83,6 +91,12 @@ const ga4 = import.meta.env.PUBLIC_GA4_ID; // e.g. G-XXXXXXX; analytics only loa
         for (const e of entries) if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
       }, { rootMargin: '0px 0px -8% 0px' });
       document.querySelectorAll('[data-reveal]').forEach((el) => io.observe(el));
+
+      // Video preview images load only when the video is near the screen
+      const pio = new IntersectionObserver((entries) => {
+        for (const e of entries) if (e.isIntersecting) { const v = e.target as HTMLVideoElement; v.poster = v.dataset.poster!; pio.unobserve(v); }
+      }, { rootMargin: '400px' });
+      document.querySelectorAll<HTMLVideoElement>('video[data-poster]').forEach((v) => pio.observe(v));
 
       // Play looping videos only while visible; respect reduced motion & data saver
       const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches || (navigator as any).connection?.saveData;

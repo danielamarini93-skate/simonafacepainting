@@ -5,8 +5,9 @@
 // can be scrolled sideways by hand.
 import { Image, getImage } from 'astro:assets';
 import type { GalleryItem } from '../lib/gallery';
-interface Props { items: GalleryItem[]; rows?: number; }
-const { items, rows = 3 } = Astro.props;
+interface Props { items: GalleryItem[]; rows?: number; eager?: number; }
+// eager: how many photos per row load straight away (use when the wall is at the top of the page)
+const { items, rows = 3, eager = 0 } = Astro.props;
 const lines: GalleryItem[][] = Array.from({ length: rows }, (_, r) => items.filter((_, i) => i % rows === r));
 const fulls = new Map(await Promise.all(items.map(async (i) => [i.file, (await getImage({ src: i.src, width: Math.min(1400, i.src.width), format: 'webp', quality: 78 })).src] as const)));
 const speeds = [70, 85, 78, 92];
@@ -15,10 +16,10 @@ const speeds = [70, 85, 78, 92];
   {lines.map((line, r) => (
     <div class="row" style={`--dur:${speeds[r % speeds.length]}s`} data-dir={r % 2 ? 'right' : 'left'}>
       <ul class="track">
-        {[0, 1].map((copy) => line.map((item) => (
+        {[0, 1].map((copy) => line.map((item, i) => (
           <li aria-hidden={copy === 1 ? 'true' : undefined}>
             <a href={fulls.get(item.file)} data-full tabindex={copy === 1 ? -1 : undefined} aria-label={`Enlarge: ${item.alt}`} draggable="false">
-              <Image src={item.src} alt={copy === 1 ? '' : item.alt} widths={[320, 480]} sizes="180px" loading="lazy" draggable="false" />
+              <Image src={item.src} alt={copy === 1 ? '' : item.alt} widths={[320, 480]} sizes="180px" loading={copy === 0 && i < eager ? 'eager' : 'lazy'} draggable="false" />
             </a>
           </li>
         )))}
@@ -27,7 +28,7 @@ const speeds = [70, 85, 78, 92];
   ))}
   <dialog class="wall-lightbox" aria-label="Photo viewer">
     <button type="button" class="close" aria-label="Close">×</button>
-    <img alt="" />
+    <img src="data:image/gif;base64,R0lGODlhAQABAIAAAAAAAP///yH5BAEAAAAALAAAAAABAAEAAAIBRAA7" alt="" />
     <p class="cap"></p>
   </dialog>
 </div>
