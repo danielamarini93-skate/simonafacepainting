@@ -14,7 +14,7 @@ export function businessSchema() {
     image: `${site.url}/og-image.jpg`,
     logo: `${site.url}/favicon-192.png`,
     description: 'Professional face painting, glitter bar and glitter tattoos for children and adults across London: birthday parties, weddings, festivals and corporate events.',
-    priceRange: '£160–£320+',
+    priceRange: '£130–£320+',
     address: { '@type': 'PostalAddress', addressLocality: 'London', addressRegion: 'Greater London', addressCountry: 'GB' },
     areaServed: [
       { '@type': 'City', name: 'London' },

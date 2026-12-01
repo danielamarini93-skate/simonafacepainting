@@ -1,6 +1,6 @@
 ---
 import { Image } from 'astro:assets';
-import logo from '../assets/brand/logo.jpg';
+import logo from '../assets/brand/logo-transparent.png';
 import Icon from './Icon.astro';
 import { nav } from '../lib/nav';
 import { whatsappUrl, site } from '../lib/site';
@@ -12,7 +12,7 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
 <header class:list={['site-header', { overlay }]} data-header>
   <div class="wrap bar">
     <a class="brand" href="/" aria-label="Simona's Face Painting, home">
-      <span class="badge"><Image src={logo} alt="Simona's Face Painting logo" width={136} height={136} loading="eager" /></span>
+      <span class="badge"><Image src={logo} alt="Simona's Face Painting logo" width={200} format="webp" loading="eager" /></span>
     </a>
 
     <nav class="nav-desktop" aria-label="Main">
@@ -69,8 +69,9 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
   .bar { display: flex; align-items: center; gap: 10px; min-height: 76px; }
   .brand { display: flex; align-items: center; gap: 12px; text-decoration: none; color: inherit; margin-right: auto; }
   /* Her logo exactly as designed (same lettering and colours everywhere) */
-  .badge { width: 64px; height: 64px; border-radius: 12px; overflow: hidden; background: #fff; flex: none; box-shadow: 0 6px 18px -6px rgba(0,0,0,.5); }
-  .badge :global(img) { width: 100%; height: 100%; object-fit: contain; }
+  .badge { display: block; height: 58px; flex: none; }
+  .badge :global(img) { height: 100%; width: auto; }
+  @media (min-width: 1080px) { .badge { height: 64px; } }
 
   .nav-desktop { display: none; }
   .nav-desktop > ul { display: flex; gap: 4px; list-style: none; margin: 0; padding: 0; }

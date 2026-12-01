@@ -27,7 +27,7 @@ const near = a.nearby.map(getArea).filter(Boolean) as Area[];
 const list = (xs: string[]) => xs.slice(0, -1).join(', ') + ' and ' + xs[xs.length - 1];
 const faqs = [
   { q: `Do you cover all of ${a.name}?`, a: [`Yes. We travel across ${a.name}, including ${list(a.neighbourhoods.slice(0, 6))}. ${a.name} is within our usual area, so normally there’s no extra travel fee.`] },
-  { q: `How much does a face painter cost in ${a.name}?`, a: [`Private parties start from £${pricing[0].price} for ${pricing[0].hours} hours (up to ${pricing[0].guests.replace('Up to ', '')}), corporate events from £${pricing[1].price} and weddings from £${pricing[2].price}. All paints, glitter and materials are included.`] },
+  { q: `How much does a face painter cost in ${a.name}?`, a: [`Parties start from £${pricing[0].price} for 1 hour (outside our busy seasons), or £${pricing[1].price} for 2 hours (up to ${pricing[1].guests.replace('Up to ', '')}). Corporate events start from £${pricing[2].price} and weddings from £${pricing[3].price}. All paints, glitter and materials are included.`] },
   { q: `Can you paint at an outdoor party in ${a.parks[0]}?`, a: [`Yes. We love outdoor parties in places like ${list(a.parks.slice(0, 3))}. Please make sure there’s a shaded or covered spot for us to work, or ask us to bring a gazebo.`] },
   { q: 'How do I book?', a: ['Message Simona on WhatsApp with your date, area or postcode and number of guests, and she’ll reply with availability and a quote, usually the same day.'] },
 ];
@@ -75,7 +75,7 @@ const waText = `Hi Simona! I'd like a quote for an event in ${a.name}.\nDate: \n
     <div class="wrap">
       <div class="center head"><p class="eyebrow">Prices</p><h2>Face painting prices in {a.name}</h2></div>
       <ul class="prices">
-        {pricing.map((p) => <li class="card"><span class="p-name">{p.name}</span><span class="p-price"><small>from</small> £{p.price}</span><span class="muted">{p.hours} hours · {p.guests.toLowerCase()}</span></li>)}
+        {pricing.map((p) => <li class="card"><span class="p-name">{p.name}</span><span class="p-price"><small>from</small> £{p.price}</span><span class="muted">{p.hours === 1 ? '1 hour' : `${p.hours} hours`} · {p.guests.toLowerCase()}</span></li>)}
       </ul>
       <p class="center"><a href="/pricing/">Full pricing details →</a></p>
     </div>
@@ -125,7 +125,8 @@ const waText = `Hi Simona! I'd like a quote for an event in ${a.name}.\nDate: \n
   .pills li { padding: 7px 14px; border-radius: 999px; background: var(--cream); border: 1px solid var(--line); font-size: .9rem; }
   .pills a { text-decoration: none; color: var(--pink-text); }
   .head { margin-bottom: 32px; }
-  .prices { list-style: none; margin: 0 0 20px; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
+  .prices { list-style: none; margin: 0 0 20px; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(2, 1fr); }
+  @media (min-width: 900px) { .prices { grid-template-columns: repeat(4, 1fr); } }
   .prices li { display: grid; gap: 4px; text-align: center; }
   .p-name { font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
   .p-price { font-family: var(--font-head); font-size: 2.2rem; line-height: 1.1; }

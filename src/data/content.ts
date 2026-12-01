@@ -25,6 +25,7 @@ export const trust = [
 ];
 
 export const pricing = [
+  { name: '1-Hour Parties', price: 130, hours: 1, guests: 'Up to about 10 guests', text: 'Smaller birthday parties and family get-togethers. Available outside our busy seasons (Jan–Apr and Sept).' },
   { name: 'Private Parties', price: 160, hours: 2, guests: 'Up to 15–20 guests', text: 'Birthdays, christenings and family celebrations at home or at your venue.', popular: true },
   { name: 'Corporate Events', price: 190, hours: 2, guests: 'Up to 30–35 guests', text: 'Staff parties, family fun days, brand activations and store events.' },
   { name: 'Weddings', price: 320, hours: 3, guests: 'Up to 45–50 guests', text: 'Elegant face art and glitter for guests of all ages, styled to your day.' },
@@ -40,7 +41,7 @@ export const towns = ['Walton-on-Thames', 'Twickenham', 'Harrow', 'Ealing', 'Enf
 
 export interface Faq { id: string; q: string; a: string[]; group: 'Booking' | 'On the day' | 'Safety & products'; }
 export const faqs: Faq[] = [
-  { id: 'minimum-booking', group: 'Booking', q: 'What is the minimum booking time?', a: ['The minimum booking is two hours during our busy seasons (May–August and October–December). Outside these months, shorter bookings may be available depending on location and schedule.'] },
+  { id: 'minimum-booking', group: 'Booking', q: 'What is the minimum booking time?', a: ['The minimum booking is two hours during our busy seasons (May–August and October–December). Outside these months, 1-hour bookings are available from £130, depending on location and schedule.'] },
   { id: 'faces-per-hour', group: 'Booking', q: 'How many faces can you paint per hour?', a: ['Around 10 faces per hour for detailed designs (about 3–4 minutes each). For busier events we offer simplified designs of about 2 minutes each, so up to 15 faces per hour. For large events we can bring multiple artists.'] },
   { id: 'planning', group: 'Booking', q: 'How long should I book for?', a: ['It depends on the number of guests and how detailed the designs are. To avoid queues or disappointment, plan for the maximum number of people who may want to be painted. Tell us your guest numbers on WhatsApp and we’ll recommend the right length.'] },
   { id: 'themes', group: 'Booking', q: 'Can you match my party theme?', a: ['Absolutely! We love creating looks that fit your theme, costume or brand colours. If you’re not sure, we’re happy to share ideas and inspiration.'] },

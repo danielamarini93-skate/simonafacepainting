@@ -1,6 +1,6 @@
 ---
 import { Image } from 'astro:assets';
-import logo from '../assets/brand/logo.jpg';
+import logo from '../assets/brand/logo-transparent.png';
 import Icon from './Icon.astro';
 import { site, whatsappUrl } from '../lib/site';
 import { services } from '../data/services';
@@ -11,7 +11,7 @@ const year = new Date().getFullYear();
 <footer class="site-footer">
   <div class="wrap cols">
     <div>
-      <a class="brand" href="/" aria-label="Simona's Face Painting, home"><Image src={logo} alt="Simona's Face Painting logo" width={192} height={192} /></a>
+      <a class="brand" href="/" aria-label="Simona's Face Painting, home"><Image src={logo} alt="Simona's Face Painting logo" width={320} format="webp" /></a>
       <p class="muted-dark">Face painting, glitter bar & glitter tattoos for children and adults across London and the surrounding areas.</p>
       <div class="social">
         <a href={site.instagram} target="_blank" rel="noopener" aria-label="Instagram"><Icon name="instagram" /></a>
@@ -61,8 +61,8 @@ const year = new Date().getFullYear();
   .cols { display: grid; gap: 36px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); }
   .cols > :first-child { grid-column: span 1; }
   @media (min-width: 900px) { .cols { grid-template-columns: 1.4fr 1fr 1fr 1.3fr; } }
-  .brand { display: block; width: 96px; height: 96px; border-radius: 14px; overflow: hidden; background: #fff; margin-bottom: 16px; opacity: 1; }
-  .brand :global(img) { width: 100%; height: 100%; object-fit: contain; }
+  .brand { display: block; width: 160px; margin-bottom: 16px; opacity: 1; }
+  .brand :global(img) { width: 100%; height: auto; }
   .muted-dark { color: var(--muted-on-dark); font-size: .95rem; max-width: 34ch; }
   .h { font-family: var(--font-body); font-weight: 500; letter-spacing: .22em; text-transform: uppercase; font-size: .8rem; color: var(--pink-text); margin-bottom: .8em; }
   ul { list-style: none; margin: 0; padding: 0; }
