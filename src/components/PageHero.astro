@@ -29,7 +29,10 @@ const { eyebrow, title, lead, image, imageAlt = '', crumbs = [], cta = true, com
   .inner { display: grid; gap: 40px; align-items: center; }
   @media (min-width: 900px) { .inner.has-img { grid-template-columns: 1.2fr .8fr; } }
   .lead { color: var(--muted-on-dark); }
-  .art { justify-self: center; width: min(440px, 100%); }
+  .art { position: relative; isolation: isolate; justify-self: center; width: min(440px, 100% - 14px); margin-right: 12px; }
+  /* fine offset frame behind the photo */
+  .art::before { content: ''; position: absolute; z-index: -1; inset: -12px -12px 12px 12px; border: 1px solid rgba(233, 166, 255, .3); border-radius: var(--radius); pointer-events: none; }
+  .art::after { content: '✦'; position: absolute; right: -22px; top: -26px; font-size: 16px; color: #f2c9ff; text-shadow: 0 0 12px rgba(233, 52, 232, .8); pointer-events: none; }
   .art :global(img) { width: 100%; aspect-ratio: 4/5; object-fit: cover; border-radius: var(--radius); box-shadow: 0 30px 80px -30px rgba(155,47,217,.5); }
   .crumbs { display: flex; flex-wrap: wrap; gap: 8px; font-size: .85rem; color: var(--muted-on-dark); margin-bottom: 18px; }
   .crumbs a { color: inherit; }
