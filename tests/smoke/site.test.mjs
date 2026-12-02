@@ -60,17 +60,31 @@ test('every page in the sitemap: unique title & description, one H1, no broken i
   for (const l of links) assert.equal((await fetch(BASE + l)).status, 200, `broken internal link ${l}`);
 });
 
-test('hacked and placeholder WordPress pages are marked gone (410)', () => {
-  const toml = readFileSync('netlify.toml', 'utf8');
-  for (const p of ['/landing-1/', '/landing-2/', '/landing-3/', '/amen/']) {
-    assert.match(toml, new RegExp(`from = "${p}\\*"\\s+to = "/404.html"\\s+status = 410`), p);
+test('hacked and placeholder WordPress pages are marked gone (410)', async () => {
+  const { gone } = await import('../../functions/_lib/gone.js');
+  for (const p of ['amen', 'landing-1', 'landing-2', 'landing-3', 'wp-admin', 'xmlrpc.php']) {
+    const src = readFileSync(`functions/${p}/[[path]].js`, 'utf8');
+    assert.match(src, /onRequest = gone/, p);
   }
+  const env = { ASSETS: { fetch: async () => new Response('<h1>Not found</h1>') } };
+  const res = await gone({ request: new Request('https://x.test/amen/'), env });
+  assert.equal(res.status, 410);
   assert.ok(!existsSync('dist/amen/index.html'));
 });
 
-test('security headers are configured', () => {
-  const toml = readFileSync('netlify.toml', 'utf8');
-  for (const h of ['Strict-Transport-Security', 'X-Content-Type-Options', 'X-Frame-Options', 'Referrer-Policy']) assert.ok(toml.includes(h), h);
+test('security headers and redirects are configured for Cloudflare Pages', () => {
+  const headers = readFileSync('dist/_headers', 'utf8');
+  for (const h of ['Strict-Transport-Security', 'X-Content-Type-Options', 'X-Frame-Options', 'Referrer-Policy']) assert.ok(headers.includes(h), h);
+  assert.match(readFileSync('dist/_redirects', 'utf8'), /\/sitemap_index\.xml\s+\/sitemap-index\.xml\s+301/);
+});
+
+test('enquiry forms post to the email handler', () => {
+  for (const f of ['dist/contact/index.html', 'dist/corporate-enquiry/index.html']) {
+    const html = readFileSync(f, 'utf8');
+    assert.match(html, /action="\/api\/enquiry"/, f);
+    assert.match(html, /name="nickname"/, f);
+    assert.ok(!html.includes('data-netlify'), f);
+  }
 });
 
 test('hero photo loads eagerly and the button is visible on a phone', async () => {

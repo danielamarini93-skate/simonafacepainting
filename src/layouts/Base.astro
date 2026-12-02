@@ -135,7 +135,7 @@ const ga4 = import.meta.env.PUBLIC_GA4_ID; // e.g. G-XXXXXXX; analytics only loa
             window.dataLayer = window.dataLayer || []; window.gtag = function () { dataLayer.push(arguments); };
             gtag('js', new Date()); gtag('config', ga4);
             document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('[data-track]'); if (a) gtag('event', 'generate_lead', { method: a.dataset.track, page_path: location.pathname }); });
-            document.addEventListener('submit', function (e) { if (e.target.matches && e.target.matches('form[data-netlify]')) gtag('event', 'generate_lead', { method: e.target.getAttribute('name') }); });
+            document.addEventListener('submit', function (e) { if (e.target.matches && e.target.matches('form[data-enquiry]')) gtag('event', 'generate_lead', { method: e.target.getAttribute('name') }); });
           }
           var v = null; try { v = localStorage.getItem(KEY); } catch (e) {}
           if (v === 'yes') load();

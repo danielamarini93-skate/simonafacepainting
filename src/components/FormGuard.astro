@@ -1,0 +1,24 @@
+---
+// Spam check (Cloudflare Turnstile, invisible for most people) + a friendly
+// message if the form comes back with ?error=… from /api/enquiry.
+// Turnstile appears only when PUBLIC_TURNSTILE_SITE_KEY is set at build time.
+import { site, whatsappUrl } from '../lib/site';
+const key = import.meta.env.PUBLIC_TURNSTILE_SITE_KEY;
+---
+<p class="form-error" role="alert" hidden>
+  Sorry, your message didn’t go through<span data-why></span>. Please try again, or message Simona on{' '}<a href={whatsappUrl()} target="_blank" rel="noopener">WhatsApp</a> or email{' '}<a href={`mailto:${site.email}`}>{site.email}</a>.
+</p>
+{key && <div class="cf-turnstile" data-sitekey={key} data-theme="dark" data-size="flexible"></div>}
+{key && <script is:inline src="https://challenges.cloudflare.com/turnstile/v0/api.js" async defer></script>}
+<script is:inline>
+  (function () {
+    var err = new URLSearchParams(location.search).get('error');
+    if (!err) return;
+    var why = { missing: ' (please add your name and a valid email)', check: ' (the spam check didn’t complete)' }[err] || '';
+    document.querySelectorAll('.form-error').forEach(function (el) { el.hidden = false; var w = el.querySelector('[data-why]'); if (w) w.textContent = why; });
+  })();
+</script>
+<style>
+  .form-error { margin: 0; padding: 12px 14px; border: 1px solid rgba(255, 120, 150, .45); border-radius: 10px; background: rgba(255, 80, 120, .08); font-size: .92rem; }
+  .form-error a { color: var(--pink-text); }
+</style>

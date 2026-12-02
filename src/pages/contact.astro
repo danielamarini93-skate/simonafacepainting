@@ -4,17 +4,18 @@ import PageHero from '../components/PageHero.astro';
 import Icon from '../components/Icon.astro';
 import { site, whatsappUrl } from '../lib/site';
 import { breadcrumbSchema } from '../lib/schema';
+import FormGuard from '../components/FormGuard.astro';
 ---
 <Base title="Get a Free Quote | Contact Simona's Face Painting" description="Get a free quote for face painting or a glitter bar in London, Surrey and Essex. Send your date, area and guest numbers by email, or message Simona on WhatsApp." schema={[breadcrumbSchema([{ name: 'Contact', path: '/contact/' }])]} heroCta>
   <PageHero compact title="Get a free quote" lead="Tell us about your event and Simona will email you a quote, usually the same day." crumbs={[{ name: 'Contact', path: '/contact/' }]} cta={false} />
   <section class="section contact-section">
     <div class="wrap contact">
 
-      <form class="card form" id="quote" name="enquiry" method="POST" action="/thanks/" data-netlify="true" netlify-honeypot="company">
+      <form class="card form" id="quote" name="enquiry" method="POST" action="/api/enquiry" data-enquiry>
         <h2 class="h3">Your event</h2>
         <p class="muted small">Planning a company or brand event? Use our <a href="/corporate-enquiry/">corporate enquiry form</a>.</p>
         <input type="hidden" name="form-name" value="enquiry" />
-        <p class="hp"><label>Leave this empty <input name="company" tabindex="-1" autocomplete="off" /></label></p>
+        <p class="hp"><label>Leave this empty <input name="nickname" tabindex="-1" autocomplete="off" /></label></p>
         <div class="row">
           <label>Name*<input name="name" required autocomplete="name" /></label>
           <label>Phone<input name="phone" type="tel" autocomplete="tel" /></label>
@@ -33,6 +34,7 @@ import { breadcrumbSchema } from '../lib/schema';
           <label>Number of guests<input name="guests" inputmode="numeric" /></label>
         </div>
         <label>Message<textarea name="message" rows="4" placeholder="Times, theme, face painting / glitter…"></textarea></label>
+        <FormGuard />
         <button class="btn btn--wa" type="submit"><Icon name="mail" /> Send my quote request</button>
         <p class="muted small">We’ll reply by email. Your details are only used to reply to your enquiry.</p>
       </form>

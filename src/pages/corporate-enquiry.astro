@@ -7,14 +7,15 @@ import { site, whatsappUrl } from '../lib/site';
 import { breadcrumbSchema } from '../lib/schema';
 const crumbs = [{ name: 'Corporate & brand entertainment', path: '/corporate-brand-entertainment/' }, { name: 'Corporate enquiry', path: '/corporate-enquiry/' }];
 const types = ['Corporate family day / employee event', 'Staff or client party', 'Summer party', 'Christmas party', 'Brand activation / experiential', 'Product launch', 'Store or shopping centre event', 'Pride celebration', 'Halloween / Easter / seasonal', 'Festival or large-scale event', 'Sports club / match day', 'Other'];
+import FormGuard from '../components/FormGuard.astro';
 ---
 <Base title="Corporate Enquiry | Face Painting & Glitter Bars" description="Corporate enquiry form for face painting, glitter bars and glitter tattoos at company events, brand activations and family days in London. We reply with a tailored quote." schema={[breadcrumbSchema(crumbs)]} heroCta>
   <PageHero compact title="Corporate enquiry" lead="Tell us about your event and we’ll send a tailored proposal and quote, usually within one working day." crumbs={crumbs} cta={false} />
   <section class="section contact-section">
     <div class="wrap contact">
-      <form class="card form" id="quote" name="corporate-enquiry" method="POST" action="/thanks/" data-netlify="true" netlify-honeypot="website">
+      <form class="card form" id="quote" name="corporate-enquiry" method="POST" action="/api/enquiry" data-enquiry>
         <input type="hidden" name="form-name" value="corporate-enquiry" />
-        <p class="hp"><label>Leave this empty <input name="website" tabindex="-1" autocomplete="off" /></label></p>
+        <p class="hp"><label>Leave this empty <input name="nickname" tabindex="-1" autocomplete="off" /></label></p>
         <div class="row">
           <label>Name*<input name="name" required autocomplete="name" /></label>
           <label>Job title<input name="job-title" autocomplete="organization-title" /></label>
@@ -40,6 +41,7 @@ const types = ['Corporate family day / employee event', 'Staff or client party',
           <label><input type="checkbox" name="services" value="Brand-matched designs" /> Brand-matched designs</label>
         </fieldset>
         <label>Timings, budget or anything else<textarea name="message" rows="4" placeholder="Event hours, number of artists, brand colours, venue access…"></textarea></label>
+        <FormGuard />
         <button class="btn btn--wa" type="submit"><Icon name="mail" /> Send corporate enquiry</button>
         <p class="muted small">We’ll reply by email. Insurance, DBS and risk information available on request.</p>
       </form>
