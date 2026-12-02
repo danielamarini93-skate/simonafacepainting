@@ -74,8 +74,8 @@ img, video { max-width: 100%; height: auto; display: block; }
    (:where) so components with their own mask or filter keep theirs.
    Logos, the lightbox and anything marked data-raw are left untouched. */
 :root {
-  --media-grade: saturate(.92) contrast(1.05) brightness(.97);
-  --media-vignette: radial-gradient(ellipse 78% 78% at 50% 48%, #000 58%, rgba(0,0,0,.74) 100%);
+  --media-grade: sepia(.14) saturate(.86) contrast(1.1) brightness(.93);
+  --media-vignette: radial-gradient(ellipse 72% 72% at 50% 46%, #000 45%, rgba(0,0,0,.42) 100%);
 }
 :where(main) :where(img:not([src^="data:"]), video):not(:where(.logos *, .lightbox *, [data-raw])) {
   filter: var(--media-grade);
