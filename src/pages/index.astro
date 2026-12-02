@@ -288,8 +288,8 @@ const corpB = byFile('corporate-ae1a6494.jpg')!;
     }
   }
   @keyframes photo-open {
-    from { clip-path: inset(30% 38% 0 38% round 4px); transform: scale(1.06); filter: saturate(.6); }
-    to { clip-path: inset(0 0 0 0 round 4px); transform: none; filter: none; }
+    from { clip-path: inset(30% 38% 0 38% round 4px); transform: scale(1.06); filter: var(--media-grade) saturate(.6); }
+    to { clip-path: inset(0 0 0 0 round 4px); transform: none; filter: var(--media-grade); }
   }
   @keyframes inset-rise { from { transform: translateY(40px) rotate(4deg); opacity: 0; } to { transform: none; opacity: 1; } }
 </style>

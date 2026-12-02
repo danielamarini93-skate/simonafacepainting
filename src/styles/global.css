@@ -67,6 +67,21 @@ body {
   text-rendering: optimizeLegibility;
 }
 img, video { max-width: 100%; height: auto; display: block; }
+
+/* One "house look" for every photo and video so they read as the same shoot:
+   a gentle grade (slightly softer colour, a touch more depth) and a very light
+   vignette — the edges fade a little into the black page. Low specificity
+   (:where) so components with their own mask or filter keep theirs.
+   Logos, the lightbox and anything marked data-raw are left untouched. */
+:root {
+  --media-grade: saturate(.92) contrast(1.05) brightness(.97);
+  --media-vignette: radial-gradient(ellipse 78% 78% at 50% 48%, #000 58%, rgba(0,0,0,.74) 100%);
+}
+:where(main) :where(img:not([src^="data:"]), video):not(:where(.logos *, .lightbox *, [data-raw])) {
+  filter: var(--media-grade);
+  -webkit-mask-image: var(--media-vignette);
+  mask-image: var(--media-vignette);
+}
 a { color: inherit; }
 :focus-visible { outline: 3px solid var(--pink); outline-offset: 3px; border-radius: 6px; }
 
