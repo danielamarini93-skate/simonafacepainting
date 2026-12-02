@@ -54,7 +54,7 @@ const corpB = byFile('corporate-ae1a6494.jpg')!;
     <div class="wrap hero-inner">
       <div class="hero-copy">
         <h1>
-          <span class="display">Simona's</span>
+          <span class="display">Simona's <span class="nowrap">Face Painting</span></span>
           <span class="h1-sub">Professional Face Painting & Glitter Art for Unforgettable Events</span>
         </h1>
         <p class="lead">For parties, weddings and events. From £130.</p>
@@ -231,7 +231,7 @@ const corpB = byFile('corporate-ae1a6494.jpg')!;
   .hero-inner { display: grid; gap: 28px; align-items: center; width: min(100% - 2 * var(--gutter), var(--wrap)); }
   .hero-copy { position: relative; z-index: 2; max-width: 620px; }
   .hero h1 { margin: 0; }
-  .hero h1 .display { display: block; font-style: italic; font-size: clamp(3.4rem, 9vw, 6.8rem); line-height: 1.05; padding: .02em .12em .06em 0; margin-left: -.02em; background: var(--grad-text); -webkit-background-clip: text; background-clip: text; color: transparent; overflow: visible; }
+  .hero h1 .display { display: block; font-style: italic; font-size: clamp(3rem, 5.6vw, 5.4rem); line-height: 1.04; text-wrap: balance; padding: .02em .12em .06em 0; margin-left: -.02em; background: var(--grad-text); -webkit-background-clip: text; background-clip: text; color: transparent; overflow: visible; }
   /* subtitle and price line read as one block, then a clear gap before the buttons */
   .hero h1 .h1-sub { display: block; font-family: var(--font-body); font-size: clamp(1.15rem, 1.9vw, 1.45rem); font-weight: 400; letter-spacing: .005em; line-height: 1.35; text-transform: none; margin-top: .55em; color: var(--pearl); max-width: 19em; }
   .hero .lead { color: rgba(243,250,243,.72); font-size: clamp(.98rem, 1.2vw, 1.08rem); margin: .5em 0 1.7em; }
