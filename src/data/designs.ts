@@ -23,7 +23,7 @@ export const designs: Design[] = [
     metaTitle: 'Butterfly Face Paint Ideas | London Face Painter',
     metaDescription: 'Butterfly face paint ideas from a professional London face painter: pastel, neon, rainbow and snowflake butterflies with glitter. See real photos and book for your party.',
     lead: 'The most requested design at every party, in every colour.',
-    photos: ['kids-b70f41ac.jpg', 'kids-4bfd9b1e.jpg', 'kids-b0e878be.jpg', 'kids-6f182d15.jpg', 'kids-08722ed6.jpg', 'kids-0189582a.jpg', 'glitter-tattoos-b68c7d09.jpg'],
+    photos: ['kids-b70f41ac.jpg', 'kids-13df2d62.jpg', 'kids-3ab49e2f.jpg', 'kids-36a06845.jpg', 'kids-4bfd9b1e.jpg', 'kids-b0e878be.jpg', 'kids-6f182d15.jpg', 'kids-08722ed6.jpg', 'kids-0189582a.jpg', 'glitter-tattoos-b68c7d09.jpg'],
     intro: [
       'A butterfly is the design we paint most, and no two are ever the same. Wings sweep across the eyes and up over the brows, with blended colour, fine white highlights and a touch of glitter.',
       'Children choose the colours, from soft pastels and rainbow wings to bright neon, icy blue snowflake wings for winter parties and floral butterflies for garden parties.',
@@ -43,7 +43,7 @@ export const designs: Design[] = [
     metaTitle: 'Tiger Face Paint Ideas | Orange, White & Neon Tigers',
     metaDescription: 'Tiger face paint ideas by a professional London face painter: classic orange, golden, white and neon tigers. Real photos from parties, plus leopard and animal designs.',
     lead: 'A roaring classic for boys and girls of every age.',
-    photos: ['kids-1bf337db.jpg', 'kids-990882ce.jpg', 'kids-356c9114.jpg', 'kids-9dec5dfc.jpg', 'kids-e4e0f7c5.jpg', 'kids-059d09f2.jpg', 'adults-228ecbd2.jpg'],
+    photos: ['kids-1bf337db.jpg', 'kids-cfcc2d18.jpg', 'kids-990882ce.jpg', 'kids-356c9114.jpg', 'kids-9dec5dfc.jpg', 'kids-e4e0f7c5.jpg', 'kids-059d09f2.jpg', 'adults-228ecbd2.jpg'],
     intro: [
       'The tiger is a party favourite: a bold blended base, crisp black stripes, a white muzzle and a little nose and whiskers. It looks brilliant in photos and lasts all party.',
       'We paint classic orange tigers, golden tigers, snowy white tigers and neon tribal tigers, plus leopards and cheetahs for animal lovers. Grown-ups ask for them too!',
@@ -63,7 +63,7 @@ export const designs: Design[] = [
     metaTitle: 'Unicorn Face Paint Ideas & Unicorn Party Face Painting',
     metaDescription: 'Unicorn face paint ideas with rainbow horns, flower crowns, stars and glitter, plus unicorn glitter tattoos. Real photos by a London face painter. Book for your unicorn party.',
     lead: 'Rainbow horns, flower crowns and plenty of sparkle.',
-    photos: ['kids-81ee2067.jpg', 'kids-3255ac11.jpg', 'kids-0378f832.jpg', 'kids-3ff03a90.jpg', 'glitter-tattoos-54f2e9e4.jpg', 'glitter-tattoos-7117dd3d.jpg'],
+    photos: ['kids-81ee2067.jpg', 'kids-e28142c1.jpg', 'kids-81a952a8.jpg', 'kids-11dbe479.jpg', 'kids-3255ac11.jpg', 'kids-0378f832.jpg', 'kids-3ff03a90.jpg', 'glitter-tattoos-54f2e9e4.jpg', 'glitter-tattoos-7117dd3d.jpg'],
     intro: [
       'A unicorn is pure magic: a golden or rainbow horn on the forehead, a crown of flowers, swirling mane colours and stars, finished with glitter and gems.',
       'For unicorn parties we often pair face painting with unicorn glitter tattoos, which are quick and last for days, so even the youngest guests get some sparkle.',
@@ -83,7 +83,7 @@ export const designs: Design[] = [
     metaTitle: 'Superhero Face Paint Ideas | Spider, Bat & Ninja Masks',
     metaDescription: 'Superhero face paint ideas from a London face painter: spider masks, bat masks, ninja masks and lightning bolts. Real photos and superhero party face painting.',
     lead: 'Masks for every hero: spiders, bats, ninjas and more.',
-    photos: ['kids-cfa402e0.jpg', 'kids-e5006673.jpg', 'kids-8b7cb9f5.jpg', 'kids-414e148a.jpg', 'kids-4f403bec.jpg', 'glitter-tattoos-1fa53297.jpg'],
+    photos: ['kids-363574a6.jpg', 'kids-01b4c17f.jpg', 'kids-5b34e693.jpg', 'kids-d562ead1.jpg', 'kids-cfa402e0.jpg', 'kids-e5006673.jpg', 'kids-8b7cb9f5.jpg', 'kids-414e148a.jpg', 'kids-4f403bec.jpg', 'glitter-tattoos-1fa53297.jpg'],
     intro: [
       'Superhero masks are the most popular choice for boys at parties. We paint full spider masks with webs, bat masks, ninja masks and bold lightning bolts, all crisp and bright.',
       'Not everyone wants a full face, so we also paint small hero logos and lightning bolts on the cheek, which are quick and great for little ones.',
@@ -103,7 +103,7 @@ export const designs: Design[] = [
     metaTitle: 'Princess & Fairy Face Painter | Princess Party Ideas',
     metaDescription: 'Princess and fairy face paint ideas: crowns, tiaras, snow queens and fairy wings with glitter and gems. Real photos from London princess parties. Book a face painter.',
     lead: 'Crowns, tiaras, snow queens and fairy wings.',
-    photos: ['kids-c0bd6932.jpg', 'kids-cc8cd90b.jpg', 'kids-628d8d47.jpg', 'kids-0fab9442.jpg', 'kids-9f26ee8a.jpg', 'glitter-tattoos-368badaf.jpg'],
+    photos: ['kids-c0bd6932.jpg', 'kids-2abe5562.jpg', 'kids-57ecf328.jpg', 'kids-cc8cd90b.jpg', 'kids-628d8d47.jpg', 'kids-0fab9442.jpg', 'kids-9f26ee8a.jpg', 'glitter-tattoos-368badaf.jpg'],
     intro: [
       'For a princess party we paint crowns and tiaras across the forehead, swirls and flowers around the eyes, and finish with gems and glitter so every guest feels royal.',
       'Icy snow queen designs, fairy wings and flower crowns are just as popular, and each one is matched to your party colours.',
@@ -123,7 +123,7 @@ export const designs: Design[] = [
     metaTitle: 'Day of the Dead & Sugar Skull Face Paint London',
     metaDescription: 'Day of the Dead and sugar skull face paint by a professional London face painter: detailed skulls with roses, gems and colour. Real photos. Book for Halloween and events.',
     lead: 'Detailed sugar skulls with roses, colour and gems.',
-    photos: ['seasonal-b09d8866.jpg', 'seasonal-ffd3d68d.jpg', 'seasonal-cc8c5cb9.jpg', 'seasonal-9f5c90a4.jpg'],
+    photos: ['seasonal-b09d8866.jpg', 'kids-bbfbf87a.jpg', 'seasonal-ffd3d68d.jpg', 'seasonal-cc8c5cb9.jpg', 'seasonal-9f5c90a4.jpg'],
     intro: [
       'Sugar skulls are one of our favourite designs to paint: a white skull base, ornate swirls and dots, coloured eyes and painted roses, finished with gems.',
       'They’re popular for Halloween, Day of the Dead celebrations, themed parties and festivals, and we can paint a full face for adults or a softer half-face for children.',
@@ -162,7 +162,7 @@ export const designs: Design[] = [
     metaTitle: 'Animal Face Paint Ideas | Cats, Puppies, Foxes & More',
     metaDescription: 'Animal face paint ideas by a London face painter: kittens, puppies, foxes, leopards, hedgehogs and cats. Real photos from parties. Book for your animal-themed party.',
     lead: 'Kittens, puppies, foxes and more.',
-    photos: ['kids-a41cb88e.jpg', 'kids-1fcdc4a6.jpg', 'kids-834bb46a.jpg', 'kids-92baed63.jpg', 'kids-705f651f.jpg', 'adults-30cbb364.jpg', 'glitter-tattoos-b87b1807.jpg'],
+    photos: ['kids-a41cb88e.jpg', 'kids-aefd1b12.jpg', 'kids-6b92de7a.jpg', 'kids-36e42b69.jpg', 'kids-8a8ce965.jpg', 'kids-6d403a23.jpg', 'kids-67549118.jpg', 'kids-1fcdc4a6.jpg', 'kids-834bb46a.jpg', 'kids-92baed63.jpg', 'kids-705f651f.jpg', 'adults-30cbb364.jpg', 'glitter-tattoos-b87b1807.jpg'],
     intro: [
       'Animal faces never go out of style. We paint kittens with lace details, spotty puppies with pink tongues, foxes, hedgehogs, leopards and rainbow cats.',
       'They’re perfect for farm, zoo and pet-themed parties, and we can paint quick cheek animals for the youngest guests.',

@@ -83,7 +83,7 @@ export const occasions: Occasion[] = [
     metaTitle: 'Luxury Glitter Bar London | Premium Glitter & Gem Looks',
     metaDescription: 'A luxury glitter bar for weddings, VIP parties, launches and premium events in London: fine glitter, crystals, pearls and couture looks by professional artists.',
     lead: 'Crystals, pearls and fine glitter for premium events.',
-    heroImage: 'glitter-bar-68a94f7c.jpg',
+    heroImage: 'glitter-bar-2e8255e5.jpg',
     intro: [
       'Our luxury glitter bar is designed for events where every detail matters. Guests choose from couture-style looks: fine glitter on the cheekbones, crystal and pearl placements, gold accents and glitter hair.',
       'It suits elegant weddings, VIP receptions, milestone birthdays, product launches and premium brand events, styled to your colour palette and dress code.',
@@ -242,7 +242,7 @@ export const occasions: Occasion[] = [
     metaTitle: 'Birthday Party Face Painter London | Kids\' Parties',
     metaDescription: 'Book a birthday party face painter in London: beautiful face painting, glitter tattoos and a glitter bar for kids\' birthday parties at home, in halls and in parks. From £130.',
     lead: 'Children’s party entertainment every guest joins in.',
-    heroImage: 'kids-990882ce.jpg',
+    heroImage: 'kids-58849938.jpg',
     intro: [
       'A face painter is one of the easiest ways to make a birthday party feel special. Every child chooses a design, from butterflies and unicorns to tigers and superheroes, and leaves the party feeling like the star.',
       'We come to your home, a hall, a soft-play centre or the park, and can add glitter tattoos and a glitter bar for older children.',
@@ -377,7 +377,7 @@ export const occasions: Occasion[] = [
     metaTitle: 'Football Face Paint London | Sports Clubs & Match Days',
     metaDescription: 'Football face paint and glitter for football clubs, sports teams, match days, fan zones and family days in London. Club colours, crests and England flags by a professional face painter.',
     lead: 'Club colours, flags and crests for match days and fan zones.',
-    heroImage: 'corporate-69f1e2d9.jpg',
+    heroImage: 'kids-3d122dfd.jpg',
     intro: [
       'Simona works with football clubs and sports teams across London, painting fans on match days, at fan zones, club open days and community events. Club colours, flags, crests and cheek stripes go on fast, so the queue keeps moving before kick-off.',
       'We paint England flags and team colours for big tournaments, glitter looks in club colours for women’s and girls’ football, and face painting for players’ family days and end-of-season parties.',
@@ -405,7 +405,7 @@ export const occasions: Occasion[] = [
     metaTitle: 'Festival Face Painting London | Festival Glitter Bar',
     metaDescription: 'Festival glitter bar and face painting for music festivals, food festivals, summer fairs and outdoor events. Eco glitter, gems and pay-per-face options.',
     lead: 'Eco glitter, gems and bold face art for festival crowds.',
-    heroImage: 'glitter-bar-1674ebcb.jpg',
+    heroImage: 'adults-63c7528d.jpg',
     intro: [
       'Glitter is part of the festival uniform. Our glitter bar gives guests chunky biodegradable glitter, gems and bold looks, and our face painters keep the little ones happy too.',
       'We can work for a fixed fee or pay-per-face, and we bring a gazebo and everything we need to run a busy outdoor stall.',
