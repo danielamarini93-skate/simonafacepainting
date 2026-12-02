@@ -25,7 +25,7 @@ const faqs = [
 const crumbs = [{ name: 'Face paint ideas', path: '/face-paint-ideas/' }, { name: d.name, path }];
 const others = designs.filter((x) => x.slug !== d.slug);
 ---
-<Base title={d.metaTitle} description={d.metaDescription} image={hero?.src.src} schema={[faqSchema(faqs), breadcrumbSchema(crumbs)]}>
+<Base title={d.metaTitle} description={d.metaDescription} image={hero?.src} schema={[faqSchema(faqs), breadcrumbSchema(crumbs)]}>
   <PageHero title={d.title} lead={d.lead} image={hero?.src} imageAlt={hero?.alt} crumbs={crumbs} />
 
   <section class="section">

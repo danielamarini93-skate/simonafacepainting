@@ -26,7 +26,7 @@ const crumbs = [{ name: 'Services', path: '/services/' }, { name: s.name, path }
 <Base
   title={s.metaTitle}
   description={s.metaDescription}
-  image={hero?.src.src}
+  image={hero?.src}
   schema={[serviceSchema(s.name, s.metaDescription, path), breadcrumbSchema(crumbs), ...(faqs.length ? [faqSchema(faqs)] : [])]}
 >
   <PageHero eyebrow="Services" title={s.title} lead={s.tagline} image={hero?.src} imageAlt={hero?.alt} crumbs={crumbs}>
@@ -50,6 +50,7 @@ const crumbs = [{ name: 'Services', path: '/services/' }, { name: s.name, path }
 
   <section class="section section--pearl">
     <div class="wrap">
+      <h2 class="sr-only">Why book {s.name.toLowerCase()} with Simona</h2>
       <ul class="highlights grid grid-3">
         {s.highlights.map((h) => <li class="card" data-reveal><span class="num"><Icon name="sparkle" /></span><h3>{h.title}</h3><p class="muted">{h.text}</p></li>)}
       </ul>

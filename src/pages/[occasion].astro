@@ -25,7 +25,7 @@ const faqs = o.faqs.map((f, i) => ({ id: `${o.slug}-${i}`, group: 'Booking' as c
 const crumbs = [{ name: o.name, path }];
 const others = occasions.filter((x) => x.slug !== o.slug);
 ---
-<Base title={o.metaTitle} description={o.metaDescription} image={hero?.src.src} schema={[serviceSchema(o.title, o.metaDescription, path), faqSchema(faqs), breadcrumbSchema(crumbs)]}>
+<Base title={o.metaTitle} description={o.metaDescription} image={hero?.src} schema={[serviceSchema(o.title, o.metaDescription, path), faqSchema(faqs), breadcrumbSchema(crumbs)]}>
   <PageHero title={o.title} lead={o.lead} image={hero?.src} imageAlt={hero?.alt} crumbs={crumbs} />
 
   <section class="section">
@@ -43,6 +43,7 @@ const others = occasions.filter((x) => x.slug !== o.slug);
 
   <section class="section section--pearl">
     <div class="wrap">
+      <h2 class="sr-only">What’s included</h2>
       <ul class="grid grid-3 inc">
         {o.includes.map((h) => <li class="card" data-reveal><span class="num"><Icon name="sparkle" /></span><h3>{h.title}</h3><p class="muted">{h.text}</p></li>)}
       </ul>

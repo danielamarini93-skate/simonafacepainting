@@ -10,3 +10,10 @@
 
 /video/*
   Cache-Control: public, max-age=2592000
+
+# Keep Cloudflare's test addresses (*.pages.dev) out of Google: only the real domain should be indexed
+https://:project.pages.dev/*
+  X-Robots-Tag: noindex
+
+https://:version.:project.pages.dev/*
+  X-Robots-Tag: noindex

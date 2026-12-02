@@ -50,7 +50,7 @@ const waText = `Hello Simona, I would like a quote for an event in ${a.name}.\nD
 <Base
   title={[`Face Painter ${a.name} | Parties, Glitter & Events`, `Face Painter ${a.name} | Parties & Events`, `Face Painter ${a.name}`].find((t) => t.length <= 60)}
   description={`Face painting & glitter for parties and events in ${a.name}: ${a.neighbourhoods.slice(0, 3).join(', ')} & more. From £${pricing[0].price}, DBS checked & insured. WhatsApp Simona.`}
-  image={hero?.src.src}
+  image={hero?.src}
   schema={[schema, faqSchema(faqs), breadcrumbSchema(crumbs)]}
 >
   <PageHero title={`Face Painter in ${a.name}`} lead={a.intro} image={hero?.src} imageAlt={hero?.alt} crumbs={crumbs} />
