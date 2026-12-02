@@ -27,6 +27,8 @@ const brand = " | Simona's Face Painting";
 const fullTitle = title.includes('Simona') || title.length + brand.length > 60 ? title : `${title}${brand}`;
 const ogImage = new URL(image, site.url).href;
 const allSchema = [businessSchema(), ...schema];
+// Visible breadcrumb trail, kept low-key at the foot of the page (Google reads the BreadcrumbList data)
+const trail = (schema.find((s: any) => s['@type'] === 'BreadcrumbList') as any)?.itemListElement?.map((it: any) => ({ name: it.name, path: new URL(it.item).pathname })) ?? [];
 const cfToken = import.meta.env.PUBLIC_CF_BEACON_TOKEN;
 const gscToken = import.meta.env.PUBLIC_GSC_VERIFICATION;
 const ga4 = import.meta.env.PUBLIC_GA4_ID; // e.g. G-XXXXXXX; analytics only load after consent
@@ -72,6 +74,9 @@ const ga4 = import.meta.env.PUBLIC_GA4_ID; // e.g. G-XXXXXXX; analytics only loa
     )}
     <Header overlay={heroOverlay} />
     <main id="main"><slot /></main>
+    {trail.length > 0 && (
+      <nav aria-label="Breadcrumb" class="page-trail"><div class="wrap"><a href="/">Home</a>{trail.map((c: { name: string; path: string }, i: number) => <><span aria-hidden="true">›</span>{i === trail.length - 1 ? <span aria-current="page">{c.name}</span> : <a href={c.path}>{c.name}</a>}</>)}</div></nav>
+    )}
     <Footer />
 
     <a class="wa-fab" href={whatsappUrl()} target="_blank" rel="noopener" data-track="whatsapp" aria-label="Message Simona on WhatsApp">
