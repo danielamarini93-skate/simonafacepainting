@@ -1,0 +1,37 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import { designs } from '../../data/designs';
+import { byFile } from '../../lib/gallery';
+import { breadcrumbSchema } from '../../lib/schema';
+const crumbs = [{ name: 'Face paint ideas', path: '/face-paint-ideas/' }];
+---
+<Base title="Face Paint Ideas | Butterflies, Tigers, Unicorns & More" description="Face paint ideas from a professional London face painter: butterflies, tigers, unicorns, superheroes, princesses, sugar skulls, dragons and animals. Real photos from real parties." schema={[breadcrumbSchema(crumbs)]}>
+  <PageHero title="Face paint ideas" lead="Our most-loved designs, all painted at real parties and events." crumbs={crumbs} />
+  <section class="section">
+    <div class="wrap">
+      <ul class="designs">
+        {designs.map((d) => { const p = byFile(d.photos[0])!; return (
+          <li>
+            <a href={`/face-paint-ideas/${d.slug}/`}>
+              <Image src={p.src} alt={p.alt} widths={[400, 640]} sizes="(min-width: 900px) 300px, 50vw" />
+              <span class="name">{d.name}</span>
+              <span class="lead-s">{d.lead}</span>
+            </a>
+          </li>
+        ); })}
+      </ul>
+    </div>
+  </section>
+  <CtaBand />
+</Base>
+<style>
+  .designs { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; grid-template-columns: repeat(auto-fill, minmax(min(46%, 260px), 1fr)); }
+  .designs a { display: grid; gap: 6px; text-decoration: none; color: inherit; }
+  .designs :global(img) { width: 100%; aspect-ratio: 4/5; object-fit: cover; border-radius: var(--radius-lg); transition: transform .3s ease; }
+  .designs a:hover :global(img) { transform: translateY(-3px); }
+  .name { font-family: var(--font-head); font-size: 1.3rem; margin-top: 6px; }
+  .lead-s { color: var(--muted); font-size: .92rem; }
+</style>

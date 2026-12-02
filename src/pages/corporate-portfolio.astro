@@ -1,0 +1,90 @@
+---
+import { Image } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Logos from '../components/Logos.astro';
+import GalleryGrid from '../components/GalleryGrid.astro';
+import CtaBand from '../components/CtaBand.astro';
+import QuoteButton from '../components/QuoteButton.astro';
+import WaLink from '../components/WaLink.astro';
+import Icon from '../components/Icon.astro';
+import { projects } from '../data/projects';
+import { pick, byFile } from '../lib/gallery';
+import { breadcrumbSchema } from '../lib/schema';
+const own = import.meta.glob<{ default: ImageMetadata }>('../assets/portfolio/*.{jpg,jpeg,png,webp}', { eager: true });
+const photo = (f: string) => byFile(f)?.src ?? Object.entries(own).find(([p]) => p.endsWith('/' + f))?.[1].default;
+const photos = [...pick({ categories: ['corporate'], featured: true }), ...pick({ categories: ['glitter-bar'], featured: true })];
+const hero = byFile('corporate-ae1a6494.jpg');
+const crumbs = [{ name: 'Corporate portfolio', path: '/corporate-portfolio/' }];
+const offers = [
+  { href: '/corporate-event-face-painting/', label: 'Corporate events & staff parties' },
+  { href: '/brand-activation-glitter-bar/', label: 'Brand activations & launches' },
+  { href: '/store-event-face-painting/', label: 'Store & shopping centre events' },
+  { href: '/family-fun-day-face-painting/', label: 'Company family fun days' },
+  { href: '/football-face-painting/', label: 'Football clubs & sports teams' },
+  { href: '/services/glitter-bar-kids-adults/', label: 'Glitter bar hire' },
+];
+---
+<Base title="Corporate Portfolio | Face Painting for Brands" description="Face painting and glitter bars for brands and companies in London: Pret A Manger, LinkedIn, Decathlon, the Francis Crick Institute and more. See our corporate work." image={hero?.src} schema={[breadcrumbSchema(crumbs)]}>
+  <PageHero title="Corporate portfolio" lead="Face painting and glitter bars for brands, offices and venues across London." image={hero?.src} imageAlt={hero?.alt} crumbs={crumbs} />
+
+  <section class="section section--white">
+    <div class="wrap"><Logos /></div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="center head"><p class="eyebrow">Selected work</p><h2>Big jobs we’re proud of</h2></div>
+      <ul class="projects">
+        {projects.map((p) => { const ph = p.photos.map(photo).filter(Boolean) as ImageMetadata[]; return (
+          <li class="card proj" data-reveal>
+            {ph[0] && <Image src={ph[0]} alt={p.title} widths={[480, 800]} sizes="(min-width: 900px) 520px, 100vw" />}
+            <div class="body">
+              <p class="eyebrow">{p.client}</p>
+              <h3>{p.title}</h3>
+              <p class="muted">{p.text}</p>
+              {p.quote && <blockquote>“{p.quote}”<cite>{p.client}</cite></blockquote>}
+            </div>
+          </li>
+        ); })}
+      </ul>
+    </div>
+  </section>
+
+  <section class="section section--pearl">
+    <div class="wrap">
+      <div class="center head"><p class="eyebrow">At events</p><h2>On the job</h2></div>
+      <GalleryGrid items={photos} id="corporate-gallery" eager={0} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap split">
+      <div data-reveal>
+        <h2>Planning a corporate event?</h2>
+        <p>We bring brand-matched glitter looks and face art, several artists for big events, and all the insurance and DBS paperwork your venue needs.</p>
+        <div class="btn-row cta-row"><QuoteButton event="Corporate event" corporate /><WaLink message={"Hello Simona, I would like to talk about a corporate event."} /></div>
+      </div>
+      <ul class="offers" data-reveal>
+        {offers.map((o) => <li><a href={o.href}><Icon name="sparkle" /> {o.label}</a></li>)}
+      </ul>
+    </div>
+  </section>
+
+  <CtaBand title="Let’s make your next event sparkle" />
+</Base>
+<style>
+  .head { margin-bottom: 32px; }
+  .projects { list-style: none; margin: 0; padding: 0; display: grid; gap: 20px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 420px), 1fr)); }
+  .proj { padding: 0; overflow: hidden; display: grid; }
+  .proj :global(img) { width: 100%; aspect-ratio: 4/3; object-fit: cover; }
+  .proj .body { padding: 22px 24px 26px; }
+  .proj h3 { margin: 0 0 8px; }
+  blockquote { margin: 16px 0 0; padding-left: 16px; border-left: 2px solid var(--pink); font-family: var(--font-head); font-style: italic; font-size: 1.1rem; }
+  cite { display: block; margin-top: 6px; font-family: var(--font-body); font-style: normal; font-size: .85rem; color: var(--muted); }
+  .offers { list-style: none; margin: 0; padding: 0; display: grid; gap: 10px; }
+  .offers a { display: flex; gap: 10px; align-items: center; padding: 14px 16px; border: 1px solid var(--line); border-radius: var(--radius); text-decoration: none; color: inherit; }
+  .offers a:hover { border-color: var(--pink); }
+  .offers :global(svg) { width: 16px; height: 16px; color: var(--pink-text); }
+</style>

@@ -1,0 +1,81 @@
+---
+import Base from '../../layouts/Base.astro';
+import PageHero from '../../components/PageHero.astro';
+import GalleryGrid from '../../components/GalleryGrid.astro';
+import FaqList from '../../components/FaqList.astro';
+import CtaBand from '../../components/CtaBand.astro';
+import QuoteButton from '../../components/QuoteButton.astro';
+import Icon from '../../components/Icon.astro';
+import { designs, type Design } from '../../data/designs';
+import { byFile, type GalleryItem } from '../../lib/gallery';
+import { faqSchema, breadcrumbSchema } from '../../lib/schema';
+import { pricing } from '../../data/content';
+
+export function getStaticPaths() {
+  return designs.map((d) => ({ params: { design: d.slug }, props: { d } }));
+}
+const { d } = Astro.props as { d: Design };
+const path = `/face-paint-ideas/${d.slug}/`;
+const photos = d.photos.map(byFile).filter(Boolean) as GalleryItem[];
+const hero = photos[0];
+const faqs = [
+  ...d.faqs.map((f, i) => ({ id: `${d.slug}-${i}`, group: 'Booking' as const, q: f.q, a: [f.a] })),
+  { id: `${d.slug}-book`, group: 'Booking' as const, q: `Can I book a face painter for a ${d.name.toLowerCase()} party?`, a: [`Yes. We cover all of London, Surrey and Essex. Private parties start from £${pricing[0].price}; send us your date, area and number of guests for a quote.`] },
+];
+const crumbs = [{ name: 'Face paint ideas', path: '/face-paint-ideas/' }, { name: d.name, path }];
+const others = designs.filter((x) => x.slug !== d.slug);
+---
+<Base title={d.metaTitle} description={d.metaDescription} image={hero?.src} schema={[faqSchema(faqs), breadcrumbSchema(crumbs)]}>
+  <PageHero title={d.title} lead={d.lead} image={hero?.src} imageAlt={hero?.alt} crumbs={crumbs} />
+
+  <section class="section">
+    <div class="wrap">
+      <GalleryGrid items={photos.slice(1)} id="design-gallery" eager={2} />
+      <p class="muted center note">All designs painted by Simona and her team at real parties and events.</p>
+    </div>
+  </section>
+
+  <section class="section section--pearl">
+    <div class="wrap split">
+      <div class="prose" data-reveal>
+        {d.intro.map((p, i) => <p class={i === 0 ? 'lead' : ''}>{p}</p>)}
+        <p class="muted"><Icon name="sparkle" /> {d.time}</p>
+      </div>
+      <aside class="card" data-reveal>
+        <p class="eyebrow">Popular variations</p>
+        <ul class="vars">{d.variations.map((v) => <li><Icon name="sparkle" /> {v}</li>)}</ul>
+      </aside>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap narrow center">
+      <p class="eyebrow">Themed parties</p>
+      <h2>{d.party.title}</h2>
+      <p>{d.party.text}</p>
+      <div class="btn-row"><QuoteButton event={`${d.name} party`} /></div>
+    </div>
+  </section>
+
+  <section class="section section--white">
+    <div class="wrap narrow">
+      <h2>{d.name} face paint: FAQs</h2>
+      <FaqList items={faqs} />
+      <h2 class="h3 mt">More face paint ideas</h2>
+      <ul class="pills">{others.map((x) => <li><a href={`/face-paint-ideas/${x.slug}/`}>{x.name}</a></li>)}</ul>
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>
+<style>
+  .note { margin-top: 20px; font-size: .92rem; }
+  .vars { list-style: none; padding: 0; margin: 0; display: grid; gap: 10px; }
+  .vars li { display: flex; gap: 10px; align-items: center; }
+  .vars :global(svg), .prose :global(svg) { width: 16px; height: 16px; color: var(--pink-text); }
+  .center .btn-row { justify-content: center; margin-top: 20px; }
+  .h3 { font-size: 1.3rem; } .mt { margin-top: 36px; }
+  .pills { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .pills li { padding: 7px 14px; border-radius: 999px; background: var(--cream); border: 1px solid var(--line); font-size: .92rem; }
+  .pills a { color: var(--pink-text); text-decoration: none; }
+</style>

@@ -1,0 +1,8 @@
+---
+// Secondary WhatsApp button (outline), shown next to a quote / contact button.
+import Icon from './Icon.astro';
+import { whatsappUrl } from '../lib/site';
+interface Props { message?: string; label?: string; }
+const { message, label = 'WhatsApp' } = Astro.props;
+---
+<a class="btn btn--ghost wa-out" href={whatsappUrl(message)} target="_blank" rel="noopener" data-track="whatsapp"><Icon name="whatsapp" /> {label}</a>

@@ -1,0 +1,46 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import CtaBand from '../components/CtaBand.astro';
+import WhatsAppButton from '../components/WhatsAppButton.astro';
+import { towns } from '../data/content';
+import { areas, type Area } from '../data/areas';
+import { breadcrumbSchema } from '../lib/schema';
+import { byFile } from '../lib/gallery';
+const img = byFile('kids-834bb46a.jpg');
+const order: Area['region'][] = ['Central London', 'South London', 'South West London', 'South East London', 'West London', 'North West London', 'North London', 'East London', 'Surrey', 'Essex'];
+const groups = order.map((r) => ({
+  region: r,
+  items: areas.filter((a) => a.region === r).sort((x, y) => Number(!!y.county) - Number(!!x.county) || x.name.localeCompare(y.name)),
+})).filter((g) => g.items.length);
+---
+<Base title="Areas We Cover | Face Painters Across London, Surrey & Essex" description="Face painters and glitter bars covering every London borough, from Westminster and the City to Croydon, Barnet and Havering, plus towns across Surrey and Essex." schema={[breadcrumbSchema([{ name: 'Areas we cover', path: '/areas-we-cover/' }])]}>
+  <PageHero eyebrow="Areas we cover" title="Face painters across London, Surrey & Essex" lead="Every London borough plus nearby towns, up to about an hour away." image={img?.src} imageAlt={img?.alt} crumbs={[{ name: 'Areas we cover', path: '/areas-we-cover/' }]} />
+  <section class="section">
+    <div class="wrap regions">
+      {groups.map((g) => (
+        <div class="card" data-reveal>
+          <h2 class="h3">{g.region}</h2>
+          <ul class="pills">
+            {g.items.map((a) => <li class:list={[{ county: a.county }]}><a href={`/face-painter-${a.slug}/`}>{a.county ? `All of ${a.name}` : a.name}</a></li>)}
+          </ul>
+        </div>
+      ))}
+      <div class="card" data-reveal>
+        <h2 class="h3">Not sure if we cover your area?</h2>
+        <p class="muted">We also travel to places like {towns.join(', ')}. Just get in touch! In some cases a small travel fee applies for bookings outside our usual areas.</p>
+        <WhatsAppButton label="Check my area" message={"Hello Simona, could you confirm whether you cover my area?\nPostcode: \nDate: "} />
+      </div>
+    </div>
+  </section>
+  <CtaBand title="We bring colour, glitter and smiles to events across London, Surrey and Essex" />
+</Base>
+<style>
+  .regions { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); align-items: start; }
+  .h3 { font-size: 1.35rem; }
+  .pills { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .pills li { padding: 7px 14px; border-radius: 2px; background: var(--cream); border: 1px solid rgba(155,47,217,.55); font-size: .92rem; }
+  .pills li.county { background: var(--pink-soft); }
+  .pills a { color: var(--pink-text); text-decoration: none; }
+  .card .muted { margin-bottom: 18px; }
+</style>

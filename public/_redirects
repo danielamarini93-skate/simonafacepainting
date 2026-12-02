@@ -1,0 +1,8 @@
+# Cloudflare Pages redirects (old WordPress addresses).
+# Removed/hacked pages (/amen/, /landing-1..3/, /wp-admin/, xmlrpc.php) answer
+# "410 Gone" from /functions instead, because redirects can't send 410.
+/feed/*              /                      301
+/feed                /                      301
+/sitemap_index.xml   /sitemap-index.xml     301
+/page-sitemap.xml    /sitemap-index.xml     301
+/post-sitemap.xml    /sitemap-index.xml     301

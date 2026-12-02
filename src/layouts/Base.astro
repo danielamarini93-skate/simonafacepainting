@@ -1,0 +1,191 @@
+---
+import '../styles/global.css';
+import Header from '../components/Header.astro';
+import Footer from '../components/Footer.astro';
+import Icon from '../components/Icon.astro';
+import { site, whatsappUrl } from '../lib/site';
+import { businessSchema } from '../lib/schema';
+import { getImage } from 'astro:assets';
+import type { ImageMetadata } from 'astro';
+import fontBody from '@fontsource/jost/files/jost-latin-400-normal.woff2?url';
+import fontHead from '@fontsource/playfair-display/files/playfair-display-latin-400-normal.woff2?url';
+
+interface Props {
+  title: string;
+  description: string;
+  image?: string | ImageMetadata;
+  schema?: object[];
+  heroOverlay?: boolean; // header floats over a dark hero (home page; hero has its own WhatsApp button)
+  noindex?: boolean;
+  heroCta?: boolean; // page's first screen already has its own WhatsApp button (phone bar waits)
+  ownTopCta?: boolean; // ...and the header's 'Get a quote' button waits too
+}
+const { title, description: rawDescription, image = '/og-image.jpg', schema = [], heroOverlay = false, noindex = false, heroCta = false, ownTopCta = false } = Astro.props;
+// Google shows ~155-160 characters of a description: trim long ones at a word boundary
+const description = rawDescription.length <= 160 ? rawDescription : rawDescription.slice(0, 157).replace(/[\s,;:&–-]+\S*$/, '').replace(/[.,;:]$/, '') + '…';
+const canonical = new URL(Astro.url.pathname, site.url).href;
+// Google shows ~60 characters of a title: add the brand only when it fits
+const brand = " | Simona's Face Painting";
+const fullTitle = title.includes('Simona') || title.length + brand.length > 60 ? title : `${title}${brand}`;
+// Share image: page photos are cropped to the 1200x630 shape social apps use, as a light jpg
+const og = typeof image === 'string'
+  ? { src: image, width: 1200, height: 630 }
+  : await getImage({ src: image, width: 1200, height: 630, fit: 'cover', position: 'attention', format: 'jpg', quality: 78 });
+const ogImage = new URL(og.src, site.url).href;
+const allSchema = [businessSchema(), ...schema];
+// Visible breadcrumb trail, kept low-key at the foot of the page (Google reads the BreadcrumbList data)
+const trail = (schema.find((s: any) => s['@type'] === 'BreadcrumbList') as any)?.itemListElement?.map((it: any) => ({ name: it.name, path: new URL(it.item).pathname })) ?? [];
+const cfToken = import.meta.env.PUBLIC_CF_BEACON_TOKEN;
+const gscToken = import.meta.env.PUBLIC_GSC_VERIFICATION;
+const ga4 = import.meta.env.PUBLIC_GA4_ID; // e.g. G-XXXXXXX; analytics only load after consent
+---
+<!doctype html>
+<html lang="en-GB">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{fullTitle}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={canonical} />
+    {noindex && <meta name="robots" content="noindex" />}
+    <meta name="theme-color" content="#0c0a0e" />
+    {gscToken && <meta name="google-site-verification" content={gscToken} />}
+    <link rel="icon" href="/favicon-32.png" sizes="32x32" />
+    <link rel="icon" href="/favicon-192.png" sizes="192x192" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
+    <link rel="sitemap" href="/sitemap-index.xml" />
+    <link rel="preload" href={fontBody} as="font" type="font/woff2" crossorigin />
+    <link rel="preload" href={fontHead} as="font" type="font/woff2" crossorigin />
+
+    <meta property="og:type" content="website" />
+    <meta property="og:locale" content="en_GB" />
+    <meta property="og:site_name" content={site.name} />
+    <meta property="og:title" content={fullTitle} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={canonical} />
+    <meta property="og:image" content={ogImage} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content={title} />
+    <meta name="twitter:card" content="summary_large_image" />
+
+    <slot name="head" />
+    {allSchema.map((s) => <script type="application/ld+json" set:html={JSON.stringify(s)} />)}
+    <script is:inline>document.documentElement.classList.add('js')</script>
+  </head>
+  <body class:list={[{ 'hero-cta': heroOverlay || heroCta, 'home-hero': heroOverlay || ownTopCta }]}>
+    <a class="skip" href="#main">Skip to content</a>
+    {ga4 && (
+      <div class="consent" data-consent hidden>
+        <p>We use Google Analytics cookies to see how visitors use this site. <a href="/privacy-policy/">Privacy policy</a></p>
+        <div><button type="button" class="btn btn--wa" data-consent-yes>Accept</button><button type="button" class="btn btn--ghost" data-consent-no>Decline</button></div>
+      </div>
+    )}
+    <Header overlay={heroOverlay} />
+    <main id="main"><slot /></main>
+    {trail.length > 0 && (
+      <nav aria-label="Breadcrumb" class="page-trail"><div class="wrap"><a href="/">Home</a>{trail.map((c: { name: string; path: string }, i: number) => <><span aria-hidden="true">›</span>{i === trail.length - 1 ? <span aria-current="page">{c.name}</span> : <a href={c.path}>{c.name}</a>}</>)}</div></nav>
+    )}
+    <Footer />
+
+    <a class="wa-fab" href={whatsappUrl()} target="_blank" rel="noopener" data-track="whatsapp" aria-label="Message Simona on WhatsApp">
+      <Icon name="whatsapp" />
+    </a>
+
+    <script>
+      import '../scripts/glitter';
+    </script>
+    <script>
+      // Only one WhatsApp button on screen at the top of a page: floating buttons appear after scrolling.
+      const onScrollCta = () => document.body.classList.toggle('scrolled-past', scrollY > Math.min(innerHeight * 0.8, 640));
+      addEventListener('scroll', onScrollCta, { passive: true }); onScrollCta();
+
+      // Reveal-on-scroll (content is visible without JS; this is enhancement only)
+      const io = new IntersectionObserver((entries) => {
+        for (const e of entries) if (e.isIntersecting) { e.target.classList.add('is-in'); io.unobserve(e.target); }
+      }, { rootMargin: '0px 0px -8% 0px' });
+      document.querySelectorAll('[data-reveal]').forEach((el) => io.observe(el));
+
+      // Video preview images load only when the video is near the screen
+      const pio = new IntersectionObserver((entries) => {
+        for (const e of entries) if (e.isIntersecting) { const v = e.target as HTMLVideoElement; v.poster = v.dataset.poster!; pio.unobserve(v); }
+      }, { rootMargin: '400px' });
+      document.querySelectorAll<HTMLVideoElement>('video[data-poster]').forEach((v) => pio.observe(v));
+
+      // Play looping videos only while visible; respect reduced motion & data saver
+      const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches || (navigator as any).connection?.saveData;
+      const vids = document.querySelectorAll<HTMLVideoElement>('video[data-loop]');
+      if (!reduce) {
+        const vio = new IntersectionObserver((entries) => {
+          for (const e of entries) {
+            const v = e.target as HTMLVideoElement;
+            if (e.isIntersecting) {
+              if (!v.src && v.dataset.src) v.src = v.dataset.src;
+              v.play().catch(() => {});
+            } else v.pause();
+          }
+        }, { rootMargin: '200px' });
+        vids.forEach((v) => vio.observe(v));
+      }
+
+      // Analytics hook for WhatsApp clicks (Cloudflare Web Analytics counts page views;
+      // this custom event is picked up if a tag manager is ever added).
+      document.addEventListener('click', (ev) => {
+        const a = (ev.target as Element).closest?.('[data-track]');
+        if (a) (window as any).dataLayer?.push({ event: (a as HTMLElement).dataset.track + '_click', page: location.pathname });
+      });
+    </script>
+    {ga4 && (
+      <script is:inline define:vars={{ ga4 }}>
+        (function () {
+          var KEY = 'sfp-consent', box = document.querySelector('[data-consent]');
+          function load() {
+            var s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ga4; document.head.appendChild(s);
+            window.dataLayer = window.dataLayer || []; window.gtag = function () { dataLayer.push(arguments); };
+            gtag('js', new Date()); gtag('config', ga4);
+            document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('[data-track]'); if (a) gtag('event', 'generate_lead', { method: a.dataset.track, page_path: location.pathname }); });
+            document.addEventListener('submit', function (e) { if (e.target.matches && e.target.matches('form[data-enquiry]')) gtag('event', 'generate_lead', { method: e.target.getAttribute('name') }); });
+          }
+          var v = null; try { v = localStorage.getItem(KEY); } catch (e) {}
+          if (v === 'yes') load();
+          else if (v !== 'no' && box) {
+            box.hidden = false;
+            box.querySelector('[data-consent-yes]').onclick = function () { try { localStorage.setItem(KEY, 'yes'); } catch (e) {} box.hidden = true; load(); };
+            box.querySelector('[data-consent-no]').onclick = function () { try { localStorage.setItem(KEY, 'no'); } catch (e) {} box.hidden = true; };
+          }
+        })();
+      </script>
+    )}
+    {cfToken && (
+      <script defer src="https://static.cloudflareinsights.com/beacon.min.js" data-cf-beacon={JSON.stringify({ token: cfToken })}></script>
+    )}
+  </body>
+</html>
+
+<style is:global>
+  .glitter-canvas { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; z-index: 1; }
+  .glitter-burst { position: fixed; inset: 0; width: 100vw; height: 100vh; pointer-events: none; z-index: 200; }
+  /* Phones only: floating WhatsApp bubble, bottom right (desktop has the header button). */
+  .wa-fab {
+    position: fixed; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 60; display: grid;
+    width: 56px; height: 56px; place-items: center; border-radius: 50%;
+    background: var(--grad-cta); color: #fff;
+    box-shadow: 0 14px 34px -10px rgba(155, 47, 217, 0.75); transition: transform .2s ease;
+  }
+  .wa-fab:hover { transform: translateY(-2px) scale(1.04); }
+  /* Hidden at the top of every page (header / hero already has WhatsApp) */
+  body:not(.scrolled-past) .wa-fab { opacity: 0; pointer-events: none; transform: translateY(20px); }
+  .wa-fab { transition: opacity .3s ease, transform .3s ease; }
+  /* Home page: the hero's own button is the WhatsApp at the top, so the bar waits */
+  body.home-hero:not(.scrolled-past) .header-cta { display: none; }
+  .wa-fab svg { width: 30px; height: 30px; }
+  .consent { position: relative; z-index: 60; display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; justify-content: center; padding: 12px var(--gutter); background: var(--ink-2); border-bottom: 1px solid var(--line-dark); font-size: .9rem; }
+  .consent[hidden] { display: none; }
+  .consent p { margin: 0; }
+  .consent a { color: var(--pink-text); }
+  .consent div { display: flex; gap: 8px; }
+  .consent .btn { min-height: 40px; padding: .5em 1.1em; font-size: .85rem; }
+  @media (min-width: 1080px) {
+    .wa-fab { display: none; }
+  }
+</style>

@@ -1,0 +1,24 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Reviews from '../components/Reviews.astro';
+import Logos from '../components/Logos.astro';
+import CtaBand from '../components/CtaBand.astro';
+import { site } from '../lib/site';
+import { breadcrumbSchema } from '../lib/schema';
+---
+<Base title="Reviews | Simona's Face Painting London" description="Read what parents and event organisers say about Simona's Face Painting: 5.0 on Google for children's parties, corporate events and weddings across London." schema={[breadcrumbSchema([{ name: 'Reviews', path: '/reviews/' }])]}>
+  <PageHero title="Reviews" lead={`${site.googleRating} on Google. Here's what families and event teams say.`} crumbs={[{ name: 'Reviews', path: '/reviews/' }]} cta={false} />
+  <section class="section">
+    <div class="wrap">
+      <Reviews limit={99} />
+      <div class="center actions">
+        <a class="btn btn--ghost" href={site.googleMaps} target="_blank" rel="noopener">Read all reviews on Google</a>
+        <a class="btn btn--ghost" href={site.googleMaps} target="_blank" rel="noopener">Leave a review</a>
+      </div>
+    </div>
+  </section>
+  <section class="section section--white"><div class="wrap"><Logos /></div></section>
+  <CtaBand />
+</Base>
+<style>.actions { display: flex; flex-wrap: wrap; gap: 12px; justify-content: center; margin-top: 32px; }</style>

@@ -1,0 +1,92 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import Icon from '../components/Icon.astro';
+import { site, whatsappUrl } from '../lib/site';
+import { breadcrumbSchema } from '../lib/schema';
+import FormGuard from '../components/FormGuard.astro';
+---
+<Base title="Get a Free Quote | Contact Simona's Face Painting" description="Get a free quote for face painting or a glitter bar in London, Surrey and Essex. Send your date, area and guest numbers by email, or message Simona on WhatsApp." schema={[breadcrumbSchema([{ name: 'Contact', path: '/contact/' }])]} heroCta>
+  <PageHero compact title="Get a free quote" lead="Tell us about your event and Simona will email you a quote, usually the same day." crumbs={[{ name: 'Contact', path: '/contact/' }]} cta={false} />
+  <section class="section contact-section">
+    <div class="wrap contact">
+
+      <form class="card form" id="quote" name="enquiry" method="POST" action="/api/enquiry" data-enquiry>
+        <h2 class="h3">Your event</h2>
+        <p class="muted small">Planning a company or brand event? Use our <a href="/corporate-enquiry/">corporate enquiry form</a>.</p>
+        <input type="hidden" name="form-name" value="enquiry" />
+        <p class="hp"><label>Leave this empty <input name="nickname" tabindex="-1" autocomplete="off" /></label></p>
+        <div class="row">
+          <label>Name*<input name="name" required autocomplete="name" /></label>
+          <label>Phone<input name="phone" type="tel" autocomplete="tel" /></label>
+        </div>
+        <label>Email*<input name="email" type="email" required autocomplete="email" /></label>
+        <div class="row">
+          <label>Event type
+            <select name="event-type">
+              <option>Birthday party</option><option>Corporate event</option><option>Brand activation</option><option>Store / shopping centre event</option><option>Family fun day</option><option>Glitter bar</option><option>Wedding</option><option>Hen / teen party</option><option>School fair / festival</option><option>Halloween / Christmas / seasonal</option><option>Other</option>
+            </select>
+          </label>
+          <label>Date<input name="date" type="date" /></label>
+        </div>
+        <div class="row">
+          <label>Area / postcode<input name="location" /></label>
+          <label>Number of guests<input name="guests" inputmode="numeric" /></label>
+        </div>
+        <label>Message<textarea name="message" rows="4" placeholder="Times, theme, face painting / glitter…"></textarea></label>
+        <FormGuard />
+        <button class="btn btn--wa" type="submit"><Icon name="mail" /> Send my quote request</button>
+        <p class="muted small">We’ll reply by email. Your details are only used to reply to your enquiry.</p>
+      </form>
+
+      <div class="ways">
+        <p class="ways-h">Prefer to talk?</p>
+        <a class="way wa" href={whatsappUrl()} target="_blank" rel="noopener" data-track="whatsapp"><span class="ic"><Icon name="whatsapp" /></span><span><strong>WhatsApp</strong><small>Fastest reply, usually same day</small></span></a>
+        <a class="way" href={`mailto:${site.email}`}><span class="ic"><Icon name="mail" /></span><span><strong>Email</strong><small>{site.email}</small></span></a>
+        <a class="way" href={site.instagram} target="_blank" rel="noopener"><span class="ic"><Icon name="instagram" /></span><span><strong>Instagram</strong><small>@simonasfacepainting</small></span></a>
+      </div>
+    </div>
+  </section>
+</Base>
+
+<script>
+  // Pre-fill the form from the button that brought the visitor here (?event=...&area=...)
+  const q = new URLSearchParams(location.search);
+  const ev = q.get('event')?.toLowerCase();
+  const sel = document.querySelector<HTMLSelectElement>('select[name="event-type"]');
+  if (ev && sel) {
+    const words = ev.split(/[^a-z]+/).filter((w) => w.length > 3);
+    const opt = [...sel.options].find((o) => words.some((w) => o.text.toLowerCase().includes(w.replace(/s$/, ''))));
+    if (opt) sel.value = opt.text;
+    else { const msg = document.querySelector<HTMLTextAreaElement>('textarea[name="message"]'); if (msg && !msg.value) msg.value = `Event: ${q.get('event')}\n`; }
+  }
+  const area = q.get('area');
+  const loc = document.querySelector<HTMLInputElement>('input[name="location"]');
+  if (area && loc && !loc.value) loc.value = area;
+</script>
+
+
+<style>
+  .contact-section { padding-top: 20px; }
+  .contact { display: grid; gap: 32px; align-items: start; }
+  @media (min-width: 960px) { .contact { grid-template-columns: 1.1fr .9fr; } }
+  .ways { display: grid; gap: 10px; }
+  .way { display: flex; gap: 14px; align-items: center; padding: 12px 16px; line-height: 1.35; border-radius: var(--radius); background: var(--paper); border: 1px solid var(--line); text-decoration: none; transition: .2s; }
+  .way:hover { border-color: var(--pink); transform: translateY(-2px); }
+  .way strong { display: block; } .way small { color: var(--muted); overflow-wrap: anywhere; }
+  .ic { width: 42px; height: 42px; border-radius: 50%; display: grid; place-items: center; background: var(--pink-soft); color: var(--pink-text); flex: none; }
+  .wa .ic { background: var(--grad-cta); color: #fff; }
+  .wa-main { margin-top: 8px; }
+  .wa-main :global(.btn) { width: 100%; }
+  .form { display: grid; gap: 14px; }
+  .h3 { font-size: 1.4rem; }
+  .row { display: grid; gap: 14px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 200px), 1fr)); }
+  label { display: grid; gap: 6px; font-weight: 500; font-size: .9rem; }
+  input, select, textarea { font: inherit; font-weight: 400; padding: 12px 14px; border-radius: 3px; border: 1px solid var(--line); background: var(--cream); color: var(--text); min-height: 48px; width: 100%; }
+  input:focus, select:focus, textarea:focus { outline: 2px solid var(--pink); border-color: transparent; }
+  .hp { position: absolute; left: -9999px; }
+  .form .btn { justify-self: start; }
+  .ways-h { margin: 0 0 4px; font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; color: var(--muted-on-dark); }
+  .small { font-size: .85rem; margin: 0; }
+  #quote { scroll-margin-top: 96px; }
+</style>

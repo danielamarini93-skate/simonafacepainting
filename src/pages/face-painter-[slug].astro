@@ -1,0 +1,164 @@
+---
+import Base from '../layouts/Base.astro';
+import PageHero from '../components/PageHero.astro';
+import GalleryGrid from '../components/GalleryGrid.astro';
+import Reviews from '../components/Reviews.astro';
+import CtaBand from '../components/CtaBand.astro';
+import QuoteButton from '../components/QuoteButton.astro';
+import WaLink from '../components/WaLink.astro';
+import Icon from '../components/Icon.astro';
+import Logos from '../components/Logos.astro';
+import { areas, getArea, type Area } from '../data/areas';
+import { services } from '../data/services';
+import { pricing } from '../data/content';
+import { mix, pick } from '../lib/gallery';
+import { site } from '../lib/site';
+import { faqSchema, breadcrumbSchema } from '../lib/schema';
+
+export function getStaticPaths() {
+  return areas.map((a, i) => ({ params: { slug: a.slug }, props: { area: a, index: i } }));
+}
+const { area: a, index } = Astro.props as { area: Area; index: number };
+const path = `/face-painter-${a.slug}/`;
+const hero = pick({ categories: [a.photo], featured: true })[index % 3] ?? pick({ categories: [a.photo] })[0];
+// a different selection of photos on each area page
+const all = mix();
+const start = (index * 7) % all.length;
+const photos = [...all.slice(start), ...all.slice(0, start)].slice(0, 8);
+const near = a.nearby.map(getArea).filter(Boolean) as Area[];
+const outside = a.region === 'Surrey' || a.region === 'Essex';
+const list = (xs: string[]) => xs.slice(0, -1).join(', ') + ' and ' + xs[xs.length - 1];
+const faqs = [
+  { q: `Do you cover all of ${a.name}?`, a: [`Yes. We travel across ${a.name}, including ${list(a.neighbourhoods.slice(0, 6))}. ${outside ? 'As it’s outside London, a small travel fee may apply for some locations; we’ll include it in your quote.' : `${a.name} is within our usual area, so normally there’s no extra travel fee.`}`] },
+  { q: `How much does a face painter cost in ${a.name}?`, a: [`Private parties start from £${pricing[0].price}, corporate events from £${pricing[1].price} and weddings are quoted individually. All paints, glitter and materials are included.`] },
+  { q: `Can I hire a glitter bar in ${a.name}?`, a: [`Yes. Our glitter bar is one of our most popular bookings in ${a.name}: biodegradable, cosmetic-grade glitter, gems and festival looks for adults and children, at birthdays, weddings, ${a.corporate ? 'staff parties, brand activations' : 'hen parties'} and festivals.`] },
+  { q: `Can you paint at an outdoor party in ${a.parks[0]}?`, a: [`Yes. We love outdoor parties in places like ${list(a.parks.slice(0, 3))}. Please make sure there’s a shaded or covered spot for us to work, or ask us to bring a gazebo.`] },
+  { q: 'How do I book?', a: ['Message Simona on WhatsApp with your date, area or postcode and number of guests, and she’ll reply with availability and a quote, usually the same day.'] },
+];
+const schema = {
+  '@context': 'https://schema.org',
+  '@type': 'Service',
+  name: `Face painting in ${a.name}`,
+  serviceType: 'Face painting and glitter art',
+  url: `${site.url}${path}`,
+  provider: { '@id': `${site.url}/#business` },
+  areaServed: [{ '@type': 'AdministrativeArea', name: a.name }, ...a.neighbourhoods.map((n) => ({ '@type': 'Place', name: n }))],
+};
+const crumbs = [{ name: 'Areas we cover', path: '/areas-we-cover/' }, { name: a.name, path }];
+const waText = `Hello Simona, I would like a quote for an event in ${a.name}.\nDate: \nPostcode: \nNumber of guests: `;
+---
+<Base
+  title={[`Face Painter ${a.name} | Parties, Glitter & Events`, `Face Painter ${a.name} | Parties & Events`, `Face Painter ${a.name}`].find((t) => t.length <= 60)}
+  description={`Face painting & glitter for parties and events in ${a.name}: ${a.neighbourhoods.slice(0, 3).join(', ')} & more. From £${pricing[0].price}, DBS checked & insured. WhatsApp Simona.`}
+  image={hero?.src}
+  schema={[schema, faqSchema(faqs), breadcrumbSchema(crumbs)]}
+>
+  <PageHero title={`Face Painter in ${a.name}`} lead={a.intro} image={hero?.src} imageAlt={hero?.alt} crumbs={crumbs} />
+
+  <section class="section">
+    <div class="wrap split">
+      <div class="prose" data-reveal>
+        <h2>Face painting & glitter across {a.name}</h2>
+        <p>Simona and her team bring professional face painting, a glitter bar and glitter tattoos to birthday parties, christenings, school fairs, weddings and corporate events in {a.name}. We come to you, whether it’s your home, a community hall, a school, {a.corporate ? 'an office, a store' : 'a restaurant'} or a park.</p>
+        <p>Our <a href="/services/glitter-bar-kids-adults/">glitter bar</a> is a showstopper for adults and teens: biodegradable glitter, gems and festival looks applied in minutes, perfect for {a.corporate ? 'staff parties, client events and brand activations' : 'birthdays, hen parties and summer events'}.</p>
+        <ul class="svc-links">
+          {services.map((s) => <li><a href={`/services/${s.slug}/`}><Icon name="sparkle" /> {s.name}</a></li>)}
+        </ul>
+        <div class="btn-row cta-row"><QuoteButton area={a.name} corporate={a.corporate} /><WaLink message={waText} /></div>
+      </div>
+      <div class="card" data-reveal>
+        <h2 class="h3">Neighbourhoods we cover in {a.name}</h2>
+        <ul class="pills">{a.neighbourhoods.map((n) => <li>{n}</li>)}</ul>
+        <h2 class="h3 mt">Popular outdoor spots</h2>
+        <ul class="pills">{a.parks.map((n) => <li>{n}</li>)}</ul>
+        <p class="small muted">Painting outdoors? Please plan a shaded or covered spot, or ask us to bring a gazebo.</p>
+      </div>
+    </div>
+  </section>
+
+
+  {a.corporate && (
+    <section class="section section--white">
+      <div class="wrap">
+        <div class="center head">
+          <p class="eyebrow">Corporate events</p>
+          <h2>Glitter bars & face art for businesses in {a.name}</h2>
+          <p class="lead narrow-lead">Staff parties, family days, store openings and brand activations. We’ve worked with teams and customers at Pret A Manger, LinkedIn, Decathlon and the Francis Crick Institute.</p>
+        </div>
+        <Logos />
+        <p class="center btn-row corp-links"><a class="btn btn--pink" href="/corporate-event-face-painting/">Corporate events</a><a class="btn btn--ghost" href="/brand-activation-glitter-bar/">Brand activations</a></p>
+      </div>
+    </section>
+  )}
+
+  <section class="section section--pearl">
+    <div class="wrap">
+      <div class="center head"><p class="eyebrow">Prices</p><h2>Face painting prices in {a.name}</h2></div>
+      <ul class="prices">
+        {pricing.map((p) => <li class="card"><span class="p-name">{p.name}</span><span class="p-price"><small>from</small> £{p.price}</span><span class="muted">{p.text}</span></li>)}
+      </ul>
+      <p class="center"><a href="/pricing/">Full pricing details →</a></p>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap">
+      <div class="center head"><p class="eyebrow">Portfolio</p><h2>Recent designs</h2></div>
+      <GalleryGrid items={photos} id="area-gallery" eager={0} />
+      <p class="center more"><a class="btn" href="/gallery/">See the full gallery <Icon name="arrow" /></a></p>
+    </div>
+  </section>
+
+  <section class="section section--white">
+    <div class="wrap">
+      <div class="center head"><p class="eyebrow">Kind words</p><h2>What families say</h2></div>
+      <Reviews limit={3} />
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap narrow">
+      <h2>Face painting in {a.name}: FAQs</h2>
+      <div class="faq">
+        {faqs.map((f) => <details><summary><h3>{f.q}</h3></summary><p class="muted">{f.a[0]}</p></details>)}
+      </div>
+      {near.length > 0 && (
+        <div class="near">
+          <h2 class="h3">{a.county ? (outside ? `Towns we cover in ${a.name}` : `Boroughs we cover in ${a.name}`) : 'Nearby areas'}</h2>
+          <ul class="pills">{near.map((n) => <li><a href={`/face-painter-${n.slug}/`}>Face painter {n.name}</a></li>)}</ul>
+        </div>
+      )}
+    </div>
+  </section>
+
+  <CtaBand title={`Planning a party in ${a.name}?`} />
+</Base>
+
+<style>
+  .h3 { font-size: 1.25rem; }
+  .mt { margin-top: 24px; }
+  .small { font-size: .9rem; margin-top: 14px; }
+  .svc-links { list-style: none; padding: 0; margin: 18px 0 24px; display: grid; gap: 8px; }
+  .svc-links a { display: inline-flex; gap: 10px; align-items: center; text-decoration: none; color: var(--text); }
+  .svc-links :global(svg) { width: 16px; height: 16px; color: var(--pink-text); }
+  .pills { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
+  .pills li { padding: 7px 14px; border-radius: 999px; background: var(--cream); border: 1px solid var(--line); font-size: .9rem; }
+  .pills a { text-decoration: none; color: var(--pink-text); }
+  .head { margin-bottom: 32px; }
+  .prices { list-style: none; margin: 0 0 20px; padding: 0; display: grid; gap: 12px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 220px), 1fr)); }
+  .prices li { display: grid; gap: 4px; text-align: center; }
+  .p-name { font-size: .8rem; letter-spacing: .12em; text-transform: uppercase; color: var(--muted); }
+  .p-price { font-family: var(--font-head); font-size: 2.2rem; line-height: 1.1; }
+  .p-price small { font-family: var(--font-body); font-size: .7rem; letter-spacing: .1em; text-transform: uppercase; color: var(--muted); }
+  .more { margin-top: 28px; }
+  .faq { border-top: 1px solid var(--line); margin-bottom: 40px; }
+  .faq details { border-bottom: 1px solid var(--line); padding: 4px 0; }
+  .faq summary { cursor: pointer; padding: 14px 0; list-style: none; }
+  .faq summary::-webkit-details-marker { display: none; }
+  .faq summary h3 { display: inline; font-family: var(--font-body); font-size: 1.02rem; font-weight: 400; }
+  .faq summary::after { content: '+'; float: right; color: var(--pink-text); font-size: 1.3rem; }
+  .faq details[open] summary::after { content: '–'; }
+  .near { margin-top: 12px; }
+  .narrow-lead { max-width: 640px; margin-inline: auto; }
+  .corp-links { justify-content: center; margin-top: 28px; }
+</style>

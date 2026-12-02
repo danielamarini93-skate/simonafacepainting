@@ -1,0 +1,295 @@
+---
+import { Image } from 'astro:assets';
+import Base from '../layouts/Base.astro';
+import QuoteButton from '../components/QuoteButton.astro';
+import WaLink from '../components/WaLink.astro';
+import TrustStrip from '../components/TrustStrip.astro';
+import ServiceCards from '../components/ServiceCards.astro';
+import GalleryGrid from '../components/GalleryGrid.astro';
+import GalleryWall from '../components/GalleryWall.astro';
+import VideoLoop from '../components/VideoLoop.astro';
+import Reviews from '../components/Reviews.astro';
+import Logos from '../components/Logos.astro';
+import CtaBand from '../components/CtaBand.astro';
+import Icon from '../components/Icon.astro';
+import { pick, byFile, mix } from '../lib/gallery';
+import { boroughs } from '../data/content';
+import { areaHref } from '../data/areas';
+import { site, DATE_WA_TEXT } from '../lib/site';
+import simona from '../assets/brand/simona.jpg';
+import slide1 from '../assets/hero/slide-1.jpg';
+import fontTitle from '@fontsource/playfair-display/files/playfair-display-latin-400-italic.woff2?url';
+import slide2 from '../assets/hero/slide-2.jpg';
+import slide3 from '../assets/hero/slide-3.jpg';
+import slide4 from '../assets/hero/slide-4.jpg';
+// Hero slideshow: replace the files in src/assets/hero/ to change the photos.
+const slides = [
+  { src: slide1, alt: "Crystal gem and glitter look from Simona's glitter bar" },
+  { src: slide2, alt: 'Colourful building bricks face paint on a smiling boy' },
+  { src: slide3, alt: 'Blue alien character face paint with flowers and rainbow wings' },
+  { src: slide4, alt: 'Rainbow swirl face art with flowers and pearls' },
+];
+
+const highlights = mix(30);
+const cardImages = {
+  'face-painting-children-adults': 'kids-81ee2067.jpg',
+  'childrens-face-painting': 'kids-c0bd6932.jpg',
+  'glitter-bar-kids-adults': 'glitter-bar-642f25d3.jpg',
+  'glitter-tattoos-children-adults': 'glitter-tattoos-54f2e9e4.jpg',
+  'seasonal-themed-events': 'seasonal-b09d8866.jpg',
+};
+// chosen so the small photo of Simona overlaps only her top, never the face
+const floral = byFile('adults-4a9af00c.jpg')!;
+const corpA = byFile('glitter-bar-642f25d3.jpg')!;
+const corpB = byFile('corporate-ae1a6494.jpg')!;
+---
+<Base
+  title="Simona's Face Painting | Professional Face Painter London"
+  description="Professional face painting services in London: children’s parties, weddings and festivals, plus luxury and corporate glitter bars for brands and corporate events. DBS checked & insured."
+  heroOverlay
+>
+  <link slot="head" rel="preload" href={fontTitle} as="font" type="font/woff2" crossorigin />
+  <!-- HERO: name, one line, one button. The glitter bar photo does the talking. -->
+  <section class="hero" data-glitter="36">
+    <div class="wrap hero-inner">
+      <div class="hero-copy">
+        <h1>
+          <span class="display">Simona's <span class="nowrap">Face Painting</span></span>
+          <span class="h1-sub">Professional Face Painting & Glitter Art for Unforgettable Events</span>
+        </h1>
+        <p class="lead">For parties, weddings and events. From £130.</p>
+        <div class="hero-ctas"><QuoteButton label="Contact us" /><WaLink message={DATE_WA_TEXT} /></div>
+      </div>
+      <div class="hero-frame" data-slides>
+        <Image src={slides[0].src} alt={slides[0].alt} class="slide" widths={[480, 760, 1000]} sizes="(min-width: 960px) 620px, 100vw" loading="eager" fetchpriority="high" />
+        {/* the other photos download only after the page has loaded, so the first one shows fast */}
+        <template>
+          {slides.slice(1).map((sl) => (
+            <Image src={sl.src} alt={sl.alt} class="slide" widths={[480, 760, 1000]} sizes="(min-width: 960px) 620px, 100vw" />
+          ))}
+        </template>
+      </div>
+    </div>
+  </section>
+
+  <!-- TRUST -->
+  <section class="section--white trust-band">
+    <div class="wrap"><TrustStrip /></div>
+  </section>
+
+  <!-- INTRO -->
+  <section class="section">
+    <div class="wrap split">
+      <div data-reveal>
+        <p class="eyebrow">Bring your event to life</p>
+        <h2>Every guest leaves glowing, and every face <em>tells a story</em></h2>
+        <p>From butterflies to superhero masks and festival glitter, every design is hand-painted with care and matched to your theme, for guests of every age.</p>
+        <ul class="ticks">
+          <li><Icon name="check" /> Quick and efficient, so even big groups stay happy</li>
+          <li><Icon name="check" /> Face painting, glitter tattoos, or a combo of both</li>
+          <li><Icon name="check" /> Multiple artists available for large events</li>
+        </ul>
+      </div>
+      <div class="intro-art" data-reveal>
+        <Image src={floral.src} alt={floral.alt} widths={[400, 720]} sizes="(min-width: 900px) 480px, 90vw" class="a1" />
+        <Image src={simona} alt="Simona at a Pret A Manger corporate event" widths={[400, 720]} sizes="(min-width: 900px) 240px, 45vw" class="a2" />
+      </div>
+    </div>
+  </section>
+
+  <!-- GLITTER BAR & CORPORATE: the work we want more of -->
+  <section class="section section--pearl corp">
+    <div class="wrap split split--flip">
+      <div data-reveal>
+        <p class="eyebrow">Glitter bars & corporate events</p>
+        <h2>Trusted by <em>big brands</em></h2>
+        <p>Our glitter bar is the station guests queue for. We bring brand-matched glitter looks and face art to staff parties, family fun days, store events and brand activations, for teams and customers at Pret A Manger, LinkedIn, Decathlon and the Francis Crick Institute.</p>
+        <ul class="ticks">
+          <li><Icon name="check" /> Looks matched to your brand colours or campaign</li>
+          <li><Icon name="check" /> Several artists for busy events and big queues</li>
+          <li><Icon name="check" /> Insured, DBS checked, eco glitter</li>
+        </ul>
+        <div class="btn-row"><a class="btn btn--pink" href="/corporate-event-face-painting/">Corporate events</a><a class="btn btn--ghost" href="/services/glitter-bar-kids-adults/">Glitter bar hire</a></div>
+      </div>
+      <div class="corp-art" data-reveal>
+        <Image src={corpA.src} alt={corpA.alt} widths={[400, 720]} sizes="(min-width: 900px) 300px, 50vw" class="c1" />
+        <Image src={corpB.src} alt={corpB.alt} widths={[400, 720]} sizes="(min-width: 900px) 300px, 50vw" class="c2" />
+      </div>
+    </div>
+    <div class="wrap corp-logos"><Logos /></div>
+  </section>
+
+  <!-- SERVICES -->
+  <section class="section section--dark">
+    <div class="wrap">
+      <div class="center head">
+        <p class="eyebrow">Services</p>
+        <h2>Colour and <em>sparkle</em> for every kind of celebration</h2>
+      </div>
+      <ServiceCards images={cardImages} />
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section class="section section--white">
+    <div class="wrap">
+      <div class="center head">
+        <p class="eyebrow">Kind words</p>
+        <h2>“We can't call her a face painter, she's an artist!”</h2>
+      </div>
+      <Reviews limit={3} />
+    </div>
+  </section>
+
+  <!-- GALLERY HIGHLIGHTS -->
+  <section class="section">
+    <div class="wrap">
+      <div class="center head">
+        <p class="eyebrow">Portfolio</p>
+        <h2>A few recent <em>favourites</em></h2>
+        <p class="lead">Every design is hand-painted by Simona and her artists at real London parties and events.</p>
+      </div>
+      <GalleryWall items={highlights} />
+      <div class="center more"><a class="btn" href="/gallery/">View the full gallery <Icon name="arrow" /></a></div>
+    </div>
+  </section>
+
+  <!-- AT WORK (video) -->
+  <section class="section section--pearl">
+    <div class="wrap split split--flip">
+      <div data-reveal>
+        <p class="eyebrow">Behind the brush</p>
+        <h2>A professional kit, a steady hand and a lot of patience</h2>
+        <p>We arrive about 15 minutes early, set up a clean, colourful station and get painting. Our professional, FDA and EU-approved paints and cosmetic-grade glitters are applied with fresh sponges and sanitised brushes for every guest.</p>
+        <p>One artist paints around 10 detailed designs an hour, or up to 15 quick designs for busy events, so queues keep moving and nobody misses out.</p>
+        <div class="btn-row"><a class="btn btn--pink" href="/pricing/">See prices</a><a class="btn btn--ghost" href="/faqs/">Read the FAQs</a></div>
+      </div>
+      <div class="duo" data-reveal>
+        <VideoLoop id="kit" />
+        <VideoLoop id="reindeer" />
+      </div>
+    </div>
+  </section>
+
+  <!-- AREAS -->
+  <section class="section">
+    <div class="wrap split">
+      <div data-reveal>
+        <p class="eyebrow">Areas we cover</p>
+        <h2>Book a face painter <em>near you</em></h2>
+        <p>Based in London, we cover every borough, from Central London, the City and Canary Wharf to Kensington, Chelsea, Greenwich and the suburbs, plus nearby towns.</p>
+        <a class="btn" href="/areas-we-cover/">See all areas <Icon name="arrow" /></a>
+      </div>
+      <ul class="pills" data-reveal>
+        {['Central London', 'City of London', 'Canary Wharf', 'Westminster', 'Kensington & Chelsea', 'Greenwich', 'Camden', 'Islington', 'Hackney', 'Southwark', 'Lambeth', 'Wandsworth', 'South London', 'East London', 'North London', 'West London'].map((b) => { const h = areaHref(b); return <li>{h ? <a href={h}>{b}</a> : b}</li>; })}
+        <li class="plus"><a href="/areas-we-cover/">+ many more</a></li>
+      </ul>
+    </div>
+  </section>
+
+  <CtaBand />
+</Base>
+
+<script>
+  // Hero slideshow: add the other photos after the page has loaded, then start the crossfade
+  const frame = document.querySelector<HTMLElement>('[data-slides]');
+  const tpl = frame?.querySelector('template');
+  const still = matchMedia('(prefers-reduced-motion: reduce)').matches || (navigator as any).connection?.saveData;
+  if (frame && tpl && !still) {
+    const start = () => {
+      frame.append(tpl.content.cloneNode(true));
+      const next = frame.querySelectorAll('img')[1];
+      const go = () => frame.classList.add('cycling');
+      if (!next || next.complete) go(); else { next.addEventListener('load', go, { once: true }); next.addEventListener('error', go, { once: true }); }
+    };
+    if (document.readyState === 'complete') setTimeout(start, 600); else addEventListener('load', () => setTimeout(start, 600), { once: true });
+  }
+</script>
+
+<style>
+  /* Hero */
+  /* Phone: the photo fills the whole screen, under the transparent top bar; the words sit over its darkened lower part */
+  .hero { position: relative; display: flex; align-items: flex-end; min-height: 100svh; color: var(--pearl); background: var(--ink); overflow: hidden; padding: 200px 0 calc(40px + env(safe-area-inset-bottom)); }
+  .hero-frame { position: absolute; inset: 0; overflow: hidden; }
+  .hero-frame::after { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(180deg, rgba(9,8,11,.55) 0%, rgba(9,8,11,0) 22%, rgba(9,8,11,0) 42%, rgba(9,8,11,.72) 68%, rgba(9,8,11,.94) 100%); }
+  .hero-frame :global(.slide) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; }
+  .hero-frame :global(.slide:first-child) { opacity: 1; }
+  /* Slow crossfade with a gentle zoom, like a short video (16s loop, 4s per photo) */
+  @media (prefers-reduced-motion: no-preference) {
+    .hero-frame.cycling :global(.slide) { animation: hero-slide 16s linear infinite both; }
+    .hero-frame.cycling :global(.slide:nth-of-type(2)) { animation-delay: -12s; }
+    .hero-frame.cycling :global(.slide:nth-of-type(3)) { animation-delay: -8s; }
+    .hero-frame.cycling :global(.slide:nth-of-type(4)) { animation-delay: -4s; }
+  }
+  @keyframes hero-slide {
+    0% { opacity: 1; transform: scale(1.08); }
+    25% { opacity: 1; }
+    31% { opacity: 0; transform: scale(1); }
+    94% { opacity: 0; transform: scale(1.08); }
+    100% { opacity: 1; transform: scale(1.08); }
+  }
+  .hero-inner { display: grid; gap: 28px; align-items: center; width: min(100% - 2 * var(--gutter), var(--wrap)); }
+  .hero-copy { position: relative; z-index: 2; max-width: 620px; }
+  .hero h1 { margin: 0; }
+  .hero h1 .display { display: block; font-style: italic; font-size: clamp(3rem, 5.6vw, 5.4rem); line-height: 1.04; text-wrap: balance; padding: .02em .12em .22em 0; margin: 0 0 -.16em -.02em; background: var(--grad-text); -webkit-background-clip: text; background-clip: text; color: transparent; overflow: visible; }
+  /* subtitle and price line read as one block, then a clear gap before the buttons */
+  .hero h1 .h1-sub { display: block; font-family: var(--font-body); font-size: clamp(1.15rem, 1.9vw, 1.45rem); font-weight: 400; letter-spacing: .005em; line-height: 1.35; text-transform: none; margin-top: .55em; color: var(--pearl); max-width: 19em; }
+  .hero .lead { color: rgba(243,250,243,.72); font-size: clamp(.98rem, 1.2vw, 1.08rem); margin: .5em 0 1.7em; }
+  .hero-ctas { display: flex; flex-wrap: wrap; align-items: center; gap: 12px; }
+
+  @media (min-width: 960px) {
+    .hero { min-height: 100svh; align-items: flex-end; padding: 290px 0 72px; }
+    .hero { background: radial-gradient(1100px 760px at 82% 38%, var(--glow-rose), transparent 70%), radial-gradient(1000px 700px at 5% 95%, var(--glow-violet), transparent 70%), var(--ink); }
+    .hero-inner { position: relative; z-index: 2; grid-template-columns: auto auto; justify-content: center; align-items: end; gap: clamp(32px, 3.5vw, 56px); }
+    .hero-frame::after { display: none; }
+    /* Desktop: a square frame with plenty of empty space around it */
+    .hero-frame { position: relative; inset: auto; overflow: hidden; order: 0; justify-self: start; width: auto; height: clamp(420px, calc(100svh - 230px), 720px); max-height: none; align-self: end; margin-top: -170px; aspect-ratio: 4/5; border-radius: var(--radius); border: 1px solid rgba(255,255,255,.14); box-shadow: 0 40px 140px -40px rgba(150,80,210,.5); }
+  }
+
+  .trust-band { padding: 28px 0; border-bottom: 1px solid var(--line); }
+  .head { margin-bottom: clamp(32px, 4vw, 56px); }
+  .more { margin-top: 36px; }
+  .ticks { list-style: none; padding: 0; margin: 24px 0 0; display: grid; gap: 10px; }
+  .ticks li { display: flex; gap: 10px; align-items: flex-start; }
+  .ticks :global(svg) { color: var(--pink); flex: none; margin-top: 4px; width: 20px; height: 20px; }
+
+  /* Photo pairs: one main photo + a smaller one gently overlapping its lower corner,
+     each in a thin dark matte with a hairline frame (same recipe everywhere) */
+  .intro-art, .corp-art, .duo { position: relative; isolation: isolate; padding: 0 0 56px; }
+  .intro-art :global(.a1), .corp-art :global(.c1), .duo :global(.video-loop:first-child) { width: 78%; aspect-ratio: 4/5; object-fit: cover; border-radius: var(--radius); box-shadow: 0 40px 90px -40px rgba(150, 80, 210, .55); }
+  .intro-art :global(.a2), .corp-art :global(.c2), .duo :global(.video-loop:last-child) { position: absolute; right: 0; bottom: 0; width: 40%; aspect-ratio: 3/4; object-fit: cover; border-radius: var(--radius); border: 6px solid var(--ink); outline: 1px solid rgba(243, 250, 243, .22); outline-offset: -1px; box-shadow: 0 24px 50px -20px rgba(0, 0, 0, .75); }
+  .intro-art::before, .corp-art::before, .duo::before { content: ''; position: absolute; z-index: -1; top: -12px; left: 12px; width: 78%; aspect-ratio: 4/5; border: 1px solid rgba(233, 166, 255, .28); border-radius: var(--radius); pointer-events: none; }
+  .intro-art::after, .corp-art::after, .duo::after { content: '✦'; position: absolute; left: calc(78% + 22px); top: -4px; font-size: 18px; line-height: 1; color: #f2c9ff; text-shadow: 0 0 12px rgba(233, 52, 232, .8); }
+
+
+
+  .corp-art { max-width: 560px; }
+  .intro-art { max-width: 560px; }
+  .duo { max-width: 560px; }
+  .duo :global(.video-loop:first-child) { aspect-ratio: 3/4; }
+  .duo :global(.video-loop:last-child) { aspect-ratio: 9/16; width: 36%; }
+  .intro-art, .corp-art, .duo { margin-inline: auto; width: 100%; }
+  .corp-logos { margin-top: clamp(40px, 5vw, 64px); }
+  .corp .ticks { margin: 22px 0 0; }
+  .corp .btn-row { margin-top: 32px; }
+  .corp h2 { margin-bottom: .5em; }
+
+  .pills { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 10px; }
+  .pills li { padding: 8px 16px; border-radius: 2px; background: var(--paper); border: 1px solid var(--line); font-size: .92rem; }
+  .pills a { color: inherit; text-decoration: none; }
+  .pills .plus { background: var(--pink-soft); border-color: transparent; }
+  .pills .plus a { text-decoration: none; font-weight: 500; color: var(--pink-text); }
+
+  /* Photo reveal: the photo opens like a window as it scrolls into view (browsers that support scroll-driven animation) */
+  @supports (animation-timeline: view()) {
+    @media (prefers-reduced-motion: no-preference) {
+      .intro-art :global(.a1) { animation: photo-open linear both; animation-timeline: view(); animation-range: entry 5% cover 45%; }
+      .intro-art :global(.a2) { animation: inset-rise linear both; animation-timeline: view(); animation-range: entry 20% cover 50%; }
+    }
+  }
+  @keyframes photo-open {
+    from { clip-path: inset(30% 38% 0 38% round 4px); transform: scale(1.06); filter: var(--media-grade) saturate(.6); }
+    to { clip-path: inset(0 0 0 0 round 4px); transform: none; filter: var(--media-grade); }
+  }
+  @keyframes inset-rise { from { transform: translateY(40px) rotate(4deg); opacity: 0; } to { transform: none; opacity: 1; } }
+</style>
