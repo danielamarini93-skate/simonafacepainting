@@ -293,7 +293,7 @@ export const occasions: Occasion[] = [
     metaTitle: 'Brand Activation & Experiential Entertainment London',
     metaDescription: 'A glitter bar or face art station for brand activations, product launches, pop-ups and PR events in London. Brand-matched looks guests share. Trusted by Pret & LinkedIn.',
     lead: 'A queue-worthy, photo-ready station in your brand colours.',
-    heroImage: 'glitter-bar-140c1e90.jpg',
+    heroImage: 'adults-08ef48cc.jpg',
     intro: [
       'A glitter bar turns a brand activation into something people line up for and post about. Guests sit down, choose a look and leave with your colours on their cheekbones and a photo for their stories.',
       'We design a short menu of looks around your palette, logo shapes or campaign, and bring a tidy, professional station that fits in with your stand, pop-up or launch.',
