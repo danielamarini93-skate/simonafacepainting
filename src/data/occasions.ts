@@ -186,8 +186,8 @@ export const occasions: Occasion[] = [
   {
     slug: 'corporate-christmas-party-entertainment',
     name: 'Christmas parties',
-    title: 'Work Christmas Party Glitter Bar & Face Art',
-    metaTitle: 'Work Christmas Party Entertainment London | Glitter Bar',
+    title: 'Christmas Party Entertainment in London',
+    metaTitle: 'Christmas Party Entertainment London | Glitter Bar',
     metaDescription: 'Work Christmas party ideas for London offices and companies: a festive glitter bar for staff, plus Christmas face painting for family parties and grottos.',
     lead: 'Gold, silver and snowflake sparkle for the office party.',
     heroImage: 'glitter-bar-73dca206.jpg',
@@ -401,7 +401,7 @@ export const occasions: Occasion[] = [
   {
     slug: 'festival-glitter-bar',
     name: 'Festivals',
-    title: 'Festival Face Painting & Glitter Bar',
+    title: 'Festival Face Painting in London',
     metaTitle: 'Festival Face Painting London | Festival Glitter Bar',
     metaDescription: 'Festival glitter bar and face painting for music festivals, food festivals, summer fairs and outdoor events. Eco glitter, gems and pay-per-face options.',
     lead: 'Eco glitter, gems and bold face art for festival crowds.',
@@ -479,8 +479,8 @@ export const occasions: Occasion[] = [
   {
     slug: 'wedding-face-painting',
     name: 'Weddings',
-    title: 'Wedding Face Painting & Glitter Bar in London',
-    metaTitle: 'Wedding Face Painting London | Wedding Glitter Bar',
+    title: 'Wedding Face Painter in London',
+    metaTitle: 'Wedding Face Painter London | Face Painting & Glitter Bar',
     metaDescription: 'Elegant face art and a glitter bar for wedding guests of all ages in London and the surrounding areas. Tailored quotes, DBS checked & insured.',
     lead: 'Elegant face art and glitter for guests of every age.',
     heroImage: 'adults-5188931d.jpg',

@@ -5,13 +5,12 @@ import GalleryGrid from '../components/GalleryGrid.astro';
 import GalleryWall from '../components/GalleryWall.astro';
 import VideoLoop from '../components/VideoLoop.astro';
 import CtaBand from '../components/CtaBand.astro';
-import { gallery, mix } from '../lib/gallery';
+import { gallery, mix, CATEGORY_ORDER } from '../lib/gallery';
 import { breadcrumbSchema } from '../lib/schema';
 import videos from '../data/videos.json';
-const order = ['kids', 'adults', 'glitter-bar', 'glitter-tattoos', 'seasonal', 'corporate'];
-const items = [...gallery].sort((a, b) => Number(!!b.featured) - Number(!!a.featured) || order.indexOf(a.category) - order.indexOf(b.category));
+const items = [...gallery].sort((a, b) => Number(!!b.featured) - Number(!!a.featured) || CATEGORY_ORDER.indexOf(a.category) - CATEGORY_ORDER.indexOf(b.category));
 ---
-<Base title="Face Painting Gallery | Kids, Adults & Glitter Designs" description="Browse our face painting portfolio: children's designs, adult face art, glitter bar looks, glitter tattoos and Halloween & Day of the Dead designs from London events." schema={[breadcrumbSchema([{ name: 'Gallery', path: '/gallery/' }])]}>
+<Base title="Face Painting Gallery | Kids, Adults & Glitter Designs" description="Browse our portfolio: children's face painting, adult face art, luxury glitter bar looks, corporate events, festivals and brand activations from London events." schema={[breadcrumbSchema([{ name: 'Gallery', path: '/gallery/' }])]}>
   <PageHero compact title="Gallery" lead="Real designs from London parties and events. Tap a photo to see it larger." crumbs={[{ name: 'Gallery', path: '/gallery/' }]} cta={false} />
   <section class="section deck-section">
     <div class="wrap center">
@@ -22,7 +21,7 @@ const items = [...gallery].sort((a, b) => Number(!!b.featured) - Number(!!a.feat
   <section class="section">
     <div class="wrap">
       <div class="center head"><p class="eyebrow">Every design</p><h2>Browse by style</h2></div>
-      <GalleryGrid items={items} filters eager={0} />
+      <GalleryGrid items={items} filters eager={0} order={CATEGORY_ORDER} />
     </div>
   </section>
   <section class="section section--dark">

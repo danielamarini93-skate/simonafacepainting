@@ -49,7 +49,7 @@ export const services: Service[] = [
     slug: 'childrens-face-painting',
     heroImage: 'kids-3b427deb.jpg',
     name: "Children's Face Painting",
-    title: "Children's Face Painting in London",
+    title: "Children's Face Painter in London",
     metaTitle: "Children's Face Painter London | Kids' Party Face Painting",
     metaDescription:
       "Kids' party face painter in London. Unicorns, superheroes, tigers & princesses painted with skin-safe paints. DBS checked, insured. Message us on WhatsApp.",

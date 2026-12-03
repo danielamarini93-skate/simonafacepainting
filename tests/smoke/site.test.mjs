@@ -137,7 +137,7 @@ test('gallery shows every photo without JavaScript', async () => {
   const ctx = await browser.newContext({ javaScriptEnabled: false });
   const page = await ctx.newPage();
   await page.goto(BASE + '/gallery/');
-  const count = await page.locator('.masonry li').count();
+  const count = await page.locator('.masonry li:not([data-soon])').count();
   const data = JSON.parse(readFileSync('src/data/gallery.json', 'utf8'));
   assert.equal(count, data.length);
   assert.equal(await page.locator('.masonry li:visible').count(), data.length);
