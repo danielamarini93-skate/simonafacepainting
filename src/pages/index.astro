@@ -29,9 +29,9 @@ const slides = [
   { src: slide3, alt: 'Blue alien character face paint with flowers and rainbow wings', focus: [45, 20] },
   { src: slide4, alt: 'Rainbow swirl face art with flowers and pearls', focus: [40, 38] },
 ];
-// Phone: the photo fills the screen between the big logo (top) and the words (bottom).
-// Each photo is shifted down just enough that its painted design sits in that clear band (~38% down).
-const ZOOM = 1.12, BAND = 38;
+// Phone: the photo fills the screen between the top bar and the words (bottom).
+// Each photo is shifted down just enough that its painted design sits in that clear band (~33% down).
+const ZOOM = 1.12, BAND = 33;
 const slideStyle = ({ focus: [x, y] }: { focus: number[] }) =>
   `object-position: ${x}% ${y}%; --fx: ${x}%; --dy: ${Math.max(0, Math.round(BAND - y * ZOOM))}%`;
 

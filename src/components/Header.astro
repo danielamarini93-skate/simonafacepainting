@@ -1,7 +1,6 @@
 ---
 import { Image } from 'astro:assets';
-import logo from '../assets/brand/logo-line.png';
-import logoBig from '../assets/brand/logo-stacked.png';
+import logo from '../assets/brand/logo-square.png';
 import Icon from './Icon.astro';
 import { nav } from '../lib/nav';
 import { whatsappUrl } from '../lib/site';
@@ -13,8 +12,7 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
 <header class:list={['site-header', { overlay }]} data-header>
   <div class="wrap bar">
     <a class="brand" href="/" aria-label="Simona's Face Painting, home">
-      <span class="badge"><Image src={logo} alt="Simona's Face Painting logo" widths={[160, 320]} sizes="160px" format="webp" loading="eager" class="logo-small" /></span>
-      {overlay && <span class="badge-big" aria-hidden="true"><Image src={logoBig} alt="" widths={[260, 400, 520]} sizes="(min-width: 1080px) 240px, 170px" format="webp" loading="eager" fetchpriority="high" /></span>}
+      <span class="badge"><Image src={logo} alt="Simona's Face Painting logo" widths={[112, 168]} sizes="(min-width: 1080px) 56px, 48px" format="webp" loading="eager" fetchpriority="high" /></span>
     </a>
 
     <nav class="nav-desktop" aria-label="Main">
@@ -84,17 +82,10 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
   }
   .bar { display: flex; align-items: center; gap: 10px; min-height: 76px; }
   .brand { position: relative; z-index: 2; display: flex; align-items: center; gap: 12px; text-decoration: none; color: inherit; margin-right: auto; }
-  /* Her logo exactly as designed (same lettering and colours everywhere) */
-  .badge { display: block; height: 58px; flex: none; }
-  .badge :global(img) { height: 100%; width: auto; filter: drop-shadow(0 1px 2px rgba(0,0,0,.45)); }
-  @media (min-width: 1080px) { .badge { height: 64px; } }
-  /* Home: the big stacked logo greets you, then shrinks into the bar logo as you scroll (--p: 0 → 1) */
-  .site-header { --p: 1; }
-  .site-header.overlay { --p: 0; }
-  .badge-big { position: absolute; top: 14px; left: var(--gutter); width: 170px; pointer-events: none; opacity: calc(1 - var(--p) * 2.2); transform: scale(calc(1 - var(--p) * .62)); transform-origin: top left; will-change: transform, opacity; }
-  .badge-big :global(img) { width: 100%; height: auto; filter: drop-shadow(0 2px 8px rgba(0,0,0,.5)); }
-  .overlay .badge { opacity: clamp(0, calc(var(--p) * 2.5 - 1.2), 1); }
-  @media (min-width: 1080px) { .badge-big { width: 240px; top: 16px; left: max(var(--gutter), calc((100vw - var(--wrap)) / 2)); } }
+  /* Her original square logo (white background), the same size as the menu button so the bar lines up */
+  .badge { display: block; width: 48px; height: 48px; flex: none; border-radius: 3px; overflow: hidden; background: #fff; box-shadow: 0 4px 14px -6px rgba(0,0,0,.6); }
+  .badge :global(img) { width: 100%; height: 100%; object-fit: cover; }
+  @media (min-width: 1080px) { .badge { width: 56px; height: 56px; } }
 
   .nav-desktop { display: none; }
   .nav-desktop > ul { display: flex; gap: 4px; list-style: none; margin: 0; padding: 0; }
