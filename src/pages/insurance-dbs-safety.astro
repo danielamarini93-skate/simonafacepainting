@@ -23,6 +23,11 @@ const items = [
   <PageHero title="Insurance, DBS & safety" lead="Everything schools, venues and corporate event teams usually ask for before booking." crumbs={crumbs} />
   <section class="section">
     <div class="wrap">
+      <div class="ins-banner" data-reveal>
+        <Icon name="check" />
+        <p class="ins-title">£10 Million Public Liability Insurance</p>
+        <p class="ins-text">Fully insured for professional face painting and glitter services. Insurance documentation and relevant certificates are available upon request.</p>
+      </div>
       <ul class="grid grid-3 safe">
         {items.map((i) => <li class="card" data-reveal><span class="num"><Icon name="check" /></span><h2 class="h3">{i.title}</h2><p class="muted">{i.text}</p></li>)}
       </ul>
@@ -42,4 +47,8 @@ const items = [
   .safe .h3 { font-size: 1.25rem; margin: 10px 0 6px; }
   .safe :global(svg) { width: 20px; height: 20px; color: var(--pink); }
   .docs { margin-top: 32px; }
+  .ins-banner { text-align: center; padding: 36px 24px; margin-bottom: 40px; border-radius: var(--radius); background: var(--grad-cta); color: #fff; box-shadow: 0 18px 50px var(--glow-violet); }
+  .ins-banner :global(svg) { width: 34px; height: 34px; color: #fff; }
+  .ins-title { font-family: var(--font-head); text-transform: uppercase; letter-spacing: .04em; font-size: clamp(1.5rem, 3.6vw, 2.4rem); line-height: 1.15; margin: 10px 0 12px; }
+  .ins-text { max-width: 56ch; margin: 0 auto; opacity: .9; }
 </style>
