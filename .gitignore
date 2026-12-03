@@ -4,3 +4,6 @@ dist/
 .netlify/
 .DS_Store
 preview/
+
+# Mockup pictures for sharing with Simona (not part of the website)
+logo-options/
