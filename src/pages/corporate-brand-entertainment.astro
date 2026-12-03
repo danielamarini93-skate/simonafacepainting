@@ -12,18 +12,19 @@ import { occasions } from '../data/occasions';
 import { byFile, focusStyle } from '../lib/gallery';
 import { breadcrumbSchema, serviceSchema } from '../lib/schema';
 const groups = [
-  { title: 'Corporate events', slugs: ['corporate-event-face-painting', 'corporate-party-entertainment', 'family-fun-day-face-painting', 'corporate-summer-party-entertainment', 'corporate-christmas-party-entertainment'] },
-  { title: 'Glitter bars', slugs: ['corporate-glitter-bar', 'luxury-glitter-bar'] },
-  { title: 'Brand & experiential', slugs: ['brand-activation-glitter-bar', 'product-launch-entertainment', 'store-event-face-painting'] },
-  { title: 'Seasonal & large-scale events', slugs: ['pride-glitter-face-paint', 'halloween-face-painting-london', 'easter-face-painting', 'christmas-face-painting-london', 'festival-glitter-bar', 'football-face-painting'] },
+  { title: 'Corporate events & family days', slugs: ['corporate-event-face-painting', 'family-fun-day-face-painting', 'corporate-party-entertainment', 'corporate-summer-party-entertainment'] },
+  { title: 'Seasonal corporate entertainment', slugs: ['corporate-christmas-party-entertainment', 'halloween-glitter-bar', 'easter-face-painting', 'pride-glitter-face-paint'] },
+  { title: 'Product launches, stores & large-scale events', slugs: ['product-launch-entertainment', 'store-event-face-painting', 'festival-glitter-bar', 'football-face-painting'] },
 ].map((g) => ({ ...g, items: g.slugs.map((s) => occasions.find((o) => o.slug === s)!).filter(Boolean) }));
 const hero = byFile('corporate-ae1a6494.jpg');
+const barImg = byFile('glitter-bar-140c1e90.jpg');
+const brandImg = byFile('adults-08ef48cc.jpg');
 const crumbs = [{ name: 'Corporate & brand entertainment', path: '/corporate-brand-entertainment/' }];
 const path = '/corporate-brand-entertainment/';
 const desc = 'Corporate and brand entertainment in London: luxury and corporate glitter bars, face painting for corporate family days, staff parties, brand activations, product launches and seasonal events.';
 ---
-<Base title="Corporate & Brand Entertainment London | Glitter Bars" description={desc} image={hero?.src} schema={[serviceSchema('Corporate & brand entertainment', desc, path), breadcrumbSchema(crumbs)]}>
-  <PageHero title="Corporate & brand entertainment" lead="Glitter bars and face art for companies, agencies and brands across London." image={hero?.src} imageAlt={hero?.alt} crumbs={crumbs} />
+<Base title="Corporate Event Entertainment London | Glitter Bars & Face Painting" description={desc} image={hero?.src} schema={[serviceSchema('Corporate & brand entertainment', desc, path), breadcrumbSchema(crumbs)]}>
+  <PageHero title="Corporate event entertainment in London" lead="Luxury glitter bars, brand activations and face painting for companies, agencies and brands." image={hero?.src} imageAlt={hero?.alt} crumbs={crumbs} />
 
   <section class="section section--white">
     <div class="wrap"><Logos /></div>
@@ -41,6 +42,7 @@ const desc = 'Corporate and brand entertainment in London: luxury and corporate 
       <ul class="why" data-reveal>
         <li><Icon name="check" /> Brand-matched glitter and face art</li>
         <li><Icon name="check" /> Luxury and corporate glitter bars</li>
+        <li><Icon name="check" /> Corporate family days and seasonal events</li>
         <li><Icon name="check" /> Several artists for large events</li>
         <li><Icon name="check" /> <a href="/insurance-dbs-safety/">Insurance, DBS and safety information</a></li>
         <li><Icon name="check" /> Easy to work with for agencies and venues</li>
@@ -48,8 +50,38 @@ const desc = 'Corporate and brand entertainment in London: luxury and corporate 
     </div>
   </section>
 
+  <section class="section section--pearl">
+    <div class="wrap feature">
+      {barImg && <Image src={barImg.src} style={focusStyle(barImg.src)} alt={barImg.alt} widths={[480, 800]} sizes="(min-width: 900px) 460px, 100vw" class="f-img" />}
+      <div data-reveal>
+        <p class="eyebrow">Our signature service</p>
+        <h2>Luxury Glitter Bar</h2>
+        <p>A styled glitter station run by professional artists, with cosmetic-grade glitters, gems and a look guests can choose or have designed for them. It works as the centrepiece of a corporate party, a launch, a festival area or a luxury private event, and keeps guests coming back all evening.</p>
+        <p>Choose the glitter palette, gems and styling to match your event, and we bring as many artists as your guest numbers need.</p>
+        <div class="btn-row cta-row"><a class="btn" href="/luxury-glitter-bar/">Luxury glitter bar</a><a class="btn btn--ghost" href="/corporate-glitter-bar/">Corporate glitter bar</a></div>
+      </div>
+    </div>
+  </section>
+
+  <section class="section">
+    <div class="wrap feature rev">
+      {brandImg && <Image src={brandImg.src} style={focusStyle(brandImg.src)} alt={brandImg.alt} widths={[480, 800]} sizes="(min-width: 900px) 460px, 100vw" class="f-img" />}
+      <div data-reveal>
+        <p class="eyebrow">Made for your brand</p>
+        <h2>Brand activations</h2>
+        <p>For brand activations we customise everything to the brand: glitter colours, designs, logos painted on the skin and the look of the station itself. Guests leave wearing your brand, and the photos they share carry it further.</p>
+        <ul class="ticks">
+          <li><Icon name="check" /> Custom glitter colours and palettes</li>
+          <li><Icon name="check" /> Brand logos and bespoke designs</li>
+          <li><Icon name="check" /> A station styled to the brand</li>
+        </ul>
+        <div class="btn-row cta-row"><a class="btn" href="/brand-activation-glitter-bar/">Brand activations</a><a class="btn btn--ghost" href="/product-launch-entertainment/">Product launches</a></div>
+      </div>
+    </div>
+  </section>
+
   {groups.map((g, gi) => (
-    <section class:list={['section', { 'section--pearl': gi % 2 === 0 }]}>
+    <section class:list={['section', { 'section--pearl': gi % 2 === 0, 'section--white': gi % 2 === 1 }]}>
       <div class="wrap">
         <h2 class="gh">{g.title}</h2>
         <ul class="evs">
@@ -81,6 +113,12 @@ const desc = 'Corporate and brand entertainment in London: luxury and corporate 
   .why li { display: flex; gap: 12px; align-items: flex-start; padding: 14px 16px; border: 1px solid var(--line); border-radius: var(--radius); }
   .why :global(svg) { width: 18px; height: 18px; color: var(--pink); flex: none; margin-top: 3px; }
   .gh { margin-bottom: 24px; }
+  .feature { display: grid; gap: 32px; align-items: center; }
+  @media (min-width: 900px) { .feature { grid-template-columns: 1fr 1.1fr; gap: 56px; } .feature.rev :global(.f-img) { order: 2; } }
+  .feature :global(.f-img) { width: 100%; aspect-ratio: 4 / 5; max-height: 560px; object-fit: cover; border-radius: var(--radius); }
+  .ticks { list-style: none; padding: 0; margin: 0 0 8px; display: grid; gap: 8px; }
+  .ticks li { display: flex; gap: 10px; align-items: flex-start; }
+  .ticks :global(svg) { width: 18px; height: 18px; color: var(--pink); flex: none; margin-top: 4px; }
   .head { margin-bottom: 32px; }
   .evs { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; grid-template-columns: repeat(auto-fill, minmax(min(46%, 240px), 1fr)); }
   .evs a { display: grid; gap: 6px; text-decoration: none; color: inherit; }

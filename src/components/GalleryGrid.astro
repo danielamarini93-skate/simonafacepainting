@@ -1,16 +1,19 @@
 ---
 import { Image, getImage } from 'astro:assets';
 import { CATEGORY_LABELS, type GalleryItem, type Category, focusStyle } from '../lib/gallery';
-interface Props { items: GalleryItem[]; filters?: boolean; id?: string; eager?: number; }
-const { items, filters = false, id = 'gallery', eager = 4 } = Astro.props;
+interface Props { items: GalleryItem[]; filters?: boolean; id?: string; eager?: number; order?: Category[]; }
+const { items, filters = false, id = 'gallery', eager = 4, order } = Astro.props;
 const fulls = await Promise.all(items.map((i) => getImage({ src: i.src, width: Math.min(1200, i.src.width), format: 'webp', quality: 74 })));
-const cats = [...new Set(items.map((i) => i.category))] as Category[];
+const cats = order ?? ([...new Set(items.map((i) => i.category))] as Category[]);
+const count = (c: Category) => items.filter((i) => i.category === c).length;
+// categories with no photos yet get a 'coming soon' card instead of an empty view
+const soon = cats.filter((c) => count(c) === 0);
 ---
 <div class="gallery" data-gallery id={id}>
   {filters && (
     <div class="filters" role="group" aria-label="Filter gallery">
       <button type="button" aria-pressed="true" data-filter="all">All <span>{items.length}</span></button>
-      {cats.map((c) => <button type="button" aria-pressed="false" data-filter={c}>{CATEGORY_LABELS[c]} <span>{items.filter((i) => i.category === c).length}</span></button>)}
+      {cats.map((c) => <button type="button" aria-pressed="false" data-filter={c}>{CATEGORY_LABELS[c]} <span>{count(c) || 'soon'}</span></button>)}
     </div>
   )}
   <ul class="masonry">
@@ -19,6 +22,12 @@ const cats = [...new Set(items.map((i) => i.category))] as Category[];
         <a href={fulls[i].src} draggable="false" aria-label={`Enlarge: ${item.alt}`}>
           <Image src={item.src} style={focusStyle(item.src)} alt={item.alt} widths={[400, 720]} sizes="(min-width: 1100px) 280px, (min-width: 700px) 33vw, 50vw" loading={i < eager ? 'eager' : 'lazy'} />
         </a>
+      </li>
+    ))}
+    {filters && soon.map((c) => (
+      <li data-category={c} data-soon hidden class="soon">
+        <p class="soon-title">{CATEGORY_LABELS[c]}</p>
+        <p class="soon-text">New photos coming soon. <a href="/contact/">Ask us</a> for examples from recent events.</p>
       </li>
     ))}
   </ul>
@@ -34,11 +43,13 @@ const cats = [...new Set(items.map((i) => i.category))] as Category[];
 <script>
   document.querySelectorAll<HTMLElement>('[data-gallery]').forEach((root) => {
     const buttons = root.querySelectorAll<HTMLButtonElement>('[data-filter]');
-    const items = [...root.querySelectorAll<HTMLLIElement>('.masonry li')];
+    const items = [...root.querySelectorAll<HTMLLIElement>('.masonry li:not([data-soon])')];
+    const soon = [...root.querySelectorAll<HTMLLIElement>('.masonry li[data-soon]')];
     buttons.forEach((b) => b.addEventListener('click', () => {
       buttons.forEach((x) => x.setAttribute('aria-pressed', String(x === b)));
       const f = b.dataset.filter;
       items.forEach((li) => (li.hidden = f !== 'all' && li.dataset.category !== f));
+      soon.forEach((li) => (li.hidden = li.dataset.category !== f));
     }));
 
     const dlg = root.querySelector('dialog')!;
@@ -77,6 +88,10 @@ const cats = [...new Set(items.map((i) => i.category))] as Category[];
   .masonry li { break-inside: avoid; margin-bottom: 12px; }
   @media (min-width: 700px) { .masonry li { margin-bottom: 16px; } }
   .masonry li[hidden] { display: none; }
+  .soon { column-span: all; text-align: center; padding: 48px 24px; border: 1px dashed var(--line); border-radius: var(--radius); background: var(--paper); }
+  .soon-title { font-family: var(--font-head); font-size: 1.5rem; margin: 0 0 8px; }
+  .soon-text { color: var(--muted); margin: 0; }
+  .masonry .soon a { display: inline; background: none; overflow: visible; color: var(--pink-text); }
   .masonry a { display: block; overflow: hidden; border-radius: 3px; background: var(--line); }
   .masonry :global(img) { width: 100%; height: auto; transition: transform .6s ease; -webkit-user-drag: none; user-select: none; }
   .masonry a:hover :global(img) { transform: scale(1.04); }

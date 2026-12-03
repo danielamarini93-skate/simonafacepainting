@@ -4,11 +4,12 @@ import PageHero from '../components/PageHero.astro';
 import CtaBand from '../components/CtaBand.astro';
 import WhatsAppButton from '../components/WhatsAppButton.astro';
 import { towns } from '../data/content';
-import { areas, type Area } from '../data/areas';
+import { areas, getArea, type Area } from '../data/areas';
 import { breadcrumbSchema } from '../lib/schema';
 import { byFile } from '../lib/gallery';
 const img = byFile('kids-58180154.jpg');
 const order: Area['region'][] = ['Central London', 'South London', 'South West London', 'South East London', 'West London', 'North West London', 'North London', 'East London', 'Surrey', 'Essex'];
+const key = ['central-london', 'city-of-london', 'canary-wharf', 'westminster', 'kensington-and-chelsea', 'southwark', 'camden'].map(getArea).filter(Boolean) as Area[];
 const groups = order.map((r) => ({
   region: r,
   items: areas.filter((a) => a.region === r).sort((x, y) => Number(!!y.county) - Number(!!x.county) || x.name.localeCompare(y.name)),
@@ -17,6 +18,11 @@ const groups = order.map((r) => ({
 <Base title="Areas We Cover | Face Painters Across London, Surrey & Essex" description="Face painters and glitter bars covering every London borough, from Westminster and the City to Croydon, Barnet and Havering, plus towns across Surrey and Essex." schema={[breadcrumbSchema([{ name: 'Areas we cover', path: '/areas-we-cover/' }])]}>
   <PageHero eyebrow="Areas we cover" title="Face painters across London, Surrey & Essex" lead="Every London borough plus nearby towns, up to about an hour away." image={img?.src} imageAlt={img?.alt} crumbs={[{ name: 'Areas we cover', path: '/areas-we-cover/' }]} />
   <section class="section">
+    <div class="wrap key" data-reveal>
+      <h2 class="h3">Corporate, brand &amp; luxury events in Central London</h2>
+      <p class="muted">Launches, staff parties, family days and luxury private parties in London’s business and West End districts.</p>
+      <ul class="pills">{key.map((a) => <li><a href={`/face-painter-${a.slug}/`}>{a.name}</a></li>)}</ul>
+    </div>
     <div class="wrap regions">
       {groups.map((g) => (
         <div class="card" data-reveal>
@@ -36,6 +42,8 @@ const groups = order.map((r) => ({
   <CtaBand title="We bring colour, glitter and smiles to events across London, Surrey and Essex" />
 </Base>
 <style>
+  .key { margin-bottom: 24px; padding: 24px; border-radius: var(--radius); border: 1px solid var(--pink); background: var(--paper); }
+  .key .muted { margin: 6px 0 14px; }
   .regions { display: grid; gap: 16px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 320px), 1fr)); align-items: start; }
   .h3 { font-size: 1.35rem; }
   .pills { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }

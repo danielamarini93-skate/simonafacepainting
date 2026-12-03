@@ -1,15 +1,19 @@
 import type { ImageMetadata } from 'astro';
 import data from '../data/gallery.json';
 
-export type Category = 'kids' | 'adults' | 'glitter-bar' | 'glitter-tattoos' | 'corporate' | 'seasonal';
+export type Category = 'kids' | 'adults' | 'glitter-bar' | 'corporate' | 'weddings' | 'seasonal' | 'brand' | 'glitter-tattoos';
 export const CATEGORY_LABELS: Record<Category, string> = {
-  kids: 'Kids',
-  adults: 'Adults',
-  'glitter-bar': 'Glitter bar',
+  kids: 'Children’s face painting',
+  adults: 'Adult face painting',
+  'glitter-bar': 'Luxury glitter bar',
+  corporate: 'Corporate events',
+  weddings: 'Weddings & hen parties',
+  seasonal: 'Festivals & seasonal events',
+  brand: 'Brand activations',
   'glitter-tattoos': 'Glitter tattoos',
-  corporate: 'At events',
-  seasonal: 'Seasonal',
 };
+/** Gallery filter order: Simona's seven categories, then glitter tattoos. */
+export const CATEGORY_ORDER = Object.keys(CATEGORY_LABELS) as Category[];
 
 export interface GalleryItem { src: ImageMetadata; alt: string; category: Category; featured?: boolean; file: string; focus?: string; }
 
@@ -29,7 +33,7 @@ export const byFile = (file: string) => gallery.find((g) => g.file === file);
 
 /** Interleave categories (featured first within each) so neighbouring photos differ. */
 export function mix(limit?: number): GalleryItem[] {
-  const cats: Category[] = ['kids', 'adults', 'glitter-bar', 'glitter-tattoos', 'seasonal', 'corporate'];
+  const cats: Category[] = ['kids', 'adults', 'glitter-bar', 'glitter-tattoos', 'seasonal', 'corporate', 'brand', 'weddings'];
   const lists = cats.map((c) => pick({ categories: [c], featured: true }));
   const out: GalleryItem[] = [];
   for (let i = 0; out.length < (limit ?? gallery.length) && lists.some((l) => l.length > i); i++)
