@@ -1,6 +1,6 @@
 ---
 import { Image } from 'astro:assets';
-import logo from '../assets/brand/logo-square.png';
+import logo from '../assets/brand/logo-horizontal-light.png';
 import Icon from './Icon.astro';
 import { nav } from '../lib/nav';
 import { whatsappUrl } from '../lib/site';
@@ -12,7 +12,7 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
 <header class:list={['site-header', { overlay }]} data-header>
   <div class="wrap bar">
     <a class="brand" href="/" aria-label="Simona's Face Painting, home">
-      <span class="badge"><Image src={logo} alt="Simona's Face Painting logo" widths={[112, 168]} sizes="(min-width: 1080px) 56px, 48px" format="webp" loading="eager" fetchpriority="high" /></span>
+      <span class="badge"><Image src={logo} alt="Simona's Face Painting logo" widths={[300, 450, 600]} sizes="(min-width: 1080px) 190px, 150px" format="webp" loading="eager" fetchpriority="high" /></span>
     </a>
 
     <nav class="nav-desktop" aria-label="Main">
@@ -82,10 +82,10 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
   }
   .bar { display: flex; align-items: center; gap: 10px; min-height: 76px; }
   .brand { position: relative; z-index: 2; display: flex; align-items: center; gap: 12px; text-decoration: none; color: inherit; margin-right: auto; }
-  /* Her original square logo (white background), the same size as the menu button so the bar lines up */
-  .badge { display: block; width: 48px; height: 48px; flex: none; border-radius: 3px; overflow: hidden; background: #fff; box-shadow: 0 4px 14px -6px rgba(0,0,0,.6); }
-  .badge :global(img) { width: 100%; height: 100%; object-fit: cover; }
-  @media (min-width: 1080px) { .badge { width: 56px; height: 56px; } }
+  /* Horizontal logo: her jar on the left, the name on two lines; same height as the menu button so the bar lines up */
+  .badge { display: block; height: 48px; flex: none; }
+  .badge :global(img) { height: 100%; width: auto; }
+  @media (min-width: 1080px) { .badge { height: 62px; } }
 
   .nav-desktop { display: none; }
   .nav-desktop > ul { display: flex; gap: 4px; list-style: none; margin: 0; padding: 0; }
