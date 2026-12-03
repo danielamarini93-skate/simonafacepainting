@@ -41,7 +41,7 @@ export const occasions: Occasion[] = [
     faqs: [
       { q: 'How much does corporate face painting cost?', a: 'Corporate bookings start from £160. Larger events with several artists are quoted per event. Message us with your date, venue and guest numbers.' },
       { q: 'Can you match our brand colours or theme?', a: 'Yes. We can create a small menu of designs in your brand colours or around your campaign theme.' },
-      { q: 'Can you provide paperwork for our venue?', a: 'Yes. We hold Public Liability Insurance and DBS checks, and can share the details your venue or events team needs when you book.' },
+      { q: 'Can you provide paperwork for our venue?', a: 'Yes. We hold Public Liability Insurance (cover up to £10 million) and DBS checks, and can share the details your venue or events team needs when you book.' },
     ],
     gallery: ['corporate', 'adults', 'glitter-bar'],
     brands: true,
@@ -63,7 +63,7 @@ export const occasions: Occasion[] = [
     includes: [
       { title: 'Brand-matched looks', text: 'A short menu of glitter designs in your brand palette or campaign theme.' },
       { title: 'Fast & scalable', text: 'Around 12–20 looks per artist per hour, with more artists for big events.' },
-      { title: 'Venue-ready paperwork', text: 'Public Liability Insurance, DBS checks and risk information for your venue.' },
+      { title: 'Venue-ready paperwork', text: 'Public Liability Insurance up to £10 million, DBS checks and risk information for your venue.' },
     ],
     goodFor: ['Staff parties', 'Client & VIP events', 'Summer & Christmas parties', 'Brand activations', 'Conferences & exhibitions', 'Corporate family days'],
     faqs: [
@@ -385,7 +385,7 @@ export const occasions: Occasion[] = [
     includes: [
       { title: 'Club colours & crests', text: 'Cheek flags, stripes, crests and badges in your team’s colours, painted in a minute or two.' },
       { title: 'Built for match days', text: 'Several artists, express designs and glitter tattoos for big crowds and fan zones.' },
-      { title: 'Professional & insured', text: 'Public Liability Insurance and DBS checks, with the paperwork your club or stadium needs.' },
+      { title: 'Professional & insured', text: 'Public Liability Insurance up to £10 million and DBS checks, with the paperwork your club or stadium needs.' },
     ],
     goodFor: ['Match days & fan zones', 'Club open days', 'Women’s & girls’ football', 'Community & foundation events', 'Tournament watch parties', 'End-of-season parties', 'Sports days'],
     faqs: [

@@ -19,8 +19,8 @@ export const clients = [
 
 export const trust = [
   { title: 'DBS checked', text: 'Checked for working with children' },
-  { title: 'Fully insured', text: 'Public Liability Insurance' },
-  { title: 'Skin-safe products', text: 'Professional FDA & EU-approved paints' },
+  { title: 'Fully insured', text: 'Public Liability cover up to £10m' },
+  { title: 'Skin-safe products', text: 'Professional cosmetic-grade paints' },
   { title: 'Eco glitter', text: 'Biodegradable, cosmetic-grade sparkle' },
 ];
 
@@ -53,7 +53,7 @@ export const faqs: Faq[] = [
   { id: 'lighting', group: 'On the day', q: 'Do you need special lighting?', a: ['Good lighting helps, especially for evening events. We can bring suitable lighting if requested beforehand.'] },
   { id: 'outdoor', group: 'On the day', q: 'Can you work at outdoor events?', a: ['Yes! For outdoor bookings please make sure there is a covered area for us to work under (or ask us to bring a gazebo).'] },
   { id: 'age', group: 'Safety & products', q: 'Is there a minimum age?', a: ['Our insurance does not cover face painting for children under 3. At a parent’s discretion, we can paint a small design on the arm of children aged 2–3. The glitter bar is for ages 7 and up.'] },
-  { id: 'products', group: 'Safety & products', q: 'Are your products safe?', a: ['We only use professional, FDA and EU-approved face paints, cosmetic-grade glitters and makeup, and work to the highest hygiene standards. Reactions are extremely rare, but we can’t guarantee that no irritation will occur, so products are applied at the client’s own risk.'] },
+  { id: 'products', group: 'Safety & products', q: 'Are your products safe?', a: ['We use professional-quality face paints, cosmetic-grade glitters and make-up products intended for cosmetic use and compliant with applicable UK cosmetic safety regulations, and we work to high hygiene standards. Although adverse reactions are uncommon, skin sensitivities or allergic reactions cannot be completely ruled out, so please tell us about any allergies or sensitive skin before the event.'] },
   { id: 'eco', group: 'Safety & products', q: 'Do you have eco-friendly options?', a: ['Yes, sustainability matters to us. Ask about our biodegradable eco-glitter and eco-friendly glitter bar options.'] },
   { id: 'skin', group: 'Safety & products', q: 'What if someone has a skin reaction?', a: ['In the unlikely event of itching, redness or swelling, remove the paint straight away with water and a soft cloth. Avoid soap or baby wipes, which can irritate the skin further.'] },
   { id: 'removal', group: 'Safety & products', q: 'How do I remove face paint?', a: ['Face paint comes off easily with warm water and mild soap. Some strong colours may lightly stain the skin; this fades naturally or can be removed gently with baby oil (unless allergic). Paint on clothing should wash out in a normal cycle.'] },
