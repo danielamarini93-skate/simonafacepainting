@@ -4,7 +4,7 @@ import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import CtaBand from '../../components/CtaBand.astro';
 import { designs } from '../../data/designs';
-import { byFile } from '../../lib/gallery';
+import { byFile, focusStyle } from '../../lib/gallery';
 import { breadcrumbSchema } from '../../lib/schema';
 const crumbs = [{ name: 'Face paint ideas', path: '/face-paint-ideas/' }];
 ---
@@ -16,7 +16,7 @@ const crumbs = [{ name: 'Face paint ideas', path: '/face-paint-ideas/' }];
         {designs.map((d) => { const p = byFile(d.photos[0])!; return (
           <li>
             <a href={`/face-paint-ideas/${d.slug}/`}>
-              <Image src={p.src} alt={p.alt} widths={[400, 640]} sizes="(min-width: 900px) 300px, 50vw" />
+              <Image src={p.src} style={focusStyle(p.src)} alt={p.alt} widths={[400, 640]} sizes="(min-width: 900px) 300px, 50vw" />
               <span class="name">{d.name}</span>
               <span class="lead-s">{d.lead}</span>
             </a>

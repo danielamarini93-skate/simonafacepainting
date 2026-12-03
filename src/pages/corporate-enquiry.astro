@@ -27,12 +27,13 @@ import FormGuard from '../components/FormGuard.astro';
         <label>Phone<input name="phone" type="tel" autocomplete="tel" /></label>
         <div class="row">
           <label>Event type<select name="event-type">{types.map((t) => <option>{t}</option>)}</select></label>
-          <label>Event date<input name="date" type="date" /></label>
-        </div>
-        <div class="row">
-          <label>Venue / postcode<input name="venue" /></label>
           <label>Expected guests<input name="guests" inputmode="numeric" /></label>
         </div>
+        <div class="row">
+          <label>Event date<input name="date" type="date" /></label>
+          <label>Start time<input name="time" type="time" step="900" /></label>
+        </div>
+        <label>Venue / postcode<input name="venue" /></label>
         <fieldset class="checks">
           <legend>Services you’re interested in</legend>
           <label><input type="checkbox" name="services" value="Glitter bar" /> Glitter bar</label>

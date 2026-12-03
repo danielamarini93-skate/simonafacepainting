@@ -27,6 +27,13 @@ describe('enquiry email', () => {
     expect(m.html).toContain('Ann &lt;b&gt;');
   });
 
+  it('includes the event date and start time', () => {
+    const e = parseEnquiry(fd({ 'form-name': 'enquiry', name: 'Cy', email: 'cy@x.com', date: '2027-03-14', time: '14:30' }));
+    const m = buildEmail(e, { to: env.ENQUIRY_TO, from: env.ENQUIRY_FROM });
+    expect(m.text).toContain('Event date: 2027-03-14');
+    expect(m.text).toContain('Start time: 14:30');
+  });
+
   it('sends to Resend and redirects to the thank-you page', async () => {
     const fetchMock = vi.fn(async () => new Response('{}', { status: 200 }));
     vi.stubGlobal('fetch', fetchMock);

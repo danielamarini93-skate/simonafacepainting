@@ -3,7 +3,7 @@
 
 const LABELS = {
   name: 'Name', 'job-title': 'Job title', company: 'Company / agency', email: 'Email', phone: 'Phone',
-  'event-type': 'Event type', date: 'Date', location: 'Area / postcode', venue: 'Venue / postcode',
+  'event-type': 'Event type', date: 'Event date', time: 'Start time', location: 'Area / postcode', venue: 'Venue / postcode',
   guests: 'Guests', services: 'Services', message: 'Message',
 };
 const FORMS = { enquiry: 'Quote request', 'corporate-enquiry': 'Corporate enquiry' };

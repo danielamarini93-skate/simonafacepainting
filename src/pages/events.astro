@@ -4,7 +4,7 @@ import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import CtaBand from '../components/CtaBand.astro';
 import { occasions } from '../data/occasions';
-import { byFile } from '../lib/gallery';
+import { byFile, focusStyle } from '../lib/gallery';
 import { breadcrumbSchema } from '../lib/schema';
 const groups = [
   { title: 'Private events', slugs: ['birthday-party-face-painter-london', 'private-party-face-painting', 'wedding-face-painting', 'festival-glitter-bar', 'hen-party-glitter-bar', 'teen-party-glitter-bar', 'baby-shower-glitter-bar', 'school-fair-face-painting', 'luxury-glitter-bar'] },
@@ -23,7 +23,7 @@ const crumbs = [{ name: 'Events', path: '/events/' }];
           {g.items.map((o) => { const p = byFile(o.heroImage); return (
             <li>
               <a href={`/${o.slug}/`}>
-                {p && <Image src={p.src} alt={p.alt} widths={[400, 640]} sizes="(min-width: 900px) 280px, 50vw" />}
+                {p && <Image src={p.src} style={focusStyle(p.src)} alt={p.alt} widths={[400, 640]} sizes="(min-width: 900px) 280px, 50vw" />}
                 <span class="name">{o.name}</span>
                 <span class="lead-s">{o.lead}</span>
               </a>

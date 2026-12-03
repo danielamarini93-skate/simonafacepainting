@@ -27,13 +27,14 @@ import FormGuard from '../components/FormGuard.astro';
               <option>Birthday party</option><option>Corporate event</option><option>Brand activation</option><option>Store / shopping centre event</option><option>Family fun day</option><option>Glitter bar</option><option>Wedding</option><option>Hen / teen party</option><option>School fair / festival</option><option>Halloween / Christmas / seasonal</option><option>Other</option>
             </select>
           </label>
-          <label>Date<input name="date" type="date" /></label>
-        </div>
-        <div class="row">
-          <label>Area / postcode<input name="location" /></label>
           <label>Number of guests<input name="guests" inputmode="numeric" /></label>
         </div>
-        <label>Message<textarea name="message" rows="4" placeholder="Times, theme, face painting / glitter…"></textarea></label>
+        <div class="row">
+          <label>Event date<input name="date" type="date" /></label>
+          <label>Start time<input name="time" type="time" step="900" /></label>
+        </div>
+        <label>Area / postcode<input name="location" /></label>
+        <label>Message<textarea name="message" rows="4" placeholder="How long you need us, theme, face painting / glitter…"></textarea></label>
         <FormGuard />
         <button class="btn btn--wa" type="submit"><Icon name="mail" /> Send my quote request</button>
         <p class="muted small">We’ll reply by email. Your details are only used to reply to your enquiry.</p>

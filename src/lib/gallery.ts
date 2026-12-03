@@ -11,7 +11,7 @@ export const CATEGORY_LABELS: Record<Category, string> = {
   seasonal: 'Seasonal',
 };
 
-export interface GalleryItem { src: ImageMetadata; alt: string; category: Category; featured?: boolean; file: string; }
+export interface GalleryItem { src: ImageMetadata; alt: string; category: Category; featured?: boolean; file: string; focus?: string; }
 
 const files = import.meta.glob<{ default: ImageMetadata }>('../assets/gallery/*.{jpg,jpeg,png,webp}', { eager: true });
 const byName = new Map(Object.entries(files).map(([p, m]) => [p.split('/').pop()!, m.default]));
@@ -36,3 +36,9 @@ export function mix(limit?: number): GalleryItem[] {
     for (const l of lists) if (l[i]) out.push(l[i]);
   return out.slice(0, limit);
 }
+
+/** Where the painted design sits in a photo ("x% y%"), so every crop keeps it in frame. */
+const focusBySrc = new Map(gallery.map((g) => [g.src.src, g.focus]));
+export const focusOf = (img?: ImageMetadata | { src: string } | null): string => (img && focusBySrc.get(img.src)) || '50% 40%';
+/** Inline style for an <Image> that is cropped with object-fit: cover. */
+export const focusStyle = (img?: ImageMetadata | { src: string } | null) => `object-position: ${focusOf(img)}`;
