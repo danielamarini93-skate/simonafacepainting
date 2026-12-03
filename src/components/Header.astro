@@ -12,7 +12,7 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
 <header class:list={['site-header', { overlay }]} data-header>
   <div class="wrap bar">
     <a class="brand" href="/" aria-label="Simona's Face Painting, home">
-      <span class="badge"><Image src={logo} alt="Simona's Face Painting logo" widths={[300, 450, 600]} sizes="(min-width: 1080px) 190px, 150px" format="webp" loading="eager" fetchpriority="high" /></span>
+      <span class="badge"><Image src={logo} alt="Simona's Face Painting logo" widths={[480, 720, 960]} sizes="(min-width: 1080px) 305px, 235px" format="webp" loading="eager" fetchpriority="high" /></span>
     </a>
 
     <nav class="nav-desktop" aria-label="Main">
@@ -82,10 +82,11 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
   }
   .bar { display: flex; align-items: center; gap: 10px; min-height: 76px; }
   .brand { position: relative; z-index: 2; display: flex; align-items: center; gap: 12px; text-decoration: none; color: inherit; margin-right: auto; }
-  /* Horizontal logo: her jar on the left, the name on two lines; same height as the menu button so the bar lines up */
+  /* Horizontal logo: her jar on the left, the name on one line; same height as the menu button so the bar lines up */
   .badge { display: block; height: 48px; flex: none; }
   .badge :global(img) { height: 100%; width: auto; }
-  @media (min-width: 1080px) { .badge { height: 62px; } }
+  @media (min-width: 1080px) { .badge { height: 52px; } }
+  @media (min-width: 1280px) { .badge { height: 62px; } }
 
   .nav-desktop { display: none; }
   .nav-desktop > ul { display: flex; gap: 4px; list-style: none; margin: 0; padding: 0; }
@@ -126,7 +127,7 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
 
   @media (min-width: 1080px) {
     .nav-desktop { display: block; }
-    .header-cta { display: inline-flex; }
+    .header-cta { display: inline-flex; white-space: nowrap; }
     .nav-mobile { display: none; }
   }
 </style>
