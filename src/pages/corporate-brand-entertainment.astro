@@ -9,7 +9,7 @@ import QuoteButton from '../components/QuoteButton.astro';
 import WaLink from '../components/WaLink.astro';
 import Icon from '../components/Icon.astro';
 import { occasions } from '../data/occasions';
-import { byFile } from '../lib/gallery';
+import { byFile, focusStyle } from '../lib/gallery';
 import { breadcrumbSchema, serviceSchema } from '../lib/schema';
 const groups = [
   { title: 'Corporate events', slugs: ['corporate-event-face-painting', 'corporate-party-entertainment', 'family-fun-day-face-painting', 'corporate-summer-party-entertainment', 'corporate-christmas-party-entertainment'] },
@@ -56,7 +56,7 @@ const desc = 'Corporate and brand entertainment in London: luxury and corporate 
           {g.items.map((o) => { const p = byFile(o.heroImage); return (
             <li>
               <a href={`/${o.slug}/`}>
-                {p && <Image src={p.src} alt={p.alt} widths={[400, 640]} sizes="(min-width: 900px) 280px, 50vw" />}
+                {p && <Image src={p.src} style={focusStyle(p.src)} alt={p.alt} widths={[400, 640]} sizes="(min-width: 900px) 280px, 50vw" />}
                 <span class="name">{o.name}</span>
                 <span class="lead-s">{o.lead}</span>
               </a>

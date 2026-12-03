@@ -12,7 +12,7 @@ import Reviews from '../components/Reviews.astro';
 import Logos from '../components/Logos.astro';
 import CtaBand from '../components/CtaBand.astro';
 import Icon from '../components/Icon.astro';
-import { pick, byFile, mix } from '../lib/gallery';
+import { pick, byFile, mix, focusStyle } from '../lib/gallery';
 import { boroughs } from '../data/content';
 import { areaHref } from '../data/areas';
 import { site, DATE_WA_TEXT } from '../lib/site';
@@ -24,23 +24,28 @@ import slide3 from '../assets/hero/slide-3.jpg';
 import slide4 from '../assets/hero/slide-4.jpg';
 // Hero slideshow: replace the files in src/assets/hero/ to change the photos.
 const slides = [
-  { src: slide1, alt: "Crystal gem and glitter look from Simona's glitter bar" },
-  { src: slide2, alt: 'Colourful building bricks face paint on a smiling boy' },
-  { src: slide3, alt: 'Blue alien character face paint with flowers and rainbow wings' },
-  { src: slide4, alt: 'Rainbow swirl face art with flowers and pearls' },
+  { src: slide1, alt: "Crystal gem and glitter look from Simona's glitter bar", focus: [40, 35] },
+  { src: slide2, alt: 'Colourful building bricks face paint on a smiling boy', focus: [55, 25] },
+  { src: slide3, alt: 'Blue alien character face paint with flowers and rainbow wings', focus: [45, 20] },
+  { src: slide4, alt: 'Rainbow swirl face art with flowers and pearls', focus: [40, 38] },
 ];
+// Phone: the photo fills the screen between the top bar and the words (bottom).
+// Each photo is shifted down just enough that its painted design sits in that clear band (~33% down).
+const ZOOM = 1.12, BAND = 33;
+const slideStyle = ({ focus: [x, y] }: { focus: number[] }) =>
+  `object-position: ${x}% ${y}%; --fx: ${x}%; --dy: ${Math.max(0, Math.round(BAND - y * ZOOM))}%`;
 
 const highlights = mix(30);
 const cardImages = {
-  'face-painting-children-adults': 'kids-81ee2067.jpg',
-  'childrens-face-painting': 'kids-c0bd6932.jpg',
+  'face-painting-children-adults': 'kids-e28142c1.jpg',
+  'childrens-face-painting': 'kids-3b427deb.jpg',
   'glitter-bar-kids-adults': 'glitter-bar-642f25d3.jpg',
   'glitter-tattoos-children-adults': 'glitter-tattoos-54f2e9e4.jpg',
-  'seasonal-themed-events': 'seasonal-b09d8866.jpg',
+  'seasonal-themed-events': 'kids-bbfbf87a.jpg',
 };
 // chosen so the small photo of Simona overlaps only her top, never the face
-const floral = byFile('adults-4a9af00c.jpg')!;
-const corpA = byFile('glitter-bar-642f25d3.jpg')!;
+const floral = byFile('adults-389e1af9.jpg')!;
+const corpA = byFile('glitter-bar-140c1e90.jpg')!;
 const corpB = byFile('corporate-ae1a6494.jpg')!;
 ---
 <Base
@@ -61,11 +66,11 @@ const corpB = byFile('corporate-ae1a6494.jpg')!;
         <div class="hero-ctas"><QuoteButton label="Contact us" /><WaLink message={DATE_WA_TEXT} /></div>
       </div>
       <div class="hero-frame" data-slides>
-        <Image src={slides[0].src} alt={slides[0].alt} class="slide" widths={[480, 760, 1000]} sizes="(min-width: 960px) 620px, 100vw" loading="eager" fetchpriority="high" />
+        <Image src={slides[0].src} alt={slides[0].alt} style={slideStyle(slides[0])} class="slide" widths={[480, 760, 1000]} sizes="(min-width: 960px) 620px, 100vw" loading="eager" fetchpriority="high" />
         {/* the other photos download only after the page has loaded, so the first one shows fast */}
         <template>
           {slides.slice(1).map((sl) => (
-            <Image src={sl.src} alt={sl.alt} class="slide" widths={[480, 760, 1000]} sizes="(min-width: 960px) 620px, 100vw" />
+            <Image src={sl.src} alt={sl.alt} style={slideStyle(sl)} class="slide" widths={[480, 760, 1000]} sizes="(min-width: 960px) 620px, 100vw" />
           ))}
         </template>
       </div>
@@ -91,7 +96,7 @@ const corpB = byFile('corporate-ae1a6494.jpg')!;
         </ul>
       </div>
       <div class="intro-art" data-reveal>
-        <Image src={floral.src} alt={floral.alt} widths={[400, 720]} sizes="(min-width: 900px) 480px, 90vw" class="a1" />
+        <Image src={floral.src} style={focusStyle(floral.src)} alt={floral.alt} widths={[400, 720]} sizes="(min-width: 900px) 480px, 90vw" class="a1" />
         <Image src={simona} alt="Simona at a Pret A Manger corporate event" widths={[400, 720]} sizes="(min-width: 900px) 240px, 45vw" class="a2" />
       </div>
     </div>
@@ -112,8 +117,8 @@ const corpB = byFile('corporate-ae1a6494.jpg')!;
         <div class="btn-row"><a class="btn btn--pink" href="/corporate-event-face-painting/">Corporate events</a><a class="btn btn--ghost" href="/services/glitter-bar-kids-adults/">Glitter bar hire</a></div>
       </div>
       <div class="corp-art" data-reveal>
-        <Image src={corpA.src} alt={corpA.alt} widths={[400, 720]} sizes="(min-width: 900px) 300px, 50vw" class="c1" />
-        <Image src={corpB.src} alt={corpB.alt} widths={[400, 720]} sizes="(min-width: 900px) 300px, 50vw" class="c2" />
+        <Image src={corpA.src} style={focusStyle(corpA.src)} alt={corpA.alt} widths={[400, 720]} sizes="(min-width: 900px) 300px, 50vw" class="c1" />
+        <Image src={corpB.src} style={focusStyle(corpB.src)} alt={corpB.alt} widths={[400, 720]} sizes="(min-width: 900px) 300px, 50vw" class="c2" />
       </div>
     </div>
     <div class="wrap corp-logos"><Logos /></div>
@@ -214,6 +219,10 @@ const corpB = byFile('corporate-ae1a6494.jpg')!;
   .hero-frame::after { content: ''; position: absolute; inset: 0; z-index: 1; pointer-events: none; background: linear-gradient(180deg, rgba(9,8,11,.55) 0%, rgba(9,8,11,0) 22%, rgba(9,8,11,0) 42%, rgba(9,8,11,.72) 68%, rgba(9,8,11,.94) 100%); }
   .hero-frame :global(.slide) { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; opacity: 0; }
   .hero-frame :global(.slide:first-child) { opacity: 1; }
+  @media (max-width: 959px) {
+    .hero-frame :global(.slide) { top: var(--dy, 0%); height: 112%; object-position: var(--fx, 50%) 0 !important; transform-origin: 50% 30%;
+      -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 22%); mask-image: linear-gradient(180deg, transparent 0, #000 22%); }
+  }
   /* Slow crossfade with a gentle zoom, like a short video (16s loop, 4s per photo) */
   @media (prefers-reduced-motion: no-preference) {
     .hero-frame.cycling :global(.slide) { animation: hero-slide 16s linear infinite both; }

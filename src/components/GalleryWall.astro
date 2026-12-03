@@ -1,4 +1,5 @@
 ---
+import { focusStyle } from '../lib/gallery';
 // A moving photo wall: several rows of photos gliding slowly in alternating directions,
 // so lots of designs are visible at once. Touch / hover pauses a row; tapping a photo
 // opens it large (with a glitter burst). With reduced motion the rows are still and
@@ -19,7 +20,7 @@ const speeds = [70, 85, 78, 92];
         {[0, 1].map((copy) => line.map((item, i) => (
           <li aria-hidden={copy === 1 ? 'true' : undefined}>
             <a href={fulls.get(item.file)} data-full tabindex={copy === 1 ? -1 : undefined} aria-label={`Enlarge: ${item.alt}`} draggable="false">
-              <Image src={item.src} alt={copy === 1 ? '' : item.alt} widths={[320, 480]} sizes="180px" loading={copy === 0 && i < eager ? 'eager' : 'lazy'} draggable="false" />
+              <Image src={item.src} style={focusStyle(item.src)} alt={copy === 1 ? '' : item.alt} widths={[320, 480]} sizes="180px" loading={copy === 0 && i < eager ? 'eager' : 'lazy'} draggable="false" />
             </a>
           </li>
         )))}

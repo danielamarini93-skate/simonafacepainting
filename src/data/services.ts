@@ -47,7 +47,7 @@ export const services: Service[] = [
   },
   {
     slug: 'childrens-face-painting',
-    heroImage: 'kids-1bf337db.jpg',
+    heroImage: 'kids-3b427deb.jpg',
     name: "Children's Face Painting",
     title: "Children's Face Painting in London",
     metaTitle: "Children's Face Painter London | Kids' Party Face Painting",
@@ -114,7 +114,7 @@ export const services: Service[] = [
   },
   {
     slug: 'seasonal-themed-events',
-    heroImage: 'seasonal-b09d8866.jpg',
+    heroImage: 'kids-bbfbf87a.jpg',
     name: 'Seasonal & Themed Events',
     title: 'Halloween, Pride, Day of the Dead & Themed Face Painting',
     metaTitle: 'Halloween & Themed Face Painting London | Seasonal Events',

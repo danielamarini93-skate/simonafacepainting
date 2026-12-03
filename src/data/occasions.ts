@@ -190,7 +190,7 @@ export const occasions: Occasion[] = [
     metaTitle: 'Work Christmas Party Entertainment London | Glitter Bar',
     metaDescription: 'Work Christmas party ideas for London offices and companies: a festive glitter bar for staff, plus Christmas face painting for family parties and grottos.',
     lead: 'Gold, silver and snowflake sparkle for the office party.',
-    heroImage: 'adults-8f283a17.jpg',
+    heroImage: 'glitter-bar-73dca206.jpg',
     intro: [
       'Looking for work Christmas party ideas that everyone joins in? Our festive glitter bar gives staff gold, silver and snowflake looks before the party gets going, and works brilliantly at venues, bars and restaurants.',
       'For family Christmas parties and grottos, we add festive face painting for children: reindeer, elves, snowmen and Grinches.',
@@ -217,7 +217,7 @@ export const occasions: Occasion[] = [
     metaTitle: 'Halloween Glitter Bar London | Spooky Glitter & Gems',
     metaDescription: 'A Halloween glitter bar in London: black and purple glitter, spider-web gems, UV looks and spooky sparkle for Halloween parties, bars and corporate events.',
     lead: 'Spooky sparkle: black glitter, webs, gems and UV looks.',
-    heroImage: 'seasonal-f4a2433d.jpg',
+    heroImage: 'seasonal-9f5c90a4.jpg',
     intro: [
       'Not everyone wants a full Halloween face. Our Halloween glitter bar gives guests spooky-glam looks: black and purple glitter, spider-web gems, bat placements and UV-reactive sparkle that glows under party lights.',
       'It’s popular at bars, venues, corporate Halloween parties and adult house parties, and pairs perfectly with our Halloween face painting.',
@@ -268,7 +268,7 @@ export const occasions: Occasion[] = [
     metaTitle: 'Private Party Entertainment London | Face Painting & Glitter',
     metaDescription: 'Face painting and glitter for private parties in London: christenings, anniversaries, milestone birthdays, garden parties and family celebrations. From £130.',
     lead: 'Family celebrations, garden parties and milestone birthdays.',
-    heroImage: 'adults-ca93bc5b.jpg',
+    heroImage: 'glitter-bar-fadfee16.jpg',
     intro: [
       'For christenings, anniversaries, milestone birthdays and garden parties, we bring face painting for children and a glitter bar for the grown-ups, so the whole family joins in.',
       'Every booking is tailored to your guests, theme and timings, at home, in a garden or at your venue.',
@@ -349,7 +349,7 @@ export const occasions: Occasion[] = [
     metaTitle: 'Corporate Family Day Entertainment London | Employee Events',
     metaDescription: 'Face painting, glitter tattoos and glitter bars for company family fun days, summer parties and community events across London, Surrey and Essex.',
     lead: 'The stall every child (and plenty of grown-ups) heads for first.',
-    heroImage: 'corporate-6a82526a.jpg',
+    heroImage: 'kids-e28142c1.jpg',
     intro: [
       'At a family fun day the face painting queue is always the longest. We bring enough artists, fast designs and glitter tattoos so children get painted without long waits.',
       'Grown-ups love the glitter bar too, so the whole team gets involved, not just the kids.',
@@ -483,7 +483,7 @@ export const occasions: Occasion[] = [
     metaTitle: 'Wedding Face Painting London | Wedding Glitter Bar',
     metaDescription: 'Elegant face art and a glitter bar for wedding guests of all ages in London and the surrounding areas. Tailored quotes, DBS checked & insured.',
     lead: 'Elegant face art and glitter for guests of every age.',
-    heroImage: 'adults-78a94b70.jpg',
+    heroImage: 'adults-5188931d.jpg',
     intro: [
       'A glitter bar or face painter keeps little guests happy during speeches and photos, and gives adults a touch of sparkle for the dance floor.',
       'For adults we paint delicate florals, pearls and festival-style glitter matched to your colour scheme; for children, all their favourite designs.',
@@ -509,7 +509,7 @@ export const occasions: Occasion[] = [
     metaTitle: 'School Fair & Fun Day Face Painting | London',
     metaDescription: 'Face painting and glitter tattoos for school fairs, PTA events, fêtes, festivals and community fun days across London. Quick designs, pay-per-face options.',
     lead: 'Quick, colourful designs to keep queues moving.',
-    heroImage: 'kids-1bf337db.jpg',
+    heroImage: 'kids-cfcc2d18.jpg',
     intro: [
       'School fairs and fun days need a face painter who is fast as well as good. We offer simpler “express” designs, about 2 minutes each, so up to 15 children an hour per artist, and glitter tattoos to keep queues moving.',
       'We can work pay-per-face so your PTA or event keeps a share, or for a fixed fee. Just tell us what works best for your event.',
@@ -560,7 +560,7 @@ export const occasions: Occasion[] = [
     metaTitle: 'Pride Face Painting & Glitter Bar London',
     metaDescription: 'Rainbow face paint and a Pride glitter bar for Pride events, company Pride celebrations, bars and festivals in London. Eco glitter, gems and bold rainbow looks.',
     lead: 'Rainbow looks, gems and eco glitter for Pride.',
-    heroImage: 'adults-78a94b70.jpg',
+    heroImage: 'adults-6802ed51.jpg',
     intro: [
       'Celebrate Pride with rainbow face art, flag designs and a glitter bar. We bring bold rainbow eyes, cheek flags and gem looks for adults, and colourful designs for families.',
       'Companies book us for staff Pride celebrations and office parties, and bars and venues for Pride weekend events.',
@@ -612,7 +612,7 @@ export const occasions: Occasion[] = [
     metaTitle: 'Eid & Diwali Face Painting London | Festival Celebrations',
     metaDescription: 'Face painting, glitter tattoos and glitter bars for Eid, Diwali, Lunar New Year and community celebrations in London. Family parties, community centres and schools.',
     lead: 'Colour and sparkle for festivals and family celebrations.',
-    heroImage: 'adults-1747544c.jpg',
+    heroImage: 'glitter-bar-f3664739.jpg',
     intro: [
       'We bring face painting and glitter to Eid parties, Diwali celebrations, Lunar New Year events and community festivals across London, for children and adults alike.',
       'Designs can be matched to the celebration: crescent moons and stars, lanterns and diyas, florals and gems, dragons and gold for the New Year.',
@@ -637,7 +637,7 @@ export const occasions: Occasion[] = [
     metaTitle: 'Halloween Face Painter London | Spooky Face Painting',
     metaDescription: 'Spooky Halloween face painting in London: skeletons, witches, scars, spiders and Day of the Dead sugar skulls for parties, venues and events. Book early for October.',
     lead: 'Spooky, sweet or seriously scary, for kids and grown-ups.',
-    heroImage: 'seasonal-48996fe6.jpg',
+    heroImage: 'kids-1d35cbd6.jpg',
     intro: [
       'For Halloween we paint everything from cute pumpkins and friendly ghosts for little ones to skeletons, witches, spider webs and realistic special-effects scars for adults.',
       'October weekends fill up fast, so message us early for Halloween parties, venue events and trick-or-treat gatherings.',
@@ -663,7 +663,7 @@ export const occasions: Occasion[] = [
     metaTitle: 'Christmas Face Painting & Glitter Bar London | Grottos',
     metaDescription: 'Festive face painting and glitter in London: reindeer, Grinches, snowflakes and elves for Christmas parties, grottos, school fairs and staff events.',
     lead: 'Reindeer, Grinches, snowflakes and festive sparkle.',
-    heroImage: 'seasonal-cf601c41.jpg',
+    heroImage: 'seasonal-fe6b3785.jpg',
     intro: [
       'Add festive magic to Christmas parties, grottos, school fairs and staff events. We paint reindeer, snowmen, elves, Grinches, gingerbread and sparkling snowflakes, plus glitter looks for the grown-ups.',
       'December fills up fast, so message us early with your date.',

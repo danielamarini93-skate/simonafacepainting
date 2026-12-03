@@ -1,7 +1,6 @@
 ---
 import { Image } from 'astro:assets';
-import logo from '../assets/brand/logo-line.png';
-import logoBig from '../assets/brand/logo-stacked.png';
+import logo from '../assets/brand/logo-horizontal-light.png';
 import Icon from './Icon.astro';
 import { nav } from '../lib/nav';
 import { whatsappUrl } from '../lib/site';
@@ -13,8 +12,7 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
 <header class:list={['site-header', { overlay }]} data-header>
   <div class="wrap bar">
     <a class="brand" href="/" aria-label="Simona's Face Painting, home">
-      <span class="badge"><Image src={logo} alt="Simona's Face Painting logo" widths={[160, 320]} sizes="160px" format="webp" loading="eager" class="logo-small" /></span>
-      {overlay && <span class="badge-big" aria-hidden="true"><Image src={logoBig} alt="" widths={[260, 400, 520]} sizes="(min-width: 1080px) 240px, 170px" format="webp" loading="eager" fetchpriority="high" /></span>}
+      <span class="badge"><Image src={logo} alt="Simona's Face Painting logo" widths={[480, 720, 960]} sizes="(min-width: 1080px) 305px, 235px" format="webp" loading="eager" fetchpriority="high" /></span>
     </a>
 
     <nav class="nav-desktop" aria-label="Main">
@@ -84,17 +82,11 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
   }
   .bar { display: flex; align-items: center; gap: 10px; min-height: 76px; }
   .brand { position: relative; z-index: 2; display: flex; align-items: center; gap: 12px; text-decoration: none; color: inherit; margin-right: auto; }
-  /* Her logo exactly as designed (same lettering and colours everywhere) */
-  .badge { display: block; height: 58px; flex: none; }
-  .badge :global(img) { height: 100%; width: auto; filter: drop-shadow(0 1px 2px rgba(0,0,0,.45)); }
-  @media (min-width: 1080px) { .badge { height: 64px; } }
-  /* Home: the big stacked logo greets you, then shrinks into the bar logo as you scroll (--p: 0 → 1) */
-  .site-header { --p: 1; }
-  .site-header.overlay { --p: 0; }
-  .badge-big { position: absolute; top: 14px; left: var(--gutter); width: 170px; pointer-events: none; opacity: calc(1 - var(--p) * 2.2); transform: scale(calc(1 - var(--p) * .62)); transform-origin: top left; will-change: transform, opacity; }
-  .badge-big :global(img) { width: 100%; height: auto; filter: drop-shadow(0 2px 8px rgba(0,0,0,.5)); }
-  .overlay .badge { opacity: clamp(0, calc(var(--p) * 2.5 - 1.2), 1); }
-  @media (min-width: 1080px) { .badge-big { width: 240px; top: 16px; left: max(var(--gutter), calc((100vw - var(--wrap)) / 2)); } }
+  /* Horizontal logo: her jar on the left, the name on one line; same height as the menu button so the bar lines up */
+  .badge { display: block; height: 48px; flex: none; }
+  .badge :global(img) { height: 100%; width: auto; }
+  @media (min-width: 1080px) { .badge { height: 52px; } }
+  @media (min-width: 1280px) { .badge { height: 62px; } }
 
   .nav-desktop { display: none; }
   .nav-desktop > ul { display: flex; gap: 4px; list-style: none; margin: 0; padding: 0; }
@@ -110,6 +102,7 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
   .menu-open { --p: 1 !important; background: transparent !important; }
   .nav-mobile > summary { position: relative; z-index: 3; list-style: none; cursor: pointer; width: 48px; height: 48px; display: grid; place-items: center; border-radius: 3px; border: 1px solid var(--line-dark); }
   .nav-mobile > summary::-webkit-details-marker { display: none; }
+  .nav-mobile > summary .i-menu { display: flex; }
   /* Full-screen menu: the bar (logo + close button) stays on top */
   .bar { position: relative; z-index: 2; }
   .drawer { position: fixed; inset: 0; z-index: 1; height: 100dvh; overflow: auto; overscroll-behavior: contain; padding: 96px var(--gutter) calc(28px + env(safe-area-inset-bottom)); background: radial-gradient(700px 500px at 100% 0%, rgba(150,80,210,.16), transparent 70%), var(--ink); display: flex; flex-direction: column; }
@@ -134,7 +127,7 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
 
   @media (min-width: 1080px) {
     .nav-desktop { display: block; }
-    .header-cta { display: inline-flex; }
+    .header-cta { display: inline-flex; white-space: nowrap; }
     .nav-mobile { display: none; }
   }
 </style>

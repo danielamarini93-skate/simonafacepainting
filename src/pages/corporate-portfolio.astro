@@ -10,7 +10,7 @@ import QuoteButton from '../components/QuoteButton.astro';
 import WaLink from '../components/WaLink.astro';
 import Icon from '../components/Icon.astro';
 import { projects } from '../data/projects';
-import { pick, byFile } from '../lib/gallery';
+import { pick, byFile, focusStyle } from '../lib/gallery';
 import { breadcrumbSchema } from '../lib/schema';
 const own = import.meta.glob<{ default: ImageMetadata }>('../assets/portfolio/*.{jpg,jpeg,png,webp}', { eager: true });
 const photo = (f: string) => byFile(f)?.src ?? Object.entries(own).find(([p]) => p.endsWith('/' + f))?.[1].default;
@@ -39,7 +39,7 @@ const offers = [
       <ul class="projects">
         {projects.map((p) => { const ph = p.photos.map(photo).filter(Boolean) as ImageMetadata[]; return (
           <li class="card proj" data-reveal>
-            {ph[0] && <Image src={ph[0]} alt={p.title} widths={[480, 800]} sizes="(min-width: 900px) 520px, 100vw" />}
+            {ph[0] && <Image src={ph[0]} style={focusStyle(ph[0])} alt={p.title} widths={[480, 800]} sizes="(min-width: 900px) 520px, 100vw" />}
             <div class="body">
               <p class="eyebrow">{p.client}</p>
               <h3>{p.title}</h3>
