@@ -1,5 +1,6 @@
 ---
 import type { Faq } from '../data/content';
+import { linkify } from '../lib/links';
 interface Props { items: Faq[] }
 const { items } = Astro.props;
 ---
@@ -7,7 +8,7 @@ const { items } = Astro.props;
   {items.map((f) => (
     <details id={f.id}>
       <summary><h3>{f.q}</h3><span class="pm" aria-hidden="true"></span></summary>
-      <div class="a">{f.a.map((p) => <p>{p}</p>)}</div>
+      <div class="a">{f.a.map((p) => <p set:html={linkify(p)} />)}</div>
     </details>
   ))}
 </div>

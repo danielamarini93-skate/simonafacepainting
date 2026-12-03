@@ -83,6 +83,9 @@ img, video { max-width: 100%; height: auto; display: block; }
   mask-image: var(--media-vignette);
 }
 a { color: inherit; }
+/* links inside running text: soft pink, hairline underline that only shows clearly on hover */
+:where(p, li) > a:not([class]) { color: var(--pink-text); text-decoration-line: underline; text-decoration-thickness: 1px; text-underline-offset: .28em; text-decoration-color: rgba(233, 166, 255, .28); transition: color .2s, text-decoration-color .2s; }
+:where(p, li) > a:not([class]):hover { color: #fff; text-decoration-color: currentColor; }
 :focus-visible { outline: 3px solid var(--pink); outline-offset: 3px; border-radius: 6px; }
 
 h1, h2, h3 { font-family: var(--font-head); font-weight: 400; line-height: 1.18; letter-spacing: 0; margin: 0 0 0.5em; text-wrap: balance; }

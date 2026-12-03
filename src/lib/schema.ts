@@ -1,3 +1,4 @@
+import { plain } from './links';
 import { site } from './site';
 import { boroughs, towns, reviews } from '../data/content';
 
@@ -40,7 +41,7 @@ export function faqSchema(items: { q: string; a: string[] }[]) {
   return {
     '@context': 'https://schema.org',
     '@type': 'FAQPage',
-    mainEntity: items.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: f.a.join(' ') } })),
+    mainEntity: items.map((f) => ({ '@type': 'Question', name: f.q, acceptedAnswer: { '@type': 'Answer', text: plain(f.a.join(' ')) } })),
   };
 }
 

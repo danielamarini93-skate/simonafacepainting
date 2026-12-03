@@ -27,7 +27,7 @@ export const spotlights: Record<string, Spotlight> = {
     venues: ['Hotels and private members’ clubs', 'Rooftop bars and restaurants', 'Flagship stores and pop-ups', 'Agency and office spaces', 'Riverside event venues', 'Museums and galleries'],
     bookings: ['/corporate-brand-entertainment/', '/brand-activation-glitter-bar/', '/product-launch-entertainment/', '/luxury-glitter-bar/', '/store-event-face-painting/', '/corporate-christmas-party-entertainment/'],
     faqs: [
-      { q: 'Can you work in a small space at a Central London venue?', a: 'Yes. For smaller set-ups we only need a table and two chairs, and a glitter bar can be styled on one table or a bar counter. Tell us about the space and we’ll plan around it.' },
+      { q: 'Can you work in a small space at a Central London venue?', a: 'Yes. For smaller set-ups we only need a table and two chairs, and a [glitter bar](/services/glitter-bar-kids-adults/) can be styled on one table or a bar counter. [Tell us](/contact/) about the space and we’ll plan around it.' },
       { q: 'Can you arrive early to get through venue security?', a: 'Yes. We usually arrive about 15 minutes before the start to prepare. If your venue needs us earlier for sign-in or loading, just tell us; if it’s more than an hour before the event starts, a standby fee may apply.' },
     ],
   },
@@ -45,8 +45,8 @@ export const spotlights: Record<string, Spotlight> = {
     venues: ['Offices and atriums', 'Livery halls', 'Rooftop terraces', 'Hotels and event spaces', 'Bars and restaurants', 'Barbican-area family events'],
     bookings: ['/corporate-glitter-bar/', '/corporate-christmas-party-entertainment/', '/pride-glitter-face-paint/', '/corporate-summer-party-entertainment/', '/family-fun-day-face-painting/', '/corporate-event-face-painting/'],
     faqs: [
-      { q: 'Can you send documents for our approved-supplier process?', a: 'Yes. Our insurance documents and relevant certificates are available on request, including our £10 million Public Liability Insurance and DBS checks for every artist.' },
-      { q: 'Do you work evening receptions and after-work parties?', a: 'Yes. Evening bookings are common in the City. Send us the start time, venue and guest numbers and we’ll confirm availability.' },
+      { q: 'Can you send documents for our approved-supplier process?', a: 'Yes. Our insurance documents and relevant certificates are available on request, including our £10 million [Public Liability Insurance](/insurance-dbs-safety/) and DBS checks for every artist.' },
+      { q: 'Do you work evening receptions and after-work parties?', a: 'Yes. Evening bookings are common in the City. [Send us](/contact/) the start time, venue and guest numbers and we’ll confirm availability.' },
     ],
   },
 
@@ -63,7 +63,7 @@ export const spotlights: Record<string, Spotlight> = {
     venues: ['Office towers and atriums', 'Staff restaurants and terraces', 'Outdoor estate spaces', 'Hotels and event venues', 'Waterside bars and restaurants', 'Shopping malls'],
     bookings: ['/family-fun-day-face-painting/', '/corporate-event-face-painting/', '/corporate-summer-party-entertainment/', '/corporate-christmas-party-entertainment/', '/pride-glitter-face-paint/', '/corporate-glitter-bar/'],
     faqs: [
-      { q: 'How many artists do we need for a family day?', a: 'As a guide, one artist does around 10 detailed or 15 quick designs per hour. Tell us how many guests you expect and how long the event runs, and we’ll recommend the right number of artists.' },
+      { q: 'How many artists do we need for a family day?', a: 'As a guide, one artist does around 10 detailed or 15 quick designs per hour. [Tell us](/contact/) how many guests you expect and how long the event runs, and we’ll recommend the right [number of artists](/pricing/).' },
       { q: 'Can you work outdoors at a summer event?', a: 'Yes, as long as there’s a covered, weather-protected area for each station. If conditions become unsafe we may pause until it’s safe to continue.' },
     ],
   },
@@ -81,7 +81,7 @@ export const spotlights: Record<string, Spotlight> = {
     venues: ['Flagship stores and shopping streets', 'Hotels and private members’ clubs', 'Offices in Mayfair, Victoria and St James’s', 'Restaurants and bars in Soho', 'Private homes and garden squares', 'Schools and community halls'],
     bookings: ['/store-event-face-painting/', '/brand-activation-glitter-bar/', '/product-launch-entertainment/', '/luxury-glitter-bar/', '/birthday-party-face-painter-london/', '/corporate-christmas-party-entertainment/'],
     faqs: [
-      { q: 'Can you match designs to our brand for an in-store event?', a: 'Yes. We create a short menu of designs in your brand colours, and can include logos or campaign motifs, so every guest leaves wearing your brand.' },
+      { q: 'Can you match designs to our brand for an in-store event?', a: 'Yes. We create a short menu of designs in [your brand](/brand-activation-glitter-bar/) colours, and can include logos or campaign motifs, so every guest leaves wearing your brand.' },
       { q: 'Do you paint at private parties at home in Westminster?', a: 'Yes. For smaller set-ups at home we just need a table, two chairs and good light.' },
     ],
   },
@@ -99,7 +99,7 @@ export const spotlights: Record<string, Spotlight> = {
     venues: ['Private homes and townhouses', 'Garden parties and marquees', 'Hotels and private dining rooms', 'Boutiques on the King’s Road', 'Schools and summer fairs', 'Museum and gallery events'],
     bookings: ['/luxury-glitter-bar/', '/birthday-party-face-painter-london/', '/private-party-face-painting/', '/wedding-face-painting/', '/school-fair-face-painting/', '/store-event-face-painting/'],
     faqs: [
-      { q: 'Can the glitter bar match our party’s colour scheme?', a: 'Yes. Tell us your colours or theme and we’ll choose glitters, gems and styling to match.' },
+      { q: 'Can the glitter bar match our party’s colour scheme?', a: 'Yes. [Tell us](/contact/) your colours or theme and we’ll choose glitters, gems and styling to match.' },
       { q: 'Do you paint at small, intimate parties?', a: 'Yes. Bookings start from one hour, which suits a small birthday or family celebration.' },
     ],
   },
@@ -116,7 +116,7 @@ export const spotlights: Record<string, Spotlight> = {
     venues: ['Offices around London Bridge', 'Riverside venues on Bankside', 'Markets and pop-ups', 'Bars and restaurants', 'Homes and community halls', 'Parks and schools'],
     bookings: ['/corporate-event-face-painting/', '/brand-activation-glitter-bar/', '/corporate-summer-party-entertainment/', '/birthday-party-face-painter-london/', '/school-fair-face-painting/', '/services/glitter-bar-kids-adults/'],
     faqs: [
-      { q: 'Can you work at a market or pop-up stall?', a: 'Yes, as long as there’s a covered, sheltered area with good light. Tell us about the space and we’ll plan the set-up.' },
+      { q: 'Can you work at a market or pop-up stall?', a: 'Yes, as long as there’s a covered, sheltered area with good light. [Tell us](/contact/) about the space and we’ll plan the set-up.' },
     ],
   },
 
@@ -132,7 +132,7 @@ export const spotlights: Record<string, Spotlight> = {
     venues: ['Offices and event spaces in King’s Cross', 'Music venues and bars', 'Markets', 'Private homes and gardens', 'Schools and community halls', 'Parks and heathland events'],
     bookings: ['/corporate-event-face-painting/', '/festival-glitter-bar/', '/family-fun-day-face-painting/', '/corporate-glitter-bar/', '/birthday-party-face-painter-london/', '/teen-party-glitter-bar/'],
     faqs: [
-      { q: 'Do you do festival-style glitter for adults?', a: 'Yes. Our glitter bar does bold festival looks with cosmetic-grade, biodegradable glitter and gems, applied in a few minutes per guest.' },
+      { q: 'Do you do festival-style glitter for adults?', a: 'Yes. Our [glitter bar](/services/glitter-bar-kids-adults/) does bold [festival](/festival-glitter-bar/) looks with cosmetic-grade, [biodegradable glitter](/insurance-dbs-safety/) and gems, applied in a few minutes per guest.' },
     ],
   },
 };
