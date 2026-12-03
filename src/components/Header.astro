@@ -101,6 +101,7 @@ const isActive = (href: string) => (href === '/' ? path === '/' : path.startsWit
   .menu-open { --p: 1 !important; background: transparent !important; }
   .nav-mobile > summary { position: relative; z-index: 3; list-style: none; cursor: pointer; width: 48px; height: 48px; display: grid; place-items: center; border-radius: 3px; border: 1px solid var(--line-dark); }
   .nav-mobile > summary::-webkit-details-marker { display: none; }
+  .nav-mobile > summary .i-menu { display: flex; }
   /* Full-screen menu: the bar (logo + close button) stays on top */
   .bar { position: relative; z-index: 2; }
   .drawer { position: fixed; inset: 0; z-index: 1; height: 100dvh; overflow: auto; overscroll-behavior: contain; padding: 96px var(--gutter) calc(28px + env(safe-area-inset-bottom)); background: radial-gradient(700px 500px at 100% 0%, rgba(150,80,210,.16), transparent 70%), var(--ink); display: flex; flex-direction: column; }
