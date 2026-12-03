@@ -13,7 +13,7 @@ export interface Service {
   sections?: { heading: string; text: string[] }[];
   gallery: Category[];
   heroImage: string;
-  video?: 'butterfly' | 'kit' | 'reindeer';
+  video?: 'tiger' | 'music-face' | 'butterfly';
   faqIds?: string[];
 }
 
@@ -42,7 +42,7 @@ export const services: Service[] = [
       { heading: 'Face painting for adults', text: ['From subtle cheek art and floral eye designs to bold festival looks and Halloween special effects, adult face painting adds a memorable, photo-ready touch to weddings, hen parties, staff parties and festivals.'] },
     ],
     gallery: ['kids', 'adults'],
-    video: 'butterfly',
+    video: 'music-face',
     faqIds: ['faces-per-hour', 'age', 'products', 'removal'],
   },
   {
@@ -65,7 +65,7 @@ export const services: Service[] = [
     ],
     idealFor: ["Children's birthday parties", 'Christenings & family celebrations', 'Nursery & school fairs', 'Soft play & party venues', 'Community events'],
     gallery: ['kids'],
-    video: 'butterfly',
+    video: 'tiger',
     faqIds: ['minimum-booking', 'faces-per-hour', 'age', 'planning'],
   },
   {
@@ -132,7 +132,7 @@ export const services: Service[] = [
     ],
     idealFor: ['Halloween parties', 'Pride events', 'Christmas parties & grottos', 'Themed birthdays', 'Brand & venue events'],
     gallery: ['seasonal'],
-    video: 'reindeer',
+    video: 'butterfly',
     faqIds: ['themes', 'minimum-booking'],
   },
 ];

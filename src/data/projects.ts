@@ -12,7 +12,7 @@ export const projects: Project[] = [
     client: 'Pret A Manger',
     title: 'Face painting for Pret A Manger',
     text: 'Face painting for guests at a Pret A Manger event.',
-    photos: ['simona.jpg'],
+    photos: [],
   },
   {
     client: 'LinkedIn',

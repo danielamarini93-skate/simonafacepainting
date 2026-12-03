@@ -16,7 +16,6 @@ import { pick, byFile, mix, focusStyle } from '../lib/gallery';
 import { boroughs } from '../data/content';
 import { areaHref } from '../data/areas';
 import { site, DATE_WA_TEXT } from '../lib/site';
-import simona from '../assets/brand/simona.jpg';
 import slide1 from '../assets/hero/slide-1.jpg';
 import fontTitle from '@fontsource/playfair-display/files/playfair-display-latin-400-italic.woff2?url';
 import slide2 from '../assets/hero/slide-2.jpg';
@@ -24,10 +23,10 @@ import slide3 from '../assets/hero/slide-3.jpg';
 import slide4 from '../assets/hero/slide-4.jpg';
 // Hero slideshow: replace the files in src/assets/hero/ to change the photos.
 const slides = [
-  { src: slide1, alt: "Crystal gem and glitter look from Simona's glitter bar", focus: [40, 35] },
+  { src: slide1, alt: 'Pink and purple mermaid crown face paint with a golden shell', focus: [50, 25] },
   { src: slide2, alt: 'Colourful building bricks face paint on a smiling boy', focus: [55, 25] },
   { src: slide3, alt: 'Blue alien character face paint with flowers and rainbow wings', focus: [45, 20] },
-  { src: slide4, alt: 'Rainbow swirl face art with flowers and pearls', focus: [40, 38] },
+  { src: slide4, alt: "Simona's glitter bar set up with a light-up mirror and pots of glitter", focus: [40, 55] },
 ];
 // Phone: the photo fills the screen between the top bar and the words (bottom).
 // Each photo is shifted down just enough that its painted design sits in that clear band (~33% down).
@@ -35,6 +34,7 @@ const ZOOM = 1.12, BAND = 33;
 const slideStyle = ({ focus: [x, y] }: { focus: number[] }) =>
   `object-position: ${x}% ${y}%; --fx: ${x}%; --dy: ${Math.max(0, Math.round(BAND - y * ZOOM))}%`;
 
+const stand = byFile('corporate-ae1a6494.jpg')!;
 const highlights = mix(30);
 const cardImages = {
   'face-painting-children-adults': 'kids-e28142c1.jpg',
@@ -97,7 +97,7 @@ const corpB = byFile('corporate-ae1a6494.jpg')!;
       </div>
       <div class="intro-art" data-reveal>
         <Image src={floral.src} style={focusStyle(floral.src)} alt={floral.alt} widths={[400, 720]} sizes="(min-width: 900px) 480px, 90vw" class="a1" />
-        <Image src={simona} alt="Simona at a Pret A Manger corporate event" widths={[400, 720]} sizes="(min-width: 900px) 240px, 45vw" class="a2" />
+        <Image src={stand.src} alt={stand.alt} style={focusStyle(stand.src)} widths={[400, 720]} sizes="(min-width: 900px) 240px, 45vw" class="a2" />
       </div>
     </div>
   </section>
@@ -170,8 +170,8 @@ const corpB = byFile('corporate-ae1a6494.jpg')!;
         <div class="btn-row"><a class="btn btn--pink" href="/pricing/">See prices</a><a class="btn btn--ghost" href="/faqs/">Read the FAQs</a></div>
       </div>
       <div class="duo" data-reveal>
-        <VideoLoop id="kit" />
-        <VideoLoop id="reindeer" />
+        <VideoLoop id="tiger" />
+        <VideoLoop id="music-face" />
       </div>
     </div>
   </section>
