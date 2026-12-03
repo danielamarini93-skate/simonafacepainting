@@ -3,44 +3,93 @@ import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import { site } from '../lib/site';
 ---
-<Base title="Terms & Conditions" description="Booking terms and conditions for Simona's Face Painting services in London.">
-  <PageHero title="Terms & Conditions" lead="Last updated: November 2026" crumbs={[{ name: 'Terms & Conditions', path: '/terms-conditions/' }]} cta={false} />
+<Base title="Terms & Conditions" description="Booking terms and conditions for Simona's Face Painting: bookings, venues, health and safety, payments, conduct, photography and insurance.">
+  <PageHero title="Terms & Conditions" lead="Last updated: December 2026" crumbs={[{ name: 'Terms & Conditions', path: '/terms-conditions/' }]} cta={false} />
   <section class="section"><div class="wrap narrow prose">
-    <p>These terms apply to all bookings with Simona's Face Painting. By confirming a booking, you agree to them. Your quote and booking confirmation will set out the date, times, services, price and any deposit or cancellation arrangements.</p>
-    <h2>Bookings & timings</h2>
+    <p>These Terms &amp; Conditions apply to all bookings made with Simona’s Face Painting. By confirming a booking, you agree to these terms.</p>
+    <p>Your individual quote and booking confirmation will outline the agreed date, timings, services, fees, deposit and any specific booking arrangements.</p>
+
+    <h2>1. Bookings &amp; Timings</h2>
     <ul>
-      <li>Bookings start from 1 hour.</li>
-      <li>We usually arrive around 15 minutes before the start time. Set-up and pack-down are not included in the booked time.</li>
-      <li>If you'd like us to arrive more than one hour before the start, a standby fee applies.</li>
-      <li>A travel fee may apply for venues outside our usual areas; this will be included in your quote.</li>
+      <li>Bookings start from a minimum of 1 hour, unless otherwise agreed.</li>
+      <li>We usually arrive approximately 15 minutes before the booking start time to prepare.</li>
+      <li>Set-up and pack-down time are not included in the booked service time.</li>
+      <li>If an artist is required to arrive more than one hour before the event starts, a standby fee may apply.</li>
+      <li>Additional time must be agreed with the artist and is subject to availability. Extra time will be charged at the agreed hourly rate.</li>
+      <li>If an event or service is delayed due to circumstances outside our control, the original finishing time will normally remain unchanged unless an extension is agreed.</li>
+      <li>Seasonal minimum booking requirements may apply and will be confirmed in your quote.</li>
     </ul>
-    <h2>Your venue</h2>
+
+    <h2>2. Travel &amp; Venue Requirements</h2>
     <ul>
-      <li>Please tell us in advance about access, parking restrictions or special directions.</li>
-      <li>Please provide good lighting and, for outdoor events, a covered area to work under.</li>
-      <li>For smaller set-ups we may ask you to provide a table and two chairs; we'll confirm this when you book.</li>
+      <li>Travel fees may apply depending on the event location and will be included in your quote.</li>
+      <li>Clients must provide accurate venue details and inform us in advance of any access restrictions, parking arrangements or special instructions.</li>
+      <li>A suitable working area with good lighting must be provided.</li>
+      <li>For outdoor events, a covered and weather-protected working area is required.</li>
+      <li>For smaller set-ups, we may ask the client to provide a table and two chairs. This will be confirmed before the event.</li>
     </ul>
-    <h2>Health & safety</h2>
+
+    <h2>3. Health &amp; Safety</h2>
     <ul>
-      <li>We use professional, FDA and EU-approved face paints, cosmetic-grade glitters and make-up. Reactions are extremely rare but cannot be ruled out; products are applied at the client's own risk.</li>
-      <li>Our insurance does not cover face painting for children under 3. At a parent's discretion we can paint a small design on the arm of children aged 2–3. The glitter bar is for ages 7+.</li>
-      <li>We won't paint anyone with cold sores, conjunctivitis, open wounds or contagious skin or eye infections.</li>
-      <li>We assume any child under 16 who queues to be painted has the consent of a parent, guardian or supervising adult unless told otherwise.</li>
-      <li>Paint on clothing normally washes out, but we cannot be held responsible for permanent staining.</li>
+      <li>We use professional-quality face paints, cosmetic-grade glitters and make-up products intended for cosmetic use and compliant with applicable UK cosmetic safety regulations.</li>
+      <li>Although adverse reactions are uncommon, skin sensitivities or allergic reactions cannot be completely ruled out.</li>
+      <li>Our services should not be used by anyone experiencing cold sores, conjunctivitis, open wounds or contagious skin or eye infections.</li>
+      <li>We reserve the right to refuse service where we believe it may pose a health or safety risk.</li>
+      <li>Our insurance does not cover face painting for children under 3 years old. At a parent’s discretion, a small design may be applied to the arm of children aged 2–3, subject to the applicable insurance conditions.</li>
+      <li>Our Glitter Bar service is recommended for guests aged 7 and above.</li>
+      <li>Children under 16 must have permission from a parent, guardian or responsible supervising adult before receiving a service.</li>
+      <li>Paint on clothing will normally wash out, but permanent staining cannot be ruled out. We cannot guarantee the removal of all stains.</li>
     </ul>
-    <h2>Allergies & sensitive skin</h2>
+
+    <h2>4. Allergies &amp; Sensitive Skin</h2>
     <ul>
-      <li>Please tell us before the event about any known allergies or sensitive skin, and let guests (or their parents) know they can ask for a design on the arm or hand instead.</li>
-      <li>Anyone with a known allergy to cosmetics can ask for a small patch test before being painted.</li>
-      <li>If a reaction occurs, remove the paint straight away with water and a soft cloth, avoiding soap and baby wipes.</li>
+      <li>Clients must inform us in advance of any known allergies, skin conditions or sensitivities that may affect the service.</li>
+      <li>Parents and guests are welcome to request a design on the arm or hand instead of the face.</li>
+      <li>Anyone with known cosmetic sensitivities should inform the artist before the application. A small patch test may be requested.</li>
+      <li>If irritation or an adverse reaction occurs, the product should be removed immediately using water and a soft cloth. Avoid soap and baby wipes when removing the affected product.</li>
     </ul>
-    <h2>Deposits, payment & cancellations</h2>
-    <p>Any deposit, the balance due date and the cancellation terms are set out in your booking confirmation. Your date is only reserved once the booking is confirmed in writing.</p>
-    <h2>Conduct</h2>
-    <p>We will not paint imagery that could be considered offensive, indecent or inappropriate. Abusive or threatening behaviour towards our artists will not be tolerated and may end the booking without refund.</p>
-    <h2>Photography</h2>
-    <p>We may take photos of our designs for our portfolio. For children we always ask parental consent first. See our <a href="/privacy-policy/">Privacy Policy</a>.</p>
-    <h2>Questions</h2>
-    <p>Contact us at <a href={`mailto:${site.email}`}>{site.email}</a> or {site.phoneDisplay}.</p>
+
+    <h2>5. Deposits, Payments &amp; Cancellations</h2>
+    <ul>
+      <li>A booking is only confirmed once the agreed deposit has been received and written confirmation has been provided.</li>
+      <li>The remaining balance and payment deadline will be specified in the booking confirmation.</li>
+      <li>Any deposit, cancellation fee or refund arrangements will be communicated at the time of booking.</li>
+      <li>Changes to the booking date, duration, location or services must be agreed in writing and are subject to availability.</li>
+      <li>Any additional services or extended hours will be charged at the agreed rate.</li>
+      <li>Cancellation arrangements will be handled in accordance with the agreed booking terms and applicable UK consumer law.</li>
+    </ul>
+
+    <h2>6. Events &amp; Working Conditions</h2>
+    <ul>
+      <li>Clients are responsible for ensuring that the working area is safe, accessible and suitable for the agreed service.</li>
+      <li>For outdoor bookings, clients must provide adequate shelter from rain, direct weather exposure and unsuitable conditions.</li>
+      <li>If conditions become unsafe or unsuitable, the artist may temporarily suspend the service until it is safe to continue.</li>
+      <li>For larger events, corporate bookings and multiple-artist bookings, specific arrangements may be agreed separately in writing.</li>
+      <li>We reserve the right to provide a suitably qualified replacement artist if the originally assigned artist becomes unexpectedly unavailable.</li>
+    </ul>
+
+    <h2>7. Conduct</h2>
+    <ul>
+      <li>Our artists must be treated with courtesy and respect.</li>
+      <li>We reserve the right to refuse designs or requests that are offensive, discriminatory, indecent or inappropriate.</li>
+      <li>Abusive, threatening or unsafe behaviour towards our artists will not be tolerated.</li>
+      <li>If such behaviour occurs, we reserve the right to suspend or terminate the service where reasonably necessary.</li>
+    </ul>
+
+    <h2>8. Photography &amp; Privacy</h2>
+    <ul>
+      <li>We may take photographs of our work for our professional portfolio, website and social media.</li>
+      <li>Parental or guardian consent will always be obtained before photographing children for promotional purposes.</li>
+      <li>We respect the privacy of our clients and guests.</li>
+      <li>Personal information is handled in accordance with our <a href="/privacy-policy/">Privacy Policy</a>.</li>
+    </ul>
+
+    <h2>9. Insurance</h2>
+    <p>Simona’s Face Painting holds Public Liability Insurance with cover of up to £10 million.</p>
+    <p>Proof of insurance is available upon request.</p>
+
+    <h2>10. Contact</h2>
+    <p>For booking enquiries or questions regarding these Terms &amp; Conditions, please contact:</p>
+    <p>Email: <a href={`mailto:${site.email}`}>{site.email}</a><br />Telephone: <a href={site.phoneHref}>{site.phoneDisplay}</a></p>
   </div></section>
 </Base>
