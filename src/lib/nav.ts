@@ -17,5 +17,4 @@ export const nav = [
   { href: '/pricing/', label: 'Pricing' },
   { href: '/areas-we-cover/', label: 'Areas' },
   { href: '/about/', label: 'About' },
-  { href: '/contact/', label: 'Contact' },
 ];
