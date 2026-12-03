@@ -9,7 +9,7 @@ const list = services.filter((s) => s.slug !== exclude);
 const imgFor = (s: (typeof services)[number]) => (images[s.slug] && byFile(images[s.slug])) || pick({ categories: s.gallery, featured: true, limit: 1 })[0];
 ---
 <div class="svc-wrap" data-carousel>
-<ul class="svc" data-track>
+<ul class="svc" data-scroller>
   {list.map((s) => { const im = imgFor(s); return (
     <li>
       <a href={`/services/${s.slug}/`}>
@@ -32,7 +32,7 @@ const imgFor = (s: (typeof services)[number]) => (images[s.slug] && byFile(image
 <script>
   // Carousel (below 1100px): native horizontal swipe/scroll only, plus arrow buttons.
   document.querySelectorAll<HTMLElement>('[data-carousel]').forEach((root) => {
-    const track = root.querySelector<HTMLElement>('[data-track]')!;
+    const track = root.querySelector<HTMLElement>('[data-scroller]')!;
     const step = () => (track.querySelector('li')?.getBoundingClientRect().width ?? 300) + 14;
     root.querySelector('[data-prev]')!.addEventListener('click', () => track.scrollBy({ left: -step(), behavior: 'smooth' }));
     root.querySelector('[data-next]')!.addEventListener('click', () => track.scrollBy({ left: step(), behavior: 'smooth' }));

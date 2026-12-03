@@ -14,7 +14,7 @@ export function businessSchema() {
     email: site.email,
     image: `${site.url}/og-image.jpg`,
     logo: `${site.url}/favicon-192.png`,
-    description: 'Professional face painting, glitter bar and glitter tattoos for children and adults across London: birthday parties, weddings, festivals and corporate events.',
+    description: 'Professional face painting, luxury glitter bars and event entertainment in London: children’s parties, weddings, hen parties and festivals, plus corporate events, brand activations and product launches.',
     priceRange: '£130+',
     address: { '@type': 'PostalAddress', addressLocality: 'London', addressRegion: 'Greater London', addressCountry: 'GB' },
     areaServed: [
@@ -22,7 +22,7 @@ export function businessSchema() {
       ...[...boroughs, ...towns].map((name) => ({ '@type': 'Place', name })),
     ],
     sameAs: [site.instagram, site.facebook, site.googleMaps],
-    knowsAbout: ['Face painting', 'Glitter tattoos', 'Glitter bar', 'Halloween face painting', 'Children’s party entertainment'],
+    knowsAbout: ['Face painting', 'Children’s face painting', 'Luxury glitter bar', 'Glitter bar hire', 'Corporate event entertainment', 'Brand activations', 'Wedding face painting', 'Festival face painting', 'Glitter tattoos', 'Christmas party entertainment'],
   };
 }
 

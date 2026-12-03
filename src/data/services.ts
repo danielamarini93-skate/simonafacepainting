@@ -117,7 +117,7 @@ export const services: Service[] = [
     heroImage: 'kids-bbfbf87a.jpg',
     name: 'Seasonal & Themed Events',
     title: 'Halloween, Pride, Day of the Dead & Themed Face Painting',
-    metaTitle: 'Halloween & Themed Face Painting London | Seasonal Events',
+    metaTitle: 'Seasonal & Themed Face Painting London | Easter, Christmas',
     metaDescription:
       'Halloween special effects, Day of the Dead sugar skulls, Pride rainbows and Christmas designs. Themed face painting for London events.',
     tagline: 'Spooky, festive and fabulous looks for Halloween, Pride, Christmas and more.',

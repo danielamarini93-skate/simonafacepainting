@@ -60,7 +60,7 @@ const waText = `Hello Simona, I would like a quote for an event in ${a.name}.\nD
 ---
 <Base
   title={sp?.metaTitle ?? [`Face Painter ${a.name} | Parties, Glitter & Events`, `Face Painter ${a.name} | Parties & Events`, `Face Painter ${a.name}`].find((t) => t.length <= 60)}
-  description={sp?.metaDescription ?? `Face painting & glitter for parties and events in ${a.name}: ${a.neighbourhoods.slice(0, 3).join(', ')} & more. From £${pricing[0].price}, DBS checked & insured. WhatsApp Simona.`}
+  description={sp?.metaDescription ?? `Face painting & glitter for parties and events in ${a.name}: ${a.neighbourhoods.slice(0, 3).join(', ')} & more. From £${pricing[0].price}, DBS checked & £10m insured.`}
   image={hero?.src}
   schema={[schema, faqSchema(faqs), breadcrumbSchema(crumbs)]}
 >
