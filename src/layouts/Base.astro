@@ -131,8 +131,8 @@ const ga4 = import.meta.env.PUBLIC_GA4_ID; // e.g. G-XXXXXXX; analytics only loa
       // Analytics hook for WhatsApp clicks (Cloudflare Web Analytics counts page views;
       // this custom event is picked up if a tag manager is ever added).
       document.addEventListener('click', (ev) => {
-        const a = (ev.target as Element).closest?.('[data-track]');
-        if (a) (window as any).dataLayer?.push({ event: (a as HTMLElement).dataset.track + '_click', page: location.pathname });
+        const a = (ev.target as Element).closest?.('[data-track], a[href^="tel:"], a[href^="mailto:"]') as HTMLAnchorElement | null;
+        if (a) (window as any).dataLayer?.push({ event: (a.dataset.track || (a.href.startsWith('tel:') ? 'phone' : 'email')) + '_click', page: location.pathname });
       });
     </script>
     {ga4 && (
@@ -143,7 +143,7 @@ const ga4 = import.meta.env.PUBLIC_GA4_ID; // e.g. G-XXXXXXX; analytics only loa
             var s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ga4; document.head.appendChild(s);
             window.dataLayer = window.dataLayer || []; window.gtag = function () { dataLayer.push(arguments); };
             gtag('js', new Date()); gtag('config', ga4);
-            document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('[data-track]'); if (a) gtag('event', 'generate_lead', { method: a.dataset.track, page_path: location.pathname }); });
+            document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('[data-track], a[href^="tel:"], a[href^="mailto:"]'); if (a) gtag('event', 'generate_lead', { method: a.dataset.track || (a.href.indexOf('tel:') === 0 ? 'phone' : 'email'), page_path: location.pathname }); });
             document.addEventListener('submit', function (e) { if (e.target.matches && e.target.matches('form[data-enquiry]')) gtag('event', 'generate_lead', { method: e.target.getAttribute('name') }); });
           }
           var v = null; try { v = localStorage.getItem(KEY); } catch (e) {}

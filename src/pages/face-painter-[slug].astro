@@ -14,6 +14,7 @@ import { pricing } from '../data/content';
 import { mix, pick } from '../lib/gallery';
 import { site } from '../lib/site';
 import { spotlights } from '../data/area-spotlights';
+import { linkify } from '../lib/links';
 import { occasions } from '../data/occasions';
 import { faqSchema, breadcrumbSchema } from '../lib/schema';
 
@@ -40,10 +41,10 @@ const list = (xs: string[]) => xs.slice(0, -1).join(', ') + ' and ' + xs[xs.leng
 const faqs = [
   ...(sp?.faqs.map((f) => ({ q: f.q, a: [f.a] })) ?? []),
   { q: `Do you cover all of ${a.name}?`, a: [`Yes. We travel across ${a.name}, including ${list(a.neighbourhoods.slice(0, 6))}. ${outside ? 'As it’s outside London, a small travel fee may apply for some locations; we’ll include it in your quote.' : `${a.name} is within our usual area, so normally there’s no extra travel fee.`}`] },
-  { q: `How much does a face painter cost in ${a.name}?`, a: [`Private parties start from £${pricing[0].price}, corporate events from £${pricing[1].price} and weddings are quoted individually. All paints, glitter and materials are included.`] },
-  { q: `Can I hire a glitter bar in ${a.name}?`, a: [`Yes. Our glitter bar is one of our most popular bookings in ${a.name}: biodegradable, cosmetic-grade glitter, gems and festival looks for adults and children, at birthdays, weddings, ${a.corporate ? 'staff parties, brand activations' : 'hen parties'} and festivals.`] },
-  { q: `Can you paint at an outdoor party in ${a.parks[0]}?`, a: [`Yes. We love outdoor parties in places like ${list(a.parks.slice(0, 3))}. Please make sure there’s a shaded or covered spot for us to work, or ask us to bring a gazebo.`] },
-  { q: 'How do I book?', a: ['Message Simona on WhatsApp with your date, area or postcode and number of guests, and she’ll reply with availability and a quote, usually the same day.'] },
+  { q: `How much does a face painter cost in ${a.name}?`, a: [`[Private parties](/private-party-face-painting/) start from £${pricing[0].price}, [corporate events](/corporate-event-face-painting/) from £${pricing[1].price} and [weddings](/wedding-face-painting/) are quoted individually. All paints, glitter and materials are included. See our [pricing](/pricing/).`] },
+  { q: `Can I hire a glitter bar in ${a.name}?`, a: [`Yes. Our [glitter bar](/services/glitter-bar-kids-adults/) is one of our most popular bookings in ${a.name}: biodegradable, cosmetic-grade glitter, gems and festival looks for adults and children, at birthdays, weddings, ${a.corporate ? 'staff parties, [brand activations](/brand-activation-glitter-bar/)' : '[hen parties](/hen-party-glitter-bar/)'} and [festivals](/festival-glitter-bar/).`] },
+  { q: `Can you paint at an outdoor party in ${a.parks[0]}?`, a: [`Yes. We love outdoor parties in places like ${list(a.parks.slice(0, 3))}. Please make sure there’s a shaded or covered spot for us to work, or ask us to bring a gazebo. See [all areas we cover](/areas-we-cover/).`] },
+  { q: 'How do I book?', a: ['Message Simona on WhatsApp or use our [contact form](/contact/) with your date, area or postcode and number of guests, and she’ll reply with availability and a quote, usually the same day.'] },
 ];
 const schema = {
   '@context': 'https://schema.org',
@@ -59,7 +60,7 @@ const waText = `Hello Simona, I would like a quote for an event in ${a.name}.\nD
 ---
 <Base
   title={sp?.metaTitle ?? [`Face Painter ${a.name} | Parties, Glitter & Events`, `Face Painter ${a.name} | Parties & Events`, `Face Painter ${a.name}`].find((t) => t.length <= 60)}
-  description={sp?.metaDescription ?? `Face painting & glitter for parties and events in ${a.name}: ${a.neighbourhoods.slice(0, 3).join(', ')} & more. From £${pricing[0].price}, DBS checked & insured. WhatsApp Simona.`}
+  description={sp?.metaDescription ?? `Face painting & glitter for parties and events in ${a.name}: ${a.neighbourhoods.slice(0, 3).join(', ')} & more. From £${pricing[0].price}, DBS checked & £10m insured.`}
   image={hero?.src}
   schema={[schema, faqSchema(faqs), breadcrumbSchema(crumbs)]}
 >
@@ -143,7 +144,7 @@ const waText = `Hello Simona, I would like a quote for an event in ${a.name}.\nD
     <div class="wrap narrow">
       <h2>Face painting in {a.name}: FAQs</h2>
       <div class="faq">
-        {faqs.map((f) => <details><summary><h3>{f.q}</h3></summary><p class="muted">{f.a[0]}</p></details>)}
+        {faqs.map((f) => <details><summary><h3>{f.q}</h3></summary><p class="muted" set:html={linkify(f.a[0])} /></details>)}
       </div>
       {near.length > 0 && (
         <div class="near">

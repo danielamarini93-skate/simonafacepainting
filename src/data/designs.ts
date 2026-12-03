@@ -33,7 +33,7 @@ export const designs: Design[] = [
     party: { title: 'Butterfly & garden parties', text: 'For a butterfly or fairy-garden party we can paint every guest in matching colours, add glitter tattoos for the youngest and bring a menu of wing designs to choose from.' },
     faqs: [
       { q: 'Can you paint a butterfly in any colour?', a: 'Yes. Children pick their favourite colours, or we can match your party theme.' },
-      { q: 'Is a butterfly suitable for toddlers?', a: 'For children aged 2–3 we paint a small butterfly on the cheek or arm. Full face designs are for ages 3 and up.' },
+      { q: 'Is a butterfly suitable for toddlers?', a: 'For [children](/services/childrens-face-painting/) aged 2–3 we paint a small butterfly on the cheek or arm. Full face designs are for ages 3 and up.' },
     ],
   },
   {
@@ -52,7 +52,7 @@ export const designs: Design[] = [
     time: 'About 4–5 minutes for a full tiger face.',
     party: { title: 'Jungle & safari parties', text: 'For a jungle or safari party we bring a menu of tigers, leopards, lions and monkeys, so every guest leaves as their favourite animal.' },
     faqs: [
-      { q: 'Can adults have a tiger face paint?', a: 'Yes. Full tiger faces are popular with adults at festivals, fun runs and charity events.' },
+      { q: 'Can adults have a tiger face paint?', a: 'Yes. Full tiger faces are popular with [adults](/services/face-painting-children-adults/) at [festivals](/festival-glitter-bar/), fun runs and charity events.' },
       { q: 'Will the stripes smudge?', a: 'Our professional paints dry quickly and stay put. They come off easily with warm water and mild soap.' },
     ],
   },
@@ -72,8 +72,8 @@ export const designs: Design[] = [
     time: 'About 4–5 minutes for a full unicorn design.',
     party: { title: 'Unicorn parties', text: 'We can paint every guest in matching rainbow colours, add unicorn glitter tattoos and a glitter bar for older children, so the whole party sparkles.' },
     faqs: [
-      { q: 'What age is a unicorn design for?', a: 'All ages from 3. Younger children can have a small cheek design or a glitter tattoo on the arm.' },
-      { q: 'Do you use gems and glitter?', a: 'Yes, cosmetic-grade biodegradable glitter and skin-safe gems.' },
+      { q: 'What age is a unicorn design for?', a: 'All ages from 3. Younger [children](/services/childrens-face-painting/) can have a small cheek design or a glitter tattoo on the arm.' },
+      { q: 'Do you use gems and glitter?', a: 'Yes, cosmetic-grade [biodegradable glitter](/insurance-dbs-safety/) and skin-safe gems.' },
     ],
   },
   {
@@ -92,7 +92,7 @@ export const designs: Design[] = [
     time: 'About 3–5 minutes for a mask, under 2 minutes for a cheek design.',
     party: { title: 'Superhero parties', text: 'For a superhero party we bring a menu of masks and logos so every guest can choose their hero, plus quick glitter tattoos for busy parties.' },
     faqs: [
-      { q: 'Can you paint my child’s favourite hero?', a: 'Yes. Tell us who they love and we’ll paint a mask or design inspired by them.' },
+      { q: 'Can you paint my child’s favourite hero?', a: 'Yes. [Tell us](/contact/) who they love and we’ll paint a mask or design inspired by them.' },
       { q: 'How long does a full mask take?', a: 'About 3–5 minutes, depending on detail.' },
     ],
   },
@@ -112,7 +112,7 @@ export const designs: Design[] = [
     time: 'About 3–5 minutes per design.',
     party: { title: 'Princess parties', text: 'We can paint matching crowns for every guest, add a glitter bar for older children and bring sparkle for the grown-ups too.' },
     faqs: [
-      { q: 'Can you match our party dress colours?', a: 'Yes. Tell us the theme and colours and we’ll design to match.' },
+      { q: 'Can you match our party dress colours?', a: 'Yes. [Tell us](/contact/) the theme and colours and we’ll design to match.' },
       { q: 'Do you add gems?', a: 'Yes, skin-safe gems and cosmetic-grade glitter.' },
     ],
   },
@@ -133,7 +133,7 @@ export const designs: Design[] = [
     party: { title: 'Halloween & Day of the Dead events', text: 'For venues, bars and themed parties we can bring several artists so everyone gets a detailed skull without long queues.' },
     faqs: [
       { q: 'How long does a sugar skull take?', a: 'A full detailed design takes about 8–15 minutes. We can offer quicker half-face versions for busy events.' },
-      { q: 'Is it suitable for children?', a: 'Yes. We paint softer, colourful sugar skulls for children.' },
+      { q: 'Is it suitable for children?', a: 'Yes. We paint softer, colourful sugar skulls for [children](/services/childrens-face-painting/).' },
     ],
   },
   {
@@ -171,7 +171,7 @@ export const designs: Design[] = [
     time: 'About 3–5 minutes per full face.',
     party: { title: 'Animal & zoo parties', text: 'For a zoo, farm or pet party we bring a menu of animals so every guest can choose their favourite.' },
     faqs: [
-      { q: 'Can you paint our pet?', a: 'Send us a photo before the party and we’ll do our best to paint a design inspired by them.' },
+      { q: 'Can you paint our pet?', a: '[Send us](/contact/) a photo before the party and we’ll do our best to paint a design inspired by them.' },
     ],
   },
 ];
