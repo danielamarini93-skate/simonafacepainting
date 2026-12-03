@@ -11,15 +11,15 @@ import { breadcrumbSchema, faqSchema } from '../lib/schema';
 const crumbs = [{ name: 'Insurance, DBS & safety', path: '/insurance-dbs-safety/' }];
 const faqs = getFaqs(['age', 'products', 'skin', 'cannot-paint', 'consent']);
 const items = [
-  { title: 'Public Liability Insurance', text: 'We’re fully insured for face painting and glitter at private and public events. Event organisers and venues can have a copy of our insurance certificate before the day.' },
+  { title: 'Public Liability Insurance', text: 'We hold Public Liability Insurance with cover of up to £10 million for face painting and glitter at private and public events. Event organisers and venues can have a copy of our insurance certificate before the day.' },
   { title: 'DBS checked', text: 'Our artists hold DBS checks for working with children, so schools, nurseries, councils and family events can book with confidence.' },
-  { title: 'Skin-safe products', text: 'We only use professional face paints made for skin (FDA and EU compliant) and cosmetic-grade, biodegradable glitter. Never craft glitter or acrylics.' },
+  { title: 'Skin-safe products', text: 'We use professional-quality face paints and make-up made for skin and compliant with applicable UK cosmetic safety regulations, and cosmetic-grade, biodegradable glitter. Never craft glitter or acrylics.' },
   { title: 'Hygiene on the day', text: 'Fresh sponges for every guest, brushes cleaned between faces, and a clean, tidy station from set-up to pack-down.' },
   { title: 'Children come first', text: 'We ask parents before photographing children, never paint anyone with broken skin or infections, and paint small arm designs for under-3s if parents prefer.' },
   { title: 'Paperwork for venues', text: 'Need something for your venue, school or events team? Ask and we’ll send our insurance and DBS details, and answer any risk assessment questions.' },
 ];
 ---
-<Base title="Insurance, DBS & Safety | Simona's Face Painting" description="Simona's Face Painting is fully insured with Public Liability Insurance, DBS checked and uses skin-safe paints and biodegradable glitter. Certificates available for venues." schema={[faqSchema(faqs), breadcrumbSchema(crumbs)]}>
+<Base title="Insurance, DBS & Safety | Simona's Face Painting" description="Simona's Face Painting holds Public Liability Insurance up to £10 million, is DBS checked and uses skin-safe paints and biodegradable glitter. Certificates available for venues." schema={[faqSchema(faqs), breadcrumbSchema(crumbs)]}>
   <PageHero title="Insurance, DBS & safety" lead="Everything schools, venues and corporate event teams usually ask for before booking." crumbs={crumbs} />
   <section class="section">
     <div class="wrap">

@@ -7,11 +7,12 @@ import VideoLoop from '../components/VideoLoop.astro';
 import Reviews from '../components/Reviews.astro';
 import Logos from '../components/Logos.astro';
 import CtaBand from '../components/CtaBand.astro';
-import simona from '../assets/brand/simona.jpg';
 import { breadcrumbSchema } from '../lib/schema';
+import { byFile } from '../lib/gallery';
+const stand = byFile('corporate-ae1a6494.jpg')!;
 ---
 <Base title="About Simona | London Face Painter & Glitter Artist" description="Meet Simona and her team of professional face painters and glitter artists, bringing colour and sparkle to London birthdays, festivals and corporate events." schema={[breadcrumbSchema([{ name: 'About', path: '/about/' }])]}>
-  <PageHero eyebrow="About us" title="Hi, I'm Simona" lead="Face painter and glitter artist for parties and events across London." image={simona} imageAlt="Simona at the Pret A Manger corporate event" crumbs={[{ name: 'About', path: '/about/' }]} />
+  <PageHero eyebrow="About us" title="Hi, I'm Simona" lead="Face painter and glitter artist for parties and events across London." image={stand.src} imageAlt={stand.alt} crumbs={[{ name: 'About', path: '/about/' }]} />
   <section class="section">
     <div class="wrap split">
       <div class="prose" data-reveal>

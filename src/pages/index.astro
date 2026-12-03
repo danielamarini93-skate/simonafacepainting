@@ -16,18 +16,21 @@ import { pick, byFile, mix, focusStyle } from '../lib/gallery';
 import { boroughs } from '../data/content';
 import { areaHref } from '../data/areas';
 import { site, DATE_WA_TEXT } from '../lib/site';
-import simona from '../assets/brand/simona.jpg';
 import slide1 from '../assets/hero/slide-1.jpg';
 import fontTitle from '@fontsource/playfair-display/files/playfair-display-latin-400-italic.woff2?url';
 import slide2 from '../assets/hero/slide-2.jpg';
 import slide3 from '../assets/hero/slide-3.jpg';
 import slide4 from '../assets/hero/slide-4.jpg';
+import slide5 from '../assets/hero/slide-5.jpg';
+import slide6 from '../assets/hero/slide-6.jpg';
 // Hero slideshow: replace the files in src/assets/hero/ to change the photos.
 const slides = [
-  { src: slide1, alt: "Crystal gem and glitter look from Simona's glitter bar", focus: [40, 35] },
+  { src: slide1, alt: 'Pink and purple mermaid crown face paint with a golden shell', focus: [50, 25] },
   { src: slide2, alt: 'Colourful building bricks face paint on a smiling boy', focus: [55, 25] },
   { src: slide3, alt: 'Blue alien character face paint with flowers and rainbow wings', focus: [45, 20] },
-  { src: slide4, alt: 'Rainbow swirl face art with flowers and pearls', focus: [40, 38] },
+  { src: slide4, alt: 'Crystal gem and glitter cheek look at an evening party', focus: [57, 32] },
+  { src: slide5, alt: 'Gold glitter and gem face art at an evening event', focus: [45, 40] },
+  { src: slide6, alt: "Simona's glitter bar set up with a light-up mirror and pots of glitter", focus: [40, 55] },
 ];
 // Phone: the photo fills the screen between the top bar and the words (bottom).
 // Each photo is shifted down just enough that its painted design sits in that clear band (~33% down).
@@ -35,9 +38,10 @@ const ZOOM = 1.12, BAND = 33;
 const slideStyle = ({ focus: [x, y] }: { focus: number[] }) =>
   `object-position: ${x}% ${y}%; --fx: ${x}%; --dy: ${Math.max(0, Math.round(BAND - y * ZOOM))}%`;
 
+const flame = byFile('adults-63c7528d.jpg')!;
 const highlights = mix(30);
 const cardImages = {
-  'face-painting-children-adults': 'kids-e28142c1.jpg',
+  'face-painting-children-adults': 'adults-6802ed51.jpg',
   'childrens-face-painting': 'kids-3b427deb.jpg',
   'glitter-bar-kids-adults': 'glitter-bar-642f25d3.jpg',
   'glitter-tattoos-children-adults': 'glitter-tattoos-54f2e9e4.jpg',
@@ -46,7 +50,7 @@ const cardImages = {
 // chosen so the small photo of Simona overlaps only her top, never the face
 const floral = byFile('adults-389e1af9.jpg')!;
 const corpA = byFile('glitter-bar-140c1e90.jpg')!;
-const corpB = byFile('corporate-ae1a6494.jpg')!;
+const corpB = byFile('glitter-bar-8d090077.jpg')!;
 ---
 <Base
   title="Simona's Face Painting | Professional Face Painter London"
@@ -97,7 +101,7 @@ const corpB = byFile('corporate-ae1a6494.jpg')!;
       </div>
       <div class="intro-art" data-reveal>
         <Image src={floral.src} style={focusStyle(floral.src)} alt={floral.alt} widths={[400, 720]} sizes="(min-width: 900px) 480px, 90vw" class="a1" />
-        <Image src={simona} alt="Simona at a Pret A Manger corporate event" widths={[400, 720]} sizes="(min-width: 900px) 240px, 45vw" class="a2" />
+        <VideoLoop id="butterfly" class="a2" />
       </div>
     </div>
   </section>
@@ -165,13 +169,13 @@ const corpB = byFile('corporate-ae1a6494.jpg')!;
       <div data-reveal>
         <p class="eyebrow">Behind the brush</p>
         <h2>A professional kit, a steady hand and a lot of patience</h2>
-        <p>We arrive about 15 minutes early, set up a clean, colourful station and get painting. Our professional, FDA and EU-approved paints and cosmetic-grade glitters are applied with fresh sponges and sanitised brushes for every guest.</p>
+        <p>We arrive about 15 minutes early, set up a clean, colourful station and get painting. Our professional face paints, compliant with UK cosmetic safety regulations, and cosmetic-grade glitters are applied with fresh sponges and sanitised brushes for every guest.</p>
         <p>One artist paints around 10 detailed designs an hour, or up to 15 quick designs for busy events, so queues keep moving and nobody misses out.</p>
         <div class="btn-row"><a class="btn btn--pink" href="/pricing/">See prices</a><a class="btn btn--ghost" href="/faqs/">Read the FAQs</a></div>
       </div>
       <div class="duo" data-reveal>
-        <VideoLoop id="kit" />
-        <VideoLoop id="reindeer" />
+        <VideoLoop id="tiger" />
+        <Image src={flame.src} alt={flame.alt} style={focusStyle(flame.src)} widths={[300, 600]} sizes="(min-width: 900px) 200px, 36vw" class="d2" />
       </div>
     </div>
   </section>
@@ -223,18 +227,20 @@ const corpB = byFile('corporate-ae1a6494.jpg')!;
     .hero-frame :global(.slide) { top: var(--dy, 0%); height: 112%; object-position: var(--fx, 50%) 0 !important; transform-origin: 50% 30%;
       -webkit-mask-image: linear-gradient(180deg, transparent 0, #000 22%); mask-image: linear-gradient(180deg, transparent 0, #000 22%); }
   }
-  /* Slow crossfade with a gentle zoom, like a short video (16s loop, 4s per photo) */
+  /* Slow crossfade with a gentle zoom, like a short video (24s loop, 4s per photo, 6 photos) */
   @media (prefers-reduced-motion: no-preference) {
-    .hero-frame.cycling :global(.slide) { animation: hero-slide 16s linear infinite both; }
-    .hero-frame.cycling :global(.slide:nth-of-type(2)) { animation-delay: -12s; }
-    .hero-frame.cycling :global(.slide:nth-of-type(3)) { animation-delay: -8s; }
-    .hero-frame.cycling :global(.slide:nth-of-type(4)) { animation-delay: -4s; }
+    .hero-frame.cycling :global(.slide) { animation: hero-slide 24s linear infinite both; }
+    .hero-frame.cycling :global(.slide:nth-of-type(2)) { animation-delay: -20s; }
+    .hero-frame.cycling :global(.slide:nth-of-type(3)) { animation-delay: -16s; }
+    .hero-frame.cycling :global(.slide:nth-of-type(4)) { animation-delay: -12s; }
+    .hero-frame.cycling :global(.slide:nth-of-type(5)) { animation-delay: -8s; }
+    .hero-frame.cycling :global(.slide:nth-of-type(6)) { animation-delay: -4s; }
   }
   @keyframes hero-slide {
     0% { opacity: 1; transform: scale(1.08); }
-    25% { opacity: 1; }
-    31% { opacity: 0; transform: scale(1); }
-    94% { opacity: 0; transform: scale(1.08); }
+    16.7% { opacity: 1; }
+    21% { opacity: 0; transform: scale(1); }
+    96% { opacity: 0; transform: scale(1.08); }
     100% { opacity: 1; transform: scale(1.08); }
   }
   .hero-inner { display: grid; gap: 28px; align-items: center; width: min(100% - 2 * var(--gutter), var(--wrap)); }
@@ -266,7 +272,7 @@ const corpB = byFile('corporate-ae1a6494.jpg')!;
      each in a thin dark matte with a hairline frame (same recipe everywhere) */
   .intro-art, .corp-art, .duo { position: relative; isolation: isolate; padding: 0 0 56px; }
   .intro-art :global(.a1), .corp-art :global(.c1), .duo :global(.video-loop:first-child) { width: 78%; aspect-ratio: 4/5; object-fit: cover; border-radius: var(--radius); box-shadow: 0 40px 90px -40px rgba(150, 80, 210, .55); }
-  .intro-art :global(.a2), .corp-art :global(.c2), .duo :global(.video-loop:last-child) { position: absolute; right: 0; bottom: 0; width: 40%; aspect-ratio: 3/4; object-fit: cover; border-radius: var(--radius); border: 6px solid var(--ink); outline: 1px solid rgba(243, 250, 243, .22); outline-offset: -1px; box-shadow: 0 24px 50px -20px rgba(0, 0, 0, .75); }
+  .intro-art :global(.a2), .corp-art :global(.c2), .duo :global(.d2) { position: absolute; right: 0; bottom: 0; width: 40%; aspect-ratio: 3/4; object-fit: cover; border-radius: var(--radius); border: 6px solid var(--ink); outline: 1px solid rgba(243, 250, 243, .22); outline-offset: -1px; box-shadow: 0 24px 50px -20px rgba(0, 0, 0, .75); }
   .intro-art::before, .corp-art::before, .duo::before { content: ''; position: absolute; z-index: -1; top: -12px; left: 12px; width: 78%; aspect-ratio: 4/5; border: 1px solid rgba(233, 166, 255, .28); border-radius: var(--radius); pointer-events: none; }
   .intro-art::after, .corp-art::after, .duo::after { content: '✦'; position: absolute; left: calc(78% + 22px); top: -4px; font-size: 18px; line-height: 1; color: #f2c9ff; text-shadow: 0 0 12px rgba(233, 52, 232, .8); }
 
@@ -276,7 +282,7 @@ const corpB = byFile('corporate-ae1a6494.jpg')!;
   .intro-art { max-width: 560px; }
   .duo { max-width: 560px; }
   .duo :global(.video-loop:first-child) { aspect-ratio: 3/4; }
-  .duo :global(.video-loop:last-child) { aspect-ratio: 9/16; width: 36%; }
+  .duo :global(.d2) { aspect-ratio: 9/16; width: 36%; }
   .intro-art, .corp-art, .duo { margin-inline: auto; width: 100%; }
   .corp-logos { margin-top: clamp(40px, 5vw, 64px); }
   .corp .ticks { margin: 22px 0 0; }

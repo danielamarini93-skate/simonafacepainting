@@ -1,5 +1,12 @@
 [
   {
+    "file": "kids-81d42304.jpg",
+    "category": "kids",
+    "alt": "Pink and purple mermaid crown face paint with a golden shell",
+    "featured": true,
+    "focus": "50% 25%"
+  },
+  {
     "file": "kids-990882ce.jpg",
     "category": "kids",
     "alt": "Golden tiger face paint for a boy's birthday party",
@@ -77,6 +84,26 @@
     "category": "adults",
     "alt": "Painted red rose on the wrist",
     "focus": "50% 55%"
+  },
+  {
+    "file": "glitter-bar-8d090077.jpg",
+    "category": "glitter-bar",
+    "alt": "Simona's glitter bar set up with a light-up mirror and pots of glitter",
+    "focus": "40% 55%"
+  },
+  {
+    "file": "glitter-bar-7aa6f948.jpg",
+    "category": "glitter-bar",
+    "alt": "Gold glitter and gem face art at an evening event",
+    "featured": true,
+    "focus": "45% 40%"
+  },
+  {
+    "file": "glitter-bar-8a80da7a.jpg",
+    "category": "glitter-bar",
+    "alt": "Crystal gem and glitter cheek look at an evening party",
+    "featured": true,
+    "focus": "57% 32%"
   },
   {
     "file": "glitter-bar-642f25d3.jpg",
@@ -390,8 +417,8 @@
   {
     "file": "adults-08ef48cc.jpg",
     "category": "adults",
-    "alt": "Blue geometric face art on an adult guest",
-    "focus": "40% 40%"
+    "alt": "Brand logo painted in blue with purple and teal glitter for a brand activation",
+    "focus": "40% 30%"
   },
   {
     "file": "adults-63c7528d.jpg",
