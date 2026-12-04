@@ -25,5 +25,14 @@
     "category": "seasonal",
     "width": 720,
     "height": 1280
+  },
+  {
+    "id": "butterfly-reveal",
+    "src": "/video/butterfly-reveal.mp4",
+    "poster": "/video/butterfly-reveal.webp",
+    "title": "Red and pink butterfly face paint at a football club family day",
+    "category": "football",
+    "width": 720,
+    "height": 1280
   }
 ]

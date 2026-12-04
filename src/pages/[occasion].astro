@@ -9,6 +9,7 @@ import QuoteButton from '../components/QuoteButton.astro';
 import WaLink from '../components/WaLink.astro';
 import FaqList from '../components/FaqList.astro';
 import Icon from '../components/Icon.astro';
+import VideoLoop from '../components/VideoLoop.astro';
 import { occasions, type Occasion } from '../data/occasions';
 import { pick, byFile } from '../lib/gallery';
 import { site } from '../lib/site';
@@ -38,6 +39,7 @@ const others = occasions.filter((x) => x.slug !== o.slug);
       <aside class="card" data-reveal>
         <p class="eyebrow">Perfect for</p>
         <ul class="good">{o.goodFor.map((g) => <li><Icon name="sparkle" /> {g}</li>)}</ul>
+        {o.video && <VideoLoop id={o.video} class="occ-video" />}
       </aside>
     </div>
   </section>
@@ -95,4 +97,5 @@ const others = occasions.filter((x) => x.slug !== o.slug);
   .pills { list-style: none; margin: 0; padding: 0; display: flex; flex-wrap: wrap; gap: 8px; }
   .pills li { padding: 7px 14px; border-radius: 999px; background: var(--cream); border: 1px solid var(--line); font-size: .92rem; }
   .pills a { text-decoration: none; color: var(--pink-text); }
+  .card :global(.occ-video) { margin-top: 20px; aspect-ratio: 9 / 16; max-height: 520px; }
 </style>

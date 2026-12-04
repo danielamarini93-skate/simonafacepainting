@@ -17,6 +17,7 @@ export interface Occasion {
   waText: string;
   brands?: boolean;        // show the 'Trusted by' client logos
   corporate?: boolean;     // quote button opens the corporate enquiry form
+  video?: string;          // id from videos.json, shown beside the intro
 }
 
 export const occasions: Occasion[] = [
@@ -396,6 +397,7 @@ export const occasions: Occasion[] = [
     gallery: ['football', 'kids', 'glitter-tattoos'],
     brands: true,
     corporate: true,
+    video: 'butterfly-reveal',
     waText: "Hello Simona, I would like a quote for a football / sports event.\nClub / team: \nDate & venue: \nExpected number of fans: ",
   },
   {
