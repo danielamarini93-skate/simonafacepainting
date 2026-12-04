@@ -22,7 +22,7 @@ import { execFileSync } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 
-export const CATEGORIES = ['kids', 'adults', 'glitter-bar', 'glitter-tattoos', 'corporate', 'seasonal'];
+export const CATEGORIES = ['kids', 'adults', 'glitter-bar', 'glitter-tattoos', 'corporate', 'seasonal', 'brand', 'football', 'weddings'];
 
 const DEFAULT_ALT = {
   kids: "Children's face painting design by Simona's Face Painting, London",
@@ -31,6 +31,9 @@ const DEFAULT_ALT = {
   'glitter-tattoos': 'Glitter tattoo design, London',
   corporate: "Simona's Face Painting at a London event",
   seasonal: 'Themed face painting design, London',
+  brand: 'Glitter art at a brand activation, London',
+  football: 'Face painting at a football event, London',
+  weddings: 'Face painting at a wedding, London',
 };
 
 const IMAGE_EXT = new Set(['.heic', '.heif', '.jpg', '.jpeg', '.png', '.webp']);

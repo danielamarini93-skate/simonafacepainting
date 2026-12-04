@@ -42,7 +42,7 @@ describe('slugFor', () => {
     expect(s).not.toMatch(/emily/i);
     expect(s).toMatch(/^kids-[a-z0-9]+$/);
   });
-  it('knows the six categories', () => {
-    expect(CATEGORIES).toEqual(['kids', 'adults', 'glitter-bar', 'glitter-tattoos', 'corporate', 'seasonal']);
+  it('knows every gallery category', () => {
+    expect(CATEGORIES).toEqual(['kids', 'adults', 'glitter-bar', 'glitter-tattoos', 'corporate', 'seasonal', 'brand', 'football', 'weddings']);
   });
 });

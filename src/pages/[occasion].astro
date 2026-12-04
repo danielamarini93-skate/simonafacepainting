@@ -20,7 +20,8 @@ export function getStaticPaths() {
 const { o } = Astro.props as { o: Occasion };
 const path = `/${o.slug}/`;
 const hero = byFile(o.heroImage) ?? pick({ categories: o.gallery, featured: true })[0];
-const photos = pick({ categories: o.gallery, featured: true }).slice(0, 12);
+// the page's categories in the order listed (main category first), featured photos first within each
+const photos = o.gallery.flatMap((c) => pick({ categories: [c], featured: true })).slice(0, 12);
 const faqs = o.faqs.map((f, i) => ({ id: `${o.slug}-${i}`, group: 'Booking' as const, q: f.q, a: [f.a] }));
 const crumbs = [{ name: o.name, path }];
 const others = occasions.filter((x) => x.slug !== o.slug);
