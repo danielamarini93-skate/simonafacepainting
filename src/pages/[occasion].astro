@@ -11,7 +11,7 @@ import FaqList from '../components/FaqList.astro';
 import Icon from '../components/Icon.astro';
 import VideoLoop from '../components/VideoLoop.astro';
 import { occasions, type Occasion } from '../data/occasions';
-import { pick, byFile } from '../lib/gallery';
+import { pick, byFile, blend } from '../lib/gallery';
 import { site } from '../lib/site';
 import { faqSchema, serviceSchema, breadcrumbSchema } from '../lib/schema';
 
@@ -21,8 +21,8 @@ export function getStaticPaths() {
 const { o } = Astro.props as { o: Occasion };
 const path = `/${o.slug}/`;
 const hero = byFile(o.heroImage) ?? pick({ categories: o.gallery, featured: true })[0];
-// the page's categories in the order listed (main category first), featured photos first within each
-const photos = o.gallery.flatMap((c) => pick({ categories: [c], featured: true })).slice(0, 12);
+// main category on every other photo, related categories mixed in between
+const photos = blend(o.gallery, 12).filter((g) => g.file !== o.heroImage);
 const faqs = o.faqs.map((f, i) => ({ id: `${o.slug}-${i}`, group: 'Booking' as const, q: f.q, a: [f.a] }));
 const crumbs = [{ name: o.name, path }];
 const others = occasions.filter((x) => x.slug !== o.slug);

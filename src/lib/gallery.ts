@@ -42,6 +42,35 @@ export function mix(limit?: number): GalleryItem[] {
   return out.slice(0, limit);
 }
 
+/**
+ * Mix a page's categories so it stays varied but on-topic: the first (main)
+ * category takes every other slot, the remaining categories share the rest in
+ * turn. Featured photos come first within each category; `offset` rotates each
+ * list so neighbouring pages don't show the same photos.
+ */
+export function blend(categories: Category[], limit = 12, offset = 0): GalleryItem[] {
+  const lists = categories.map((c) => {
+    const l = pick({ categories: [c], featured: true });
+    const k = l.length ? offset % l.length : 0;
+    return [...l.slice(k), ...l.slice(0, k)];
+  });
+  const [main, ...rest] = lists;
+  const out: GalleryItem[] = [];
+  let m = 0, r = 0, turn = 0;
+  const restLeft = () => rest.some((l) => l.length);
+  while (out.length < limit && (main.length > m || restLeft())) {
+    if (turn % 2 === 0 && main.length > m) out.push(main[m++]);
+    else if (restLeft()) {
+      for (let tries = 0; tries < rest.length; tries++) {
+        const l = rest[r++ % rest.length];
+        if (l.length) { out.push(l.shift()!); break; }
+      }
+    } else if (main.length > m) out.push(main[m++]);
+    turn++;
+  }
+  return out;
+}
+
 /** Where the painted design sits in a photo ("x% y%"), so every crop keeps it in frame. */
 const focusBySrc = new Map(gallery.map((g) => [g.src.src, g.focus]));
 export const focusOf = (img?: ImageMetadata | { src: string } | null): string => (img && focusBySrc.get(img.src)) || '50% 40%';
