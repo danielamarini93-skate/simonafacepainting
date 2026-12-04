@@ -20,7 +20,7 @@ const speeds = [70, 85, 78, 92];
         {[0, 1].map((copy) => line.map((item, i) => (
           <li aria-hidden={copy === 1 ? 'true' : undefined}>
             <a href={fulls.get(item.file)} data-full tabindex={copy === 1 ? -1 : undefined} aria-label={`Enlarge: ${item.alt}`} draggable="false">
-              <Image src={item.src} style={focusStyle(item.src)} alt={copy === 1 ? '' : item.alt} widths={[320, 480]} sizes="180px" loading={copy === 0 && i < eager ? 'eager' : 'lazy'} draggable="false" />
+              <Image src={item.src} style={focusStyle(item.src)} alt={copy === 1 ? '' : item.alt} widths={[360, 540]} sizes="(min-width: 900px) 220px, 180px" loading={copy === 0 && i < eager ? 'eager' : 'lazy'} draggable="false" />
             </a>
           </li>
         )))}
@@ -69,8 +69,8 @@ const speeds = [70, 85, 78, 92];
   @keyframes wall-left { from { transform: translateX(0); } to { transform: translateX(calc(-50% - 5px)); } }
   @keyframes wall-right { from { transform: translateX(calc(-50% - 5px)); } to { transform: translateX(0); } }
   li { flex: none; }
-  a { display: block; height: 150px; border-radius: 8px; overflow: hidden; background: var(--paper); -webkit-tap-highlight-color: transparent; }
-  @media (min-width: 900px) { a { height: 220px; } .track { gap: 14px; } }
+  a { display: block; height: 230px; border-radius: 8px; overflow: hidden; background: var(--paper); -webkit-tap-highlight-color: transparent; }
+  @media (min-width: 900px) { a { height: 260px; } .track { gap: 14px; } }
   a :global(img) { height: 100%; width: auto; display: block; object-fit: cover; -webkit-user-drag: none; user-select: none; transition: transform .5s ease, filter .5s ease; }
   a:hover :global(img) { transform: scale(1.05); }
   a:focus-visible { outline: 2px solid var(--pink-text); outline-offset: -2px; }
