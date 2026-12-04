@@ -17,6 +17,7 @@ export interface Occasion {
   waText: string;
   brands?: boolean;        // show the 'Trusted by' client logos
   corporate?: boolean;     // quote button opens the corporate enquiry form
+  video?: string;          // id from videos.json, shown beside the intro
 }
 
 export const occasions: Occasion[] = [
@@ -43,7 +44,7 @@ export const occasions: Occasion[] = [
       { q: 'Can you match our brand colours or theme?', a: 'Yes. We can create a small menu of designs in [your brand](/brand-activation-glitter-bar/) colours or around your campaign theme.' },
       { q: 'Can you provide paperwork for our venue?', a: 'Yes. We hold [Public Liability Insurance (cover up to £10 million)](/insurance-dbs-safety/) and DBS checks, and can share the details your venue or events team needs when you book.' },
     ],
-    gallery: ['corporate', 'adults', 'glitter-bar'],
+    gallery: ['corporate', 'brand', 'adults', 'glitter-bar'],
     brands: true,
     corporate: true,
     waText: "Hello Simona, I would like a quote for a corporate event.\nCompany / venue: \nDate: \nNumber of guests: ",
@@ -71,7 +72,7 @@ export const occasions: Occasion[] = [
       { q: 'Can the glitter match our brand?', a: 'Yes. Send [your brand](/brand-activation-glitter-bar/) colours or campaign visuals and we’ll design a menu to match.' },
       { q: 'How much does a corporate glitter bar cost?', a: 'Corporate bookings start [from £160](/pricing/). Larger events with several artists are quoted per event.' },
     ],
-    gallery: ['glitter-bar', 'corporate', 'adults'],
+    gallery: ['glitter-bar', 'brand', 'corporate', 'adults'],
     brands: true,
     corporate: true,
     waText: "Hello Simona, I would like a quote for a corporate glitter bar.\nCompany: \nDate & venue: \nNumber of guests: ",
@@ -99,7 +100,7 @@ export const occasions: Occasion[] = [
       { q: 'Is it suitable for adults only?', a: 'It’s designed for [adults](/services/face-painting-children-adults/) and teens; we can add [children’s designs](/services/childrens-face-painting/) on request.' },
       { q: 'How do I book?', a: 'Send us your date, venue and guest numbers and we’ll put together a [tailored quote](/contact/).' },
     ],
-    gallery: ['glitter-bar', 'adults'],
+    gallery: ['glitter-bar', 'adults', 'brand'],
     waText: "Hello Simona, I would like a quote for a luxury glitter bar.\nEvent: \nDate & venue: \nNumber of guests: ",
   },
   {
@@ -109,7 +110,7 @@ export const occasions: Occasion[] = [
     metaTitle: 'Product Launch Entertainment London | Glitter Bar & Face Art',
     metaDescription: 'Product launch entertainment in London: a brand-matched glitter bar and face art station that gives guests something to share. Professional, insured artists.',
     lead: 'A shareable, on-brand moment for your launch.',
-    heroImage: 'glitter-bar-d66ba75d.jpg',
+    heroImage: 'brand-c30b45ed.jpg',
     intro: [
       'A product launch needs a moment guests talk about. A glitter or face art station in your launch colours gives every guest a personalised look and a photo for social media, keeping them at your event for longer.',
       'We work with brands and agencies on the look, timings and set-up, and adapt to press previews, influencer events and public launches.',
@@ -124,7 +125,7 @@ export const occasions: Occasion[] = [
       { q: 'Can you work with our agency?', a: 'Yes. We regularly work with agencies and event teams on timings, briefs and set-up.' },
       { q: 'Can designs reflect our product?', a: 'Yes. We create a menu inspired by your product, packaging or campaign colours.' },
     ],
-    gallery: ['glitter-bar', 'corporate', 'adults'],
+    gallery: ['brand', 'glitter-bar', 'corporate', 'adults'],
     brands: true,
     corporate: true,
     waText: "Hello Simona, I would like a quote for a product launch.\nBrand / agency: \nDate & venue: \nExpected guests: ",
@@ -151,7 +152,7 @@ export const occasions: Occasion[] = [
       { q: 'Is it suitable for an adults-only party?', a: 'Yes. Most of our corporate party guests are [adults](/services/face-painting-children-adults/), who love [glitter looks](/services/glitter-bar-kids-adults/) and elegant face art.' },
       { q: 'How much does it cost?', a: 'Corporate bookings start [from £160](/pricing/), with tailored quotes for longer events or several artists.' },
     ],
-    gallery: ['adults', 'glitter-bar', 'corporate'],
+    gallery: ['adults', 'glitter-bar', 'brand', 'corporate'],
     brands: true,
     corporate: true,
     waText: "Hello Simona, I would like a quote for a corporate party.\nCompany: \nDate & venue: \nNumber of guests: ",
@@ -178,7 +179,7 @@ export const occasions: Occasion[] = [
       { q: 'Can you work outdoors?', a: 'Yes, as long as there’s shade or cover. We can bring a [gazebo](/terms-conditions/).' },
       { q: 'Do you paint adults and children?', a: 'Yes. Glitter for adults, [face painting](/services/face-painting-children-adults/) and [glitter tattoos](/services/glitter-tattoos-children-adults/) for children.' },
     ],
-    gallery: ['adults', 'glitter-bar', 'kids'],
+    gallery: ['adults', 'glitter-bar', 'brand', 'football', 'kids'],
     brands: true,
     corporate: true,
     waText: "Hello Simona, I would like a quote for a summer party.\nCompany: \nDate & venue: \nNumber of guests: ",
@@ -205,7 +206,7 @@ export const occasions: Occasion[] = [
       { q: 'When should we book?', a: 'As soon as you have a date. December weekdays and Fridays book up first.' },
       { q: 'Can you work in a bar or restaurant?', a: 'Yes, we only need a small table, two chairs and good light.' },
     ],
-    gallery: ['adults', 'glitter-bar', 'seasonal'],
+    gallery: ['adults', 'glitter-bar', 'seasonal', 'brand'],
     brands: true,
     corporate: true,
     waText: "Hello Simona, I would like a quote for a Christmas party.\nCompany: \nDate & venue: \nNumber of guests: ",
@@ -217,7 +218,7 @@ export const occasions: Occasion[] = [
     metaTitle: 'Halloween Glitter Bar London | Spooky Glitter & Gems',
     metaDescription: 'A Halloween glitter bar in London: black and purple glitter, spider-web gems, UV looks and spooky sparkle for Halloween parties, bars and corporate events.',
     lead: 'Spooky sparkle: black glitter, webs, gems and UV looks.',
-    heroImage: 'seasonal-9f5c90a4.jpg',
+    heroImage: 'seasonal-bfbad39f.jpg',
     intro: [
       'Not everyone wants a full Halloween face. Our Halloween glitter bar gives guests spooky-glam looks: black and purple glitter, spider-web gems, bat placements and UV-reactive sparkle that glows under party lights.',
       'It’s popular at bars, venues, corporate Halloween parties and adult house parties, and pairs perfectly with our Halloween face painting.',
@@ -258,7 +259,7 @@ export const occasions: Occasion[] = [
       { q: 'How much does a birthday party face painter cost?', a: 'Private parties start [from £130](/pricing/), including all paints and glitter.' },
       { q: 'What age is face painting for?', a: 'From age 3. Younger [children](/services/childrens-face-painting/) can have a small design on the hand or arm.' },
     ],
-    gallery: ['kids', 'glitter-tattoos'],
+    gallery: ['kids', 'glitter-tattoos', 'football', 'adults'],
     waText: "Hello Simona, I would like a quote for a birthday party.\nDate: \nArea / postcode: \nNumber of children: ",
   },
   {
@@ -283,7 +284,7 @@ export const occasions: Occasion[] = [
       { q: 'Can you paint adults as well as children?', a: 'Yes. [Adults](/services/face-painting-children-adults/) usually choose glitter or elegant face art.' },
       { q: 'How much does it cost?', a: 'Private parties start [from £130](/pricing/), including all materials.' },
     ],
-    gallery: ['adults', 'kids', 'glitter-bar'],
+    gallery: ['adults', 'kids', 'glitter-bar', 'brand'],
     waText: "Hello Simona, I would like a quote for a private party.\nOccasion: \nDate: \nArea / postcode: \nNumber of guests: ",
   },
   {
@@ -309,7 +310,7 @@ export const occasions: Occasion[] = [
       { q: 'How many guests can you do per hour?', a: 'Around [12–20 quick glitter looks per artist per hour](/pricing/), depending on the design. We can bring several artists for busy activations.' },
       { q: 'Is the glitter safe and eco-friendly?', a: 'We use cosmetic-grade, [biodegradable glitter](/insurance-dbs-safety/) and professional skin-safe products, and we’re fully insured.' },
     ],
-    gallery: ['glitter-bar', 'adults', 'corporate'],
+    gallery: ['brand', 'glitter-bar', 'corporate'],
     brands: true,
     corporate: true,
     waText: "Hello Simona, I would like a quote for a brand activation.\nBrand / agency: \nDate & venue: \nExpected footfall: ",
@@ -337,7 +338,7 @@ export const occasions: Occasion[] = [
       { q: 'Can you stay all day?', a: 'Yes. Full-day bookings are popular for shopping centres; we’ll plan short breaks around your busiest times.' },
       { q: 'Can we offer it free to customers?', a: 'Yes. Most stores pay a fixed fee so it’s free for families. We’re also happy to work [pay-per-face](/festival-glitter-bar/).' },
     ],
-    gallery: ['corporate', 'kids', 'glitter-tattoos'],
+    gallery: ['corporate', 'brand', 'kids', 'glitter-tattoos'],
     brands: true,
     corporate: true,
     waText: "Hello Simona, I would like a quote for an in-store event.\nStore / centre: \nDate: \nHours: ",
@@ -365,7 +366,7 @@ export const occasions: Occasion[] = [
       { q: 'Can you work outdoors?', a: 'Yes, as long as there’s a covered area. We can bring a [gazebo](/terms-conditions/) if you ask in advance.' },
       { q: 'How much does it cost?', a: 'Corporate bookings start [from £160](/pricing/). Bigger events with several artists are quoted per event.' },
     ],
-    gallery: ['corporate', 'kids', 'glitter-tattoos'],
+    gallery: ['corporate', 'kids', 'football', 'brand', 'glitter-tattoos'],
     brands: true,
     corporate: true,
     waText: "Hello Simona, I would like a quote for a family fun day.\nCompany: \nDate & venue: \nExpected number of children: ",
@@ -377,7 +378,7 @@ export const occasions: Occasion[] = [
     metaTitle: 'Football Face Paint London | Sports Clubs & Match Days',
     metaDescription: 'Football face paint and glitter for football clubs, sports teams, match days, fan zones and family days in London. Club colours, crests and England flags by a professional face painter.',
     lead: 'Club colours, flags and crests for match days and fan zones.',
-    heroImage: 'kids-3d122dfd.jpg',
+    heroImage: 'football-c2827094.jpg',
     intro: [
       'Simona works with football clubs and sports teams across London, painting fans on match days, at fan zones, club open days and community events. Club colours, flags, crests and cheek stripes go on fast, so the queue keeps moving before kick-off.',
       'We paint England flags and team colours for big tournaments, glitter looks in club colours for women’s and girls’ football, and face painting for players’ family days and end-of-season parties.',
@@ -393,9 +394,10 @@ export const occasions: Occasion[] = [
       { q: 'Can you paint our club crest?', a: 'Yes. [Send us](/contact/) your crest and colours before the event and we’ll create a simple, fast version to paint.' },
       { q: 'Do you work with clubs and foundations?', a: 'Yes, we work with football clubs and sports teams in London, from first-team match days to community and foundation events.' },
     ],
-    gallery: ['corporate', 'kids', 'glitter-tattoos'],
+    gallery: ['football', 'kids', 'brand', 'glitter-tattoos'],
     brands: true,
     corporate: true,
+    video: 'butterfly-reveal',
     waText: "Hello Simona, I would like a quote for a football / sports event.\nClub / team: \nDate & venue: \nExpected number of fans: ",
   },
   {
@@ -421,7 +423,7 @@ export const occasions: Occasion[] = [
       { q: 'Do you bring your own gazebo?', a: 'Yes, we can bring a [gazebo](/terms-conditions/), tables, chairs and lighting if requested in advance.' },
       { q: 'Is your glitter biodegradable?', a: 'Yes. We use [eco-friendly](/insurance-dbs-safety/), cosmetic-grade biodegradable glitter.' },
     ],
-    gallery: ['glitter-bar', 'adults'],
+    gallery: ['glitter-bar', 'adults', 'brand', 'glitter-tattoos'],
     waText: "Hello Simona, I would like a quote for a festival.\nFestival: \nDates: \nExpected attendance: ",
   },
   {
@@ -447,7 +449,7 @@ export const occasions: Occasion[] = [
       { q: 'Can you come to our Airbnb?', a: 'Yes. We come to homes, Airbnbs, bars and venues. Just send us the address and time.' },
       { q: 'How much does it cost?', a: 'Private bookings start [from £130](/pricing/). Tell us your group size and we’ll send [a quote](/contact/).' },
     ],
-    gallery: ['glitter-bar', 'adults'],
+    gallery: ['glitter-bar', 'adults', 'brand'],
     waText: "Hello Simona, I would like a glitter bar for a hen party.\nDate: \nArea / venue: \nNumber of guests: ",
   },
   {
@@ -473,7 +475,7 @@ export const occasions: Occasion[] = [
       { q: 'Can you put glitter in hair?', a: 'Yes, [glitter roots](/services/glitter-bar-kids-adults/) and braids are some of our most popular looks.' },
       { q: 'How much does it cost?', a: 'Private parties start [from £130](/pricing/). [Message us](/contact/) with your date and number of guests.' },
     ],
-    gallery: ['glitter-bar'],
+    gallery: ['glitter-bar', 'brand', 'adults'],
     waText: "Hello Simona, I would like a glitter bar for a teen party.\nDate: \nArea / venue: \nNumber of guests: ",
   },
   {
@@ -525,7 +527,7 @@ export const occasions: Occasion[] = [
       { q: 'Can you work pay-per-face?', a: 'Yes. Pay-per-face and other monetised set-ups can be arranged in advance.' },
       { q: 'What do you need on the day?', a: 'A covered spot if it’s outdoors and good light. We can bring a [gazebo](/terms-conditions/), table and chairs if needed.' },
     ],
-    gallery: ['kids', 'glitter-tattoos'],
+    gallery: ['kids', 'glitter-tattoos', 'football'],
     waText: "Hello Simona, I would like a quote for a school fair / fun day.\nSchool or event: \nDate: \nExpected number of children: ",
   },
   {
@@ -550,7 +552,7 @@ export const occasions: Occasion[] = [
       { q: 'When should I book for Easter?', a: 'Easter weekend and the school holidays book up early, so message us as soon as you have a date.' },
       { q: 'Can you work at a garden centre or shop?', a: 'Yes. We work at garden centres, cafés and shopping centres, often for the whole day.' },
     ],
-    gallery: ['kids', 'glitter-tattoos'],
+    gallery: ['kids', 'glitter-tattoos', 'seasonal'],
     waText: "Hello Simona, I would like a quote for an Easter event.\nDate: \nVenue / area: \nNumber of children: ",
   },
   {
@@ -575,7 +577,7 @@ export const occasions: Occasion[] = [
       { q: 'Can you paint all the Pride flags?', a: 'Yes. [Tell us](/contact/) which flags and colours you’d like and we’ll include them on the menu.' },
       { q: 'Do you work at office Pride events?', a: 'Yes, corporate bookings start [from £160](/pricing/) and we can bring several artists.' },
     ],
-    gallery: ['adults', 'glitter-bar', 'glitter-tattoos'],
+    gallery: ['adults', 'glitter-bar', 'brand', 'glitter-tattoos'],
     brands: true,
     corporate: true,
     waText: "Hello Simona, I would like a quote for a Pride event.\nDate: \nVenue / company: \nNumber of guests: ",
@@ -602,7 +604,7 @@ export const occasions: Occasion[] = [
       { q: 'Is it suitable during pregnancy?', a: 'We use professional cosmetic-grade products applied to the skin only. If you have any concerns, check with your midwife first.' },
       { q: 'How much does it cost?', a: 'Private bookings start [from £130](/pricing/). Tell us your guest numbers for [a quote](/contact/).' },
     ],
-    gallery: ['glitter-bar', 'adults'],
+    gallery: ['glitter-bar', 'adults', 'glitter-tattoos'],
     waText: "Hello Simona, I would like a glitter bar for a baby shower.\nDate: \nArea / venue: \nNumber of guests: ",
   },
   {
@@ -637,7 +639,7 @@ export const occasions: Occasion[] = [
     metaTitle: 'Halloween Face Painter London | Spooky Face Painting',
     metaDescription: 'Spooky Halloween face painting in London: skeletons, witches, scars, spiders and Day of the Dead sugar skulls for parties, venues and events. Book early for October.',
     lead: 'Spooky, sweet or seriously scary, for kids and grown-ups.',
-    heroImage: 'kids-1d35cbd6.jpg',
+    heroImage: 'seasonal-4c388f86.jpg',
     intro: [
       'For Halloween we paint everything from cute pumpkins and friendly ghosts for little ones to skeletons, witches, spider webs and realistic special-effects scars for adults.',
       'October weekends fill up fast, so message us early for Halloween parties, venue events and trick-or-treat gatherings.',
@@ -653,7 +655,7 @@ export const occasions: Occasion[] = [
       { q: 'Do you do scary designs for adults?', a: 'Yes, including special-effects scars and wounds, skeletons and sugar skulls. Full-face SFX takes longer, so tell us when you book.' },
       { q: 'Are the designs suitable for young children?', a: 'Yes. Little ones can choose friendly designs like pumpkins, bats, cats and ghosts.' },
     ],
-    gallery: ['seasonal'],
+    gallery: ['seasonal', 'kids'],
     waText: "Hello Simona, I would like a quote for a Halloween event.\nDate: \nArea / venue: \nNumber of guests: ",
   },
   {
@@ -678,7 +680,7 @@ export const occasions: Occasion[] = [
       { q: 'When should I book for Christmas?', a: 'As early as you can. December weekends and the last school week before the holidays book up first.' },
       { q: 'Do you do Christmas staff parties?', a: 'Yes. Glitter looks and festive face art work really well for [adults](/services/face-painting-children-adults/) at staff parties.' },
     ],
-    gallery: ['seasonal', 'kids'],
+    gallery: ['seasonal', 'kids', 'glitter-bar'],
     waText: "Hello Simona, I would like a quote for a Christmas event.\nDate: \nArea / venue: \nNumber of guests: ",
   },
 ];

@@ -11,7 +11,7 @@ import Logos from '../components/Logos.astro';
 import { areas, getArea, type Area } from '../data/areas';
 import { services } from '../data/services';
 import { pricing } from '../data/content';
-import { mix, pick } from '../lib/gallery';
+import { mix, pick, blend } from '../lib/gallery';
 import { site } from '../lib/site';
 import { spotlights } from '../data/area-spotlights';
 import { linkify } from '../lib/links';
@@ -25,9 +25,12 @@ const { area: a, index } = Astro.props as { area: Area; index: number };
 const path = `/face-painter-${a.slug}/`;
 const hero = pick({ categories: [a.photo], featured: true })[index % 3] ?? pick({ categories: [a.photo] })[0];
 // a different selection of photos on each area page
+// business districts lead with brand & corporate work; other areas get a rotating mix of everything
 const all = mix();
 const start = (index * 7) % all.length;
-const photos = [...all.slice(start), ...all.slice(0, start)].slice(0, 8);
+const photos = a.corporate
+  ? blend(['brand', 'glitter-bar', 'corporate', 'adults', 'football', 'kids'], 8, index)
+  : [...all.slice(start), ...all.slice(0, start)].slice(0, 8);
 const near = a.nearby.map(getArea).filter(Boolean) as Area[];
 const outside = a.region === 'Surrey' || a.region === 'Essex';
 const sp = spotlights[a.slug];

@@ -10,7 +10,7 @@ import TrustStrip from '../../components/TrustStrip.astro';
 import Icon from '../../components/Icon.astro';
 import { services, type Service } from '../../data/services';
 import { getFaqs } from '../../data/content';
-import { pick, byFile } from '../../lib/gallery';
+import { pick, byFile, blend } from '../../lib/gallery';
 import { serviceSchema, faqSchema, breadcrumbSchema } from '../../lib/schema';
 
 export function getStaticPaths() {
@@ -18,7 +18,7 @@ export function getStaticPaths() {
 }
 const { service: s } = Astro.props as { service: Service };
 const path = `/services/${s.slug}/`;
-const photos = pick({ categories: s.gallery, featured: true });
+const photos = blend(s.gallery, 16);
 const hero = byFile(s.heroImage) ?? photos[0];
 const faqs = getFaqs(s.faqIds);
 const crumbs = [{ name: 'Services', path: '/services/' }, { name: s.name, path }];
