@@ -13,7 +13,7 @@ const items = [...gallery].sort((a, b) => Number(!!b.featured) - Number(!!a.feat
   <PageHero compact title="Gallery" lead="Real designs from London parties and events. Tap a photo to see it larger." crumbs={[{ name: 'Gallery', path: '/gallery/' }]} cta={false} />
   <section class="section grid-section">
     <div class="wrap">
-      <div class="center head"><p class="eyebrow">Every design</p><h2>Browse by style</h2></div>
+      <h2 class="sr-only">Browse by style</h2>
       <GalleryGrid items={items} filters eager={4} order={CATEGORY_ORDER} />
     </div>
   </section>
@@ -31,7 +31,6 @@ const items = [...gallery].sort((a, b) => Number(!!b.featured) - Number(!!a.feat
 <style>
   .head { margin-bottom: 40px; }
   .grid-section { padding-top: 24px; }
-  .grid-section .head { margin-bottom: 28px; }
   .vids { list-style: none; margin: 0; padding: 0; display: grid; gap: 18px; grid-template-columns: repeat(auto-fit, minmax(min(100%, 240px), 1fr)); max-width: 960px; margin-inline: auto; }
   .vids :global(.video-loop) { aspect-ratio: 9/16; }
   .vids p { margin: 10px 0 0; font-size: .92rem; color: var(--muted-on-dark); text-align: center; }
