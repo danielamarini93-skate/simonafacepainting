@@ -122,7 +122,7 @@ const waText = `Hello Simona, I would like a quote for an event in ${a.name}.\nD
     <div class="wrap">
       <div class="center head"><p class="eyebrow">Prices</p><h2>Face painting prices in {a.name}</h2></div>
       <ul class="prices">
-        {pricing.map((p) => <li class="card"><span class="p-name">{p.name}</span><span class="p-price"><small>from</small> £{p.price}</span><span class="muted">{p.text}</span></li>)}
+        {pricing.map((p) => <li class="card"><span class="p-name">{p.name}</span><span class="p-price"><small>from</small> £{p.price}{p.per && <small> {p.per}</small>}</span><span class="muted">{p.text}</span></li>)}
       </ul>
       <p class="center"><a href="/pricing/">Full pricing details →</a></p>
     </div>

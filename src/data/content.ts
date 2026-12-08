@@ -26,7 +26,7 @@ export const trust = [
 
 export const pricing = [
   { name: 'Private Parties', price: 130, text: 'Birthdays, christenings and family celebrations at home or at your venue.', popular: true },
-  { name: 'Corporate Events', price: 160, text: 'Staff parties, family fun days, brand activations and store events.' },
+  { name: 'Corporate Events', price: 180, per: 'for 2 hours', text: 'Staff parties, family fun days, brand activations and store events.' },
 ];
 
 export const boroughs = [
@@ -39,7 +39,7 @@ export const towns = ['Walton-on-Thames', 'Esher', 'Weybridge', 'Twickenham', 'D
 
 export interface Faq { id: string; q: string; a: string[]; group: 'Booking' | 'On the day' | 'Safety & products'; }
 export const faqs: Faq[] = [
-  { id: 'cost', group: 'Booking', q: 'How much does a face painter cost?', a: ['Hiring a face painter in London starts from £130 for [private parties](/private-party-face-painting/) and £160 for [corporate events](/corporate-event-face-painting/), including all paints, glitter and materials. The final price depends on how long you need us, the number of artists and your location. See our [pricing](/pricing/) for details.'] },
+  { id: 'cost', group: 'Booking', q: 'How much does a face painter cost?', a: ['Hiring a face painter in London starts from £130 for [private parties](/private-party-face-painting/) and £180 for 2 hours at [corporate events](/corporate-event-face-painting/), including all paints, glitter and materials. The final price depends on how long you need us, the number of artists and your location. See our [pricing](/pricing/) for details.'] },
   { id: 'minimum-booking', group: 'Booking', q: 'How long can I book for?', a: ['Bookings start from 1 hour, with [prices from £130](/pricing/). For bigger groups we’ll recommend how long to book so everyone gets painted.'] },
   { id: 'faces-per-hour', group: 'Booking', q: 'How many faces can you paint per hour?', a: ['Around 10 faces per hour for detailed designs (about 3–4 minutes each). For busier events we offer simplified designs of about 2 minutes each, so up to 15 faces per hour. For large events we can bring multiple artists.', 'These are estimates: the real number depends on how complex the designs are and how busy the event is.'] },
   { id: 'planning', group: 'Booking', q: 'How long should I book for?', a: ['It depends on the number of guests and how detailed the designs are. To avoid queues or disappointment, plan for the maximum number of people who may want to be painted. Tell us your guest numbers on WhatsApp or through our [contact form](/contact/) and we’ll recommend the right length.'] },
