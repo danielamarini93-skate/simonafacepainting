@@ -18,7 +18,7 @@ export function getStaticPaths() {
 }
 const { service: s } = Astro.props as { service: Service };
 const path = `/services/${s.slug}/`;
-const photos = blend(s.gallery, 16);
+const photos = blend(s.gallery, 24).filter((g) => !s.exclude?.includes(g.file)).slice(0, 16);
 const hero = byFile(s.heroImage) ?? photos[0];
 const faqs = getFaqs(s.faqIds);
 const crumbs = [{ name: 'Services', path: '/services/' }, { name: s.name, path }];

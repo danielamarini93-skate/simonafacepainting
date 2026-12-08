@@ -40,7 +40,7 @@ export const occasions: Occasion[] = [
     ],
     goodFor: ['Staff & Christmas parties', 'Family fun days', 'Store openings & in-store events', 'Brand activations & PR launches', 'Summer parties & festivals', 'Trade shows & exhibitions'],
     faqs: [
-      { q: 'How much does corporate face painting cost?', a: 'Corporate bookings start [from £160](/pricing/). Larger events with several artists are quoted per event. [Message us](/contact/) with your date, venue and guest numbers.' },
+      { q: 'How much does corporate face painting cost?', a: 'Corporate bookings start [from £180](/pricing/) (minimum 2 hours). Larger events with several artists are quoted per event. [Message us](/contact/) with your date, venue and guest numbers.' },
       { q: 'Can you match our brand colours or theme?', a: 'Yes. We can create a small menu of designs in [your brand](/brand-activation-glitter-bar/) colours or around your campaign theme.' },
       { q: 'Can you provide paperwork for our venue?', a: 'Yes. We hold [Public Liability Insurance (cover up to £10 million)](/insurance-dbs-safety/) and DBS checks, and can share the details your venue or events team needs when you book.' },
     ],
@@ -70,9 +70,9 @@ export const occasions: Occasion[] = [
     faqs: [
       { q: 'How many guests can the glitter bar serve?', a: 'Each artist completes around [12–20 glitter looks an hour](/pricing/). We’ll recommend the right number of artists for your guest list.' },
       { q: 'Can the glitter match our brand?', a: 'Yes. Send [your brand](/brand-activation-glitter-bar/) colours or campaign visuals and we’ll design a menu to match.' },
-      { q: 'How much does a corporate glitter bar cost?', a: 'Corporate bookings start [from £160](/pricing/). Larger events with several artists are quoted per event.' },
+      { q: 'How much does a corporate glitter bar cost?', a: 'Corporate bookings start [from £180](/pricing/) (minimum 2 hours). Larger events with several artists are quoted per event.' },
     ],
-    gallery: ['glitter-bar', 'brand', 'corporate', 'adults'],
+    gallery: ['glitter-bar', 'brand'],
     brands: true,
     corporate: true,
     waText: "Hello Simona, I would like a quote for a corporate glitter bar.\nCompany: \nDate & venue: \nNumber of guests: ",
@@ -100,7 +100,7 @@ export const occasions: Occasion[] = [
       { q: 'Is it suitable for adults only?', a: 'It’s designed for [adults](/services/face-painting-children-adults/) and teens; we can add [children’s designs](/services/childrens-face-painting/) on request.' },
       { q: 'How do I book?', a: 'Send us your date, venue and guest numbers and we’ll put together a [tailored quote](/contact/).' },
     ],
-    gallery: ['glitter-bar', 'adults', 'brand'],
+    gallery: ['glitter-bar', 'brand'],
     waText: "Hello Simona, I would like a quote for a luxury glitter bar.\nEvent: \nDate & venue: \nNumber of guests: ",
   },
   {
@@ -150,7 +150,7 @@ export const occasions: Occasion[] = [
     goodFor: ['Office parties', 'Team celebrations', 'Client events', 'Awards nights', 'Rooftop & bar events'],
     faqs: [
       { q: 'Is it suitable for an adults-only party?', a: 'Yes. Most of our corporate party guests are [adults](/services/face-painting-children-adults/), who love [glitter looks](/services/glitter-bar-kids-adults/) and elegant face art.' },
-      { q: 'How much does it cost?', a: 'Corporate bookings start [from £160](/pricing/), with tailored quotes for longer events or several artists.' },
+      { q: 'How much does it cost?', a: 'Corporate bookings start [from £180](/pricing/) (minimum 2 hours), with tailored quotes for longer events or several artists.' },
     ],
     gallery: ['adults', 'glitter-bar', 'brand', 'corporate'],
     brands: true,
@@ -233,7 +233,7 @@ export const occasions: Occasion[] = [
       { q: 'Do you have UV glitter?', a: 'Yes, we can bring UV-reactive looks for dark venues.' },
       { q: 'Can you combine glitter and face painting?', a: 'Yes. Many events book both: glitter for adults and [Halloween](/halloween-face-painting-london/) [face painting](/services/face-painting-children-adults/) for anyone who wants the full look.' },
     ],
-    gallery: ['seasonal', 'glitter-bar'],
+    gallery: ['glitter-bar', 'brand'],
     waText: "Hello Simona, I would like a quote for a Halloween glitter bar.\nDate: \nVenue: \nNumber of guests: ",
   },
   {
@@ -364,7 +364,7 @@ export const occasions: Occasion[] = [
     faqs: [
       { q: 'How many artists do we need?', a: 'Each artist paints about [10–15 children an hour](/pricing/). [Tell us](/contact/) your expected numbers and we’ll recommend the right team.' },
       { q: 'Can you work outdoors?', a: 'Yes, as long as there’s a covered area. We can bring a [gazebo](/terms-conditions/) if you ask in advance.' },
-      { q: 'How much does it cost?', a: 'Corporate bookings start [from £160](/pricing/). Bigger events with several artists are quoted per event.' },
+      { q: 'How much does it cost?', a: 'Corporate bookings start [from £180](/pricing/) (minimum 2 hours). Bigger events with several artists are quoted per event.' },
     ],
     gallery: ['corporate', 'kids', 'football', 'brand', 'glitter-tattoos'],
     brands: true,
@@ -575,7 +575,7 @@ export const occasions: Occasion[] = [
     goodFor: ['Pride events', 'Company Pride celebrations', 'Bars & venues', 'Festivals', 'Community events'],
     faqs: [
       { q: 'Can you paint all the Pride flags?', a: 'Yes. [Tell us](/contact/) which flags and colours you’d like and we’ll include them on the menu.' },
-      { q: 'Do you work at office Pride events?', a: 'Yes, corporate bookings start [from £160](/pricing/) and we can bring several artists.' },
+      { q: 'Do you work at office Pride events?', a: 'Yes, corporate bookings start [from £180](/pricing/) (minimum 2 hours) and we can bring several artists.' },
     ],
     gallery: ['adults', 'glitter-bar', 'brand', 'glitter-tattoos'],
     brands: true,
