@@ -87,7 +87,7 @@ export const services: Service[] = [
       { title: 'Fast & sociable', text: 'Quick to apply, perfect for queues of excited guests and a brilliant photo moment.' },
     ],
     idealFor: ['Weddings & hen parties', 'Festivals', 'Teen & adult birthdays (7+)', 'Corporate events & launches', 'Pride celebrations'],
-    gallery: ['glitter-bar', 'brand', 'adults'],
+    gallery: ['glitter-bar', 'brand'],
     faqIds: ['eco', 'products', 'outdoor'],
   },
   {

@@ -72,7 +72,7 @@ export const occasions: Occasion[] = [
       { q: 'Can the glitter match our brand?', a: 'Yes. Send [your brand](/brand-activation-glitter-bar/) colours or campaign visuals and we’ll design a menu to match.' },
       { q: 'How much does a corporate glitter bar cost?', a: 'Corporate bookings start [from £160](/pricing/). Larger events with several artists are quoted per event.' },
     ],
-    gallery: ['glitter-bar', 'brand', 'corporate', 'adults'],
+    gallery: ['glitter-bar', 'brand'],
     brands: true,
     corporate: true,
     waText: "Hello Simona, I would like a quote for a corporate glitter bar.\nCompany: \nDate & venue: \nNumber of guests: ",
@@ -100,7 +100,7 @@ export const occasions: Occasion[] = [
       { q: 'Is it suitable for adults only?', a: 'It’s designed for [adults](/services/face-painting-children-adults/) and teens; we can add [children’s designs](/services/childrens-face-painting/) on request.' },
       { q: 'How do I book?', a: 'Send us your date, venue and guest numbers and we’ll put together a [tailored quote](/contact/).' },
     ],
-    gallery: ['glitter-bar', 'adults', 'brand'],
+    gallery: ['glitter-bar', 'brand'],
     waText: "Hello Simona, I would like a quote for a luxury glitter bar.\nEvent: \nDate & venue: \nNumber of guests: ",
   },
   {
@@ -233,7 +233,7 @@ export const occasions: Occasion[] = [
       { q: 'Do you have UV glitter?', a: 'Yes, we can bring UV-reactive looks for dark venues.' },
       { q: 'Can you combine glitter and face painting?', a: 'Yes. Many events book both: glitter for adults and [Halloween](/halloween-face-painting-london/) [face painting](/services/face-painting-children-adults/) for anyone who wants the full look.' },
     ],
-    gallery: ['seasonal', 'glitter-bar'],
+    gallery: ['glitter-bar', 'brand'],
     waText: "Hello Simona, I would like a quote for a Halloween glitter bar.\nDate: \nVenue: \nNumber of guests: ",
   },
   {
