@@ -17,6 +17,10 @@ const seasonalEvents = pick(['halloween-face-painting-london', 'halloween-glitte
     <div>
       <a class="brand" href="/" aria-label="Simona's Face Painting, home"><Image src={logo} alt="Simona's Face Painting logo" widths={[200, 400]} sizes="200px" format="webp" /></a>
       <p class="muted-dark">Face painting, glitter bar & glitter tattoos for children and adults across London and the surrounding areas.</p>
+      <ul class="reach">
+        <li><a href={site.phoneHref}><Icon name="phone" /> {site.phoneDisplay}</a></li>
+        <li><a href={`mailto:${site.email}`}><Icon name="mail" /> {site.email}</a></li>
+      </ul>
       <div class="social">
         <a href={site.instagram} target="_blank" rel="noopener" aria-label="Instagram"><Icon name="instagram" /></a>
         <a href={site.facebook} target="_blank" rel="noopener" aria-label="Facebook"><Icon name="facebook" /></a>
@@ -96,6 +100,10 @@ const seasonalEvents = pick(['halloween-face-painting-london', 'halloween-glitte
   a:hover { opacity: 1; color: #fff; text-decoration: underline; text-underline-offset: 4px; }
   .contact a, .contact span { display: inline-flex; gap: 10px; align-items: center; overflow-wrap: anywhere; font-size: .95rem; }
   .contact :global(svg) { width: 18px; height: 18px; flex: none; }
+  .reach { list-style: none; margin: 16px 0 0; padding: 0; display: grid; gap: 8px; }
+  .reach a { display: inline-flex; align-items: center; gap: 10px; color: var(--pearl); font-size: .98rem; word-break: break-all; }
+  .reach a:hover { color: var(--pink-text); text-decoration: none; }
+  .reach :global(svg) { width: 18px; height: 18px; flex: none; color: var(--pink-text); }
   .social { display: flex; gap: 10px; margin-top: 18px; }
   .social a { width: 44px; height: 44px; display: grid; place-items: center; border-radius: 50%; border: 1px solid var(--line-dark); opacity: 1; }
   .social a:hover { background: var(--pink); border-color: var(--pink); text-decoration: none; }
