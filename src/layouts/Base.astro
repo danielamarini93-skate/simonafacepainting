@@ -37,7 +37,8 @@ const allSchema = [businessSchema(), ...schema];
 const trail = (schema.find((s: any) => s['@type'] === 'BreadcrumbList') as any)?.itemListElement?.map((it: any) => ({ name: it.name, path: new URL(it.item).pathname })) ?? [];
 const cfToken = import.meta.env.PUBLIC_CF_BEACON_TOKEN;
 const gscToken = import.meta.env.PUBLIC_GSC_VERIFICATION;
-const ga4 = import.meta.env.PUBLIC_GA4_ID; // e.g. G-XXXXXXX; analytics only load after consent
+// Google Analytics 4 (Simona's property). Loads only on the real domain and only after consent.
+const ga4 = import.meta.env.PUBLIC_GA4_ID || 'G-DE8QWBQ556';
 ---
 <!doctype html>
 <html lang="en-GB">
@@ -138,6 +139,7 @@ const ga4 = import.meta.env.PUBLIC_GA4_ID; // e.g. G-XXXXXXX; analytics only loa
     {ga4 && (
       <script is:inline define:vars={{ ga4 }}>
         (function () {
+          if (!/(^|\.)simonafacepainting\.co\.uk$/.test(location.hostname)) return; // keep previews out of the stats
           var KEY = 'sfp-consent', box = document.querySelector('[data-consent]');
           function load() {
             var s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ga4; document.head.appendChild(s);
