@@ -12,6 +12,8 @@ export interface Service {
   idealFor: string[];
   sections?: { heading: string; text: string[] }[];
   gallery: Category[];
+  /** photos to leave out of this page's gallery even though their category is listed */
+  exclude?: string[];
   heroImage: string;
   video?: 'tiger' | 'music-face' | 'butterfly';
   faqIds?: string[];
@@ -109,7 +111,8 @@ export const services: Service[] = [
       { title: 'Great for big numbers', text: 'Fast to apply, so ideal alongside face painting to keep queues moving.' },
     ],
     idealFor: ['School fairs & fêtes', 'Festivals', 'Corporate family days', 'Birthday parties', 'Sports clubs & community events'],
-    gallery: ['glitter-tattoos', 'brand', 'kids'],
+    gallery: ['glitter-tattoos', 'brand'],
+    exclude: ['adults-08ef48cc.jpg'], // painted logo, not a glitter tattoo
     faqIds: ['products', 'skin', 'monetised'],
   },
   {
