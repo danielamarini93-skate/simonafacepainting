@@ -181,11 +181,16 @@ const ga4 = import.meta.env.PUBLIC_GA4_ID || 'G-DE8QWBQ556';
   /* Home page: the hero's own button is the WhatsApp at the top, so the bar waits */
   body.home-hero:not(.scrolled-past) .header-cta { display: none; }
   .wa-fab svg { width: 30px; height: 30px; }
-  .consent { position: relative; z-index: 60; display: flex; flex-wrap: wrap; gap: 10px 16px; align-items: center; justify-content: center; padding: 12px var(--gutter); background: var(--ink-2); border-bottom: 1px solid var(--line-dark); font-size: .9rem; }
+  .consent { position: fixed; left: 12px; right: 12px; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 70; max-width: 720px; margin-inline: auto; display: flex; flex-wrap: wrap; gap: 12px 16px; align-items: center; justify-content: center; padding: 16px 18px; background: var(--ink-2); border: 1px solid var(--line-dark); border-radius: 12px; box-shadow: 0 12px 40px rgba(0,0,0,.55); font-size: .9rem; text-align: center; animation: consent-up .4s ease both; }
+  @keyframes consent-up { from { transform: translateY(24px); opacity: 0; } }
+  @media (prefers-reduced-motion: reduce) { .consent { animation: none; } }
+  .consent div .btn { flex: 1 1 0; }
+  @media (min-width: 700px) { .consent { text-align: left; flex-wrap: nowrap; } .consent div .btn { flex: none; } }
   .consent[hidden] { display: none; }
   .consent p { margin: 0; }
   .consent a { color: var(--pink-text); }
-  .consent div { display: flex; gap: 8px; }
+  .consent div { display: flex; gap: 8px; width: 100%; }
+  @media (min-width: 700px) { .consent div { width: auto; } }
   .consent .btn { min-height: 40px; padding: .5em 1.1em; font-size: .85rem; }
   @media (min-width: 1080px) {
     .wa-fab { display: none; }
