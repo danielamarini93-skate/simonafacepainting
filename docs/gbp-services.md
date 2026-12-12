@@ -32,3 +32,32 @@ Branded glitter tattoos, custom stencils and glitter bar looks in your brand col
 
 ## Halloween & Christmas events
 Seasonal face painting and glitter for parties, schools, shopping centres and work events. Spooky skulls, pumpkins, reindeer, snowflakes and festive sparkle for kids and adults, plus Easter designs in spring. Skin-safe products, DBS-checked and insured artists. Book early!
+
+# New services to add
+
+## Birthday party face painting
+Birthday party face painter in London for kids' parties at home, in halls and at venues. Unicorns, superheroes, mermaids, tigers and the birthday child's favourite theme. Around 10 detailed designs per hour, skin-safe paints, fresh sponges for every child and DBS-checked artists.
+
+## Wedding face painting & glitter
+Face painting and glitter for weddings across London. Elegant floral designs, glitter and gem accents for adult guests, plus a magical kids' corner that keeps little ones happy during the reception. Cosmetic-grade products and a tidy set-up that works quietly alongside your venue.
+
+## Hen party glitter bar
+Glitter bar for hen parties, Galentine's and girls' nights out in London. Face gems, rhinestones and biodegradable, cosmetic-grade glitter, from a subtle crystal accent to a full festival look. We come to your home, venue or restaurant, with a design board so everyone can choose.
+
+## Festival glitter & face gems
+Festival glitter, gold gems and rhinestones for festivals, garden parties and summer events. Bold looks that last all day and look amazing in photos, made with biodegradable, cosmetic-grade glitter. Around 12–20 looks per artist per hour, with more artists for big crowds.
+
+## Football face painting
+Football face painting for clubs, stadiums, open days and end-of-season parties. Club crests, team colours and flags, plus tigers and butterflies for non-fans. Fast with big queues, several artists for large events, £10 million Public Liability Insurance and DBS checks.
+
+## School fair & family fun day face painting
+Face painting and glitter tattoos for school fairs, summer fetes, community events and family fun days across London. Quick designs of about 2 minutes keep queues moving, with up to 15 faces per artist per hour. Insured, DBS-checked artists with risk information for organisers.
+
+## Easter face painting
+Easter face painting and glitter tattoos for parties, egg hunts, school fairs and shopping centres across London. Bunnies, chicks, spring flowers and pastel glitter for kids and adults. Easter weekend books up fast, so get in touch early. Skin-safe products and DBS-checked artists.
+
+## Pride glitter & face paint
+Rainbow face art, glitter and gems for Pride parties, office celebrations and community events in London. From a small rainbow accent to a full glitter look, every design is personalised and applied with skin-safe, cosmetic-grade products. Several artists available for busy events.
+
+## Christmas party entertainment
+Christmas party entertainment for offices, client events and family celebrations in London. A luxury glitter bar with face gems and rhinestones for adults, festive face painting for kids, and a stylish set-up that becomes a talking point. Insured and DBS-checked artists.
