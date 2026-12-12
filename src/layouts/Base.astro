@@ -38,6 +38,7 @@ const trail = (schema.find((s: any) => s['@type'] === 'BreadcrumbList') as any)?
 const cfToken = import.meta.env.PUBLIC_CF_BEACON_TOKEN;
 const gscToken = import.meta.env.PUBLIC_GSC_VERIFICATION;
 // Google Analytics 4 (Simona's property). Loads only on the real domain and only after consent.
+// Cloudflare Web Analytics (cookieless) is injected automatically by Cloudflare Pages; no code needed here.
 const ga4 = import.meta.env.PUBLIC_GA4_ID || 'G-DE8QWBQ556';
 ---
 <!doctype html>
