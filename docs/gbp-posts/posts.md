@@ -1,6 +1,8 @@
 # Google Business Profile posts: Dec 2026 – Jun 2027
 
-12 posts, 2 a month. Each one has a photo in this folder (same number), the text to paste, and a button.
+12 posts, 2 a month. Photos are also in Google Drive: https://drive.google.com/drive/folders/1YaHV-1-5xlInxLVecUCjdFPGjzfEM2x3
+
+ Each one has a photo in this folder (same number), the text to paste, and a button.
 
 **How to post:** Google Business Profile → **Add update** → upload the photo → paste the text → **Add a button** → choose the button type → paste the link → **Post**.
 
@@ -12,7 +14,7 @@ Rules for every post:
 ---
 
 ## 1. Tue 15 Dec 2026 · Christmas parties
-**Photo:** `01-dec-15.jpg` (glitter bar set-up)
+**Photo:** `01-dec-15.jpg` · [Drive](https://drive.google.com/file/d/1dFcelMBWIER8ibq3dBrrPN2IEE8UCHb9/view) (glitter bar set-up)
 
 Christmas party season is here! ✨ Add a little sparkle to your office party or festive celebration with our luxury glitter bar: cosmetic-grade glitter, face gems and rhinestones applied by professional artists, so every guest leaves looking party-ready.
 
@@ -25,7 +27,7 @@ A few December and January dates are still free. Message us to check yours.
 ---
 
 ## 2. Fri 1 Jan 2027 · Book 2027 birthdays
-**Photo:** `02-jan-01.jpg` (mermaid crown)
+**Photo:** `02-jan-01.jpg` · [Drive](https://drive.google.com/file/d/11nGsrad_DzwcNmb3O8hkTLstHQ_GTsfx/view) (mermaid crown)
 
 Happy New Year from Simona's Face Painting! 🎉
 
@@ -38,7 +40,7 @@ We cover London, Surrey and Essex, for parties at home or at your venue.
 ---
 
 ## 3. Fri 15 Jan 2027 · Corporate & brand events
-**Photo:** `03-jan-15.jpg` (branded glitter glow bar stand)
+**Photo:** `03-jan-15.jpg` · [Drive](https://drive.google.com/file/d/14mxH0OMovVrPOJiR6yk4QH9-sWkycidi/view) (branded glitter glow bar stand)
 
 Planning your 2027 events calendar? We provide face painting, glitter bars and glitter tattoos for corporate events across London: staff parties, family fun days, store events, product launches and brand activations.
 
@@ -49,7 +51,7 @@ For brands, we can create custom stencils and a branded glitter station that gue
 ---
 
 ## 4. Mon 1 Feb 2027 · Galentine's & hen parties
-**Photo:** `04-feb-01.jpg` (silver crystal gem look)
+**Photo:** `04-feb-01.jpg` · [Drive](https://drive.google.com/file/d/1Vpjsrp8HGttpSQsGboKqBFZiEF2FMSvf/view) (silver crystal gem look)
 
 Galentine's, hen parties and girls' nights out, made sparkly 💎
 
@@ -62,7 +64,7 @@ We come to your home, venue or restaurant anywhere in London.
 ---
 
 ## 5. Mon 15 Feb 2027 · Half-term & children's parties
-**Photo:** `05-feb-15.jpg` (tiger)
+**Photo:** `05-feb-15.jpg` · [Drive](https://drive.google.com/file/d/1syFv64ugo6qQx8l4JmEpyXFbgB1E-Asg/view) (tiger)
 
 Half-term fun! 🐯 Tigers, superheroes, butterflies, unicorns… our children's face painting brings any party theme to life.
 
@@ -75,7 +77,7 @@ Birthday parties, playdates and family events across London.
 ---
 
 ## 6. Mon 1 Mar 2027 · Glitter tattoos
-**Photo:** `06-mar-01.jpg` (rainbow unicorn glitter tattoo)
+**Photo:** `06-mar-01.jpg` · [Drive](https://drive.google.com/file/d/1yjgrLe-8u7W1cVljVPNDpKWunsmT-Y9W/view) (rainbow unicorn glitter tattoo)
 
 Glitter tattoos: the long-lasting sparkle ✨
 
@@ -88,7 +90,7 @@ Great for children and adults at birthdays, school fairs, festivals and corporat
 ---
 
 ## 7. Mon 15 Mar 2027 · Easter
-**Photo:** `07-mar-15.jpg` (pink bunny & rainbow)
+**Photo:** `07-mar-15.jpg` · [Drive](https://drive.google.com/file/d/14ExYdJ_pvb3yUXtMbg_JBfpQ6jv6AU6H/view) (pink bunny & rainbow)
 
 Easter is on Sunday 28 March 🐰
 
@@ -101,7 +103,7 @@ Easter weekend is one of our busiest, so message us soon to check availability.
 ---
 
 ## 8. Thu 1 Apr 2027 · Brand activations
-**Photo:** `08-apr-01.jpg` (artist at a brand glow bar)
+**Photo:** `08-apr-01.jpg` · [Drive](https://drive.google.com/file/d/1lvE-3N9a87Hia5kBeeGRChAz2ohy1mSW/view) (artist at a brand glow bar)
 
 Launching a product or running a pop-up this spring? A branded glitter bar gives guests something to queue for, wear and share.
 
@@ -112,7 +114,7 @@ We create custom glitter tattoo stencils with your logo or campaign design, set 
 ---
 
 ## 9. Thu 15 Apr 2027 · Weddings
-**Photo:** `09-apr-15.jpg` (pink rose face art)
+**Photo:** `09-apr-15.jpg` · [Drive](https://drive.google.com/file/d/18Bawztbhl8SNuwal8Hn4WijQ2jDa96N-/view) (pink rose face art)
 
 Wedding season is coming 💐
 
@@ -125,7 +127,7 @@ We work quietly and tidily alongside your venue and planner, anywhere in London.
 ---
 
 ## 10. Sat 1 May 2027 · Football & family fun days
-**Photo:** `10-may-01.jpg` (club crest face paint)
+**Photo:** `10-may-01.jpg` · [Drive](https://drive.google.com/file/d/19gvrBf_DAiY21cNkhQgFTsJblKQxNMQ9/view) (club crest face paint)
 
 End-of-season celebrations, club open days and family fun days ⚽
 
@@ -138,7 +140,7 @@ Football clubs, schools and corporate family days across London.
 ---
 
 ## 11. Sat 15 May 2027 · Festival season
-**Photo:** `11-may-15.jpg` (gold gems & glitter)
+**Photo:** `11-may-15.jpg` · [Drive](https://drive.google.com/file/d/1Il-V_KqtfJxJKyt9D8HU98ugL0yJCFMa/view) (gold gems & glitter)
 
 Festival season is here ✨
 
@@ -151,7 +153,7 @@ We bring our glitter bar to festivals, summer parties and corporate summer event
 ---
 
 ## 12. Tue 1 Jun 2027 · Pride
-**Photo:** `12-jun-01.jpg` (rainbow swirl with flowers)
+**Photo:** `12-jun-01.jpg` · [Drive](https://drive.google.com/file/d/1RIFNZBqR7tA_GZR8igljRSqe8UIRA771/view) (rainbow swirl with flowers)
 
 Happy Pride Month! 🌈
 
