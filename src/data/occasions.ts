@@ -281,7 +281,7 @@ export const occasions: Occasion[] = [
     ],
     goodFor: ['Christenings', 'Anniversaries', 'Milestone birthdays', 'Garden parties', 'Family reunions'],
     faqs: [
-      { q: 'Can you paint adults as well as children?', a: 'Yes. [Adults](/services/face-painting-children-adults/) usually choose glitter or elegant face art.' },
+      { q: 'Can you paint adults as well as children?', a: 'Yes. [Adults](/adult-face-painting-london/) usually choose glitter or elegant face art.' },
       { q: 'How much does it cost?', a: 'Private parties start [from £130](/pricing/), including all materials.' },
     ],
     gallery: ['adults', 'kids', 'glitter-bar', 'brand'],
@@ -503,6 +503,34 @@ export const occasions: Occasion[] = [
     ],
     gallery: ['adults', 'glitter-bar', 'kids'],
     waText: "Hello Simona, I would like a quote for our wedding.\nDate: \nVenue: \nNumber of guests: ",
+  },
+  {
+    slug: 'adult-face-painting-london',
+    name: 'Adult face painting',
+    title: 'Adult Face Painting in London',
+    metaTitle: 'Adult Face Painting London | Face Painters for Grown-Up Events',
+    metaDescription: 'Adult face painting in London, Surrey and Essex: elegant florals, festival looks, glitter and gems for parties, weddings, hen dos, Pride, Halloween and corporate events.',
+    lead: 'Elegant face art, glitter and gems for grown-up parties and events.',
+    heroImage: 'adults-389e1af9.jpg',
+    intro: [
+      'Face painting isn’t just for children. Our artists create elegant, wearable face art for adults: delicate florals and pearls, bold festival looks, neon and animal print, rainbow designs for Pride and dramatic looks for Halloween, all matched to your outfit, theme or brand colours.',
+      'We paint adult guests at birthdays, weddings, hen parties, festivals and corporate events across London, Surrey and Essex. Designs take a few minutes each, so a whole group can be painted without long queues, and we can add a [glitter bar](/luxury-glitter-bar/) with face gems and rhinestones for extra sparkle.',
+    ],
+    includes: [
+      { title: 'Designs for grown-ups', text: 'Florals, pearls, fine-line art, festival and neon looks, animal print and themed designs, never “just for kids”.' },
+      { title: 'Professional products', text: 'Cosmetic-grade face paints, biodegradable glitter and skin-safe gems, with a clean kit and fresh sponges for every guest.' },
+      { title: 'Quick for groups', text: 'Around 10 detailed or up to 15 quick designs per artist per hour, with more artists for bigger events.' },
+    ],
+    goodFor: ['Birthday parties', 'Weddings & engagement parties', 'Hen parties & Galentine’s', 'Festivals & summer parties', 'Pride celebrations', 'Halloween parties', 'Corporate events & staff parties'],
+    faqs: [
+      { q: 'How much does adult face painting cost?', a: 'Private bookings start [from £130](/pricing/) and corporate events [from £180](/pricing/) (minimum 2 hours), with all paints, glitter and materials included. [Send us](/contact/) your date, area and number of guests for a quote.' },
+      { q: 'What designs do adults usually choose?', a: 'Elegant eye designs, florals and pearls, festival glitter, neon or animal print, rainbow designs for [Pride](/pride-glitter-face-paint/) and spooky looks for [Halloween](/halloween-face-painting-london/). We bring a design board, and we’re happy to create something to match your theme.' },
+      { q: 'Is the face paint safe for adult skin?', a: 'Yes. We use professional, cosmetic-grade face paints and glitters intended for use on skin, and fresh sponges for every guest. See [insurance, DBS & safety](/insurance-dbs-safety/).' },
+      { q: 'Can you paint children at the same event?', a: 'Of course. Many weddings and family parties book us for both: elegant designs for adults and favourite characters for [children](/services/childrens-face-painting/).' },
+      { q: 'Do you cover Surrey and Essex?', a: 'Yes. We cover all of London plus [Surrey](/face-painter-surrey/) and [Essex](/face-painter-essex/). A small travel fee may apply outside our usual areas.' },
+    ],
+    gallery: ['adults', 'glitter-bar'],
+    waText: "Hello Simona, I would like a quote for adult face painting.\nDate: \nArea / venue: \nNumber of guests: ",
   },
   {
     slug: 'school-fair-face-painting',

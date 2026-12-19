@@ -7,7 +7,7 @@ import { occasions } from '../data/occasions';
 import { byFile, focusStyle } from '../lib/gallery';
 import { breadcrumbSchema } from '../lib/schema';
 const groups = [
-  { title: 'Private events', slugs: ['birthday-party-face-painter-london', 'private-party-face-painting', 'wedding-face-painting', 'festival-glitter-bar', 'hen-party-glitter-bar', 'teen-party-glitter-bar', 'baby-shower-glitter-bar', 'school-fair-face-painting', 'luxury-glitter-bar'] },
+  { title: 'Private events', slugs: ['birthday-party-face-painter-london', 'private-party-face-painting', 'wedding-face-painting', 'adult-face-painting-london', 'festival-glitter-bar', 'hen-party-glitter-bar', 'teen-party-glitter-bar', 'baby-shower-glitter-bar', 'school-fair-face-painting', 'luxury-glitter-bar'] },
   { title: 'Corporate & brand events', slugs: ['corporate-event-face-painting', 'corporate-glitter-bar', 'corporate-party-entertainment', 'family-fun-day-face-painting', 'corporate-summer-party-entertainment', 'corporate-christmas-party-entertainment', 'brand-activation-glitter-bar', 'product-launch-entertainment', 'store-event-face-painting', 'football-face-painting', 'pride-glitter-face-paint'] },
   { title: 'Seasonal & cultural', slugs: ['halloween-face-painting-london', 'halloween-glitter-bar', 'christmas-face-painting-london', 'easter-face-painting', 'eid-diwali-face-painting'] },
 ].map((g) => ({ ...g, items: g.slugs.map((s) => occasions.find((o) => o.slug === s)!).filter(Boolean) }));
