@@ -24,14 +24,14 @@ export const services: Service[] = [
     slug: 'face-painting-children-adults',
     heroImage: 'adults-8b7c9753.jpg',
     name: 'Face Painting for Events',
-    title: 'Face Painting for Events & Adults in London',
-    metaTitle: 'Event & Adult Face Painting London | Weddings, Festivals',
+    title: 'Face Painting for Events in London',
+    metaTitle: 'Event Face Painting London | Weddings, Festivals & Fun Days',
     metaDescription:
       'Face painting for London events of every size: weddings, festivals, corporate family days and adult parties. Multiple artists, skin-safe paints, insured.',
     tagline: 'Elegant face art for weddings, festivals and corporate events, for guests of every age.',
     intro: [
       "Big events need a face painter who is fast, reliable and brilliant with every age group. From wedding guests and festival crowds to staff family days, we paint elegant florals, festival looks and children's favourites, so the queue keeps moving and everyone leaves smiling.",
-      'For larger events we bring multiple artists, can match designs to your brand colours or theme, and can combine face painting with a glitter bar or glitter tattoos. Planning a child’s birthday? See our children’s face painting page.',
+      'For larger events we bring multiple artists, can match designs to your brand colours or theme, and can combine face painting with a glitter bar or glitter tattoos. Looking for grown-up designs? See [adult face painting](/adult-face-painting-london/). Planning a child’s birthday? See our children’s face painting page.',
     ],
     highlights: [
       { title: 'Designs for every guest', text: 'Princesses, superheroes and animals for little ones; festival looks, florals and glamorous eye designs for adults.' },

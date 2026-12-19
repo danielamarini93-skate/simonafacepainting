@@ -146,7 +146,8 @@ const ga4 = import.meta.env.PUBLIC_GA4_ID || 'G-DE8QWBQ556';
             var s = document.createElement('script'); s.async = true; s.src = 'https://www.googletagmanager.com/gtag/js?id=' + ga4; document.head.appendChild(s);
             window.dataLayer = window.dataLayer || []; window.gtag = function () { dataLayer.push(arguments); };
             gtag('js', new Date()); gtag('config', ga4);
-            document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('[data-track], a[href^="tel:"], a[href^="mailto:"]'); if (a) gtag('event', 'generate_lead', { method: a.dataset.track || (a.href.indexOf('tel:') === 0 ? 'phone' : 'email'), page_path: location.pathname }); });
+            document.addEventListener('click', function (e) { var a = e.target.closest && e.target.closest('[data-track], a[href^="tel:"], a[href^="mailto:"]'); if (a && a.dataset.track === 'quote') { gtag('event', 'quote_click', { page_path: location.pathname }); return; }
+              if (a) gtag('event', 'generate_lead', { method: a.dataset.track || (a.href.indexOf('tel:') === 0 ? 'phone' : 'email'), page_path: location.pathname }); });
             // Count sent forms on the thank-you page: the submit event is often lost when the page navigates away.
             if (location.pathname === '/thanks/') gtag('event', 'generate_lead', { method: 'form' });
           }

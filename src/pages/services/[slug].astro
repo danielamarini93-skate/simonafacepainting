@@ -1,4 +1,5 @@
 ---
+import { linkify } from '../../lib/links';
 import Base from '../../layouts/Base.astro';
 import PageHero from '../../components/PageHero.astro';
 import GalleryGrid from '../../components/GalleryGrid.astro';
@@ -36,7 +37,7 @@ const crumbs = [{ name: 'Services', path: '/services/' }, { name: s.name, path }
   <section class="section">
     <div class="wrap split">
       <div class="prose" data-reveal>
-        {s.intro.map((p, i) => <p class={i === 0 ? 'lead strong' : ''}>{p}</p>)}
+        {s.intro.map((p, i) => <p class={i === 0 ? 'lead strong' : ''} set:html={linkify(p)} />)}
         {s.sections?.map((sec) => (<><h2>{sec.heading}</h2>{sec.text.map((t) => <p>{t}</p>)}</>))}
       </div>
       <aside class="card ideal" data-reveal>

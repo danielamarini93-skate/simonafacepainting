@@ -8,7 +8,8 @@ import Reviews from '../components/Reviews.astro';
 import Icon from '../components/Icon.astro';
 import { pricing, getFaqs } from '../data/content';
 import { faqSchema, breadcrumbSchema } from '../lib/schema';
-const faqs = getFaqs(['cost', 'minimum-booking', 'faces-per-hour', 'planning', 'packages', 'setup', 'areas']);
+import { site, whatsappUrl } from '../lib/site';
+const faqs = getFaqs(['cost', 'glitter-price', 'minimum-booking', 'planning', 'faces-per-hour', 'packages', 'monetised', 'travel', 'setup']);
 const included = ['Professional face paints, cosmetic glitters & make-up', 'All brushes, sponges & hygiene supplies', 'Design boards for guests to choose from', 'Friendly, DBS-checked & insured artist', 'Set-up and pack-down (not counted in your booked time)'];
 ---
 <Base title="How Much Does a Face Painter Cost? | London Prices from £130" description="Face painter prices and hire costs in London: private parties from £130, corporate events from £180 (minimum 2 hours). All paints, glitter and materials included. Get a free quote." schema={[faqSchema(faqs), breadcrumbSchema([{ name: 'Pricing', path: '/pricing/' }])]} heroCta ownTopCta>
@@ -30,6 +31,26 @@ const included = ['Professional face paints, cosmetic glitters & make-up', 'All 
       </ul>
       <p class="center tailored"><strong>Every event is different.</strong> We offer tailored packages depending on the number of guests, event duration, services and number of artists required.</p>
       <p class="center muted note">Glitter bar, glitter tattoos, extra artists and themed packages are quoted per event. A small travel fee may apply outside our usual areas.</p>
+
+      <div class="quote-box" data-reveal>
+        <div>
+          <p class="eyebrow">Free, no-obligation quote</p>
+          <h2>Get your exact price</h2>
+          <p class="muted">Tell us your <strong>date</strong>, <strong>area</strong>, <strong>number of guests</strong> and <strong>how long</strong> you’d like us. Simona will reply with availability and a quote, usually the same day.</p>
+          <p class="drivers-h">What affects the price</p>
+          <ul class="drivers">
+            <li><Icon name="check" /> Length of booking</li>
+            <li><Icon name="check" /> Number of guests & artists</li>
+            <li><Icon name="check" /> Services (face painting, glitter bar, glitter tattoos)</li>
+            <li><Icon name="check" /> Location</li>
+          </ul>
+        </div>
+        <div class="ways">
+          <QuoteButton label="Get a free quote" />
+          <a class="btn btn--ghost" href={whatsappUrl('Hello Simona, I would like a quote.\nDate: \nArea: \nNumber of guests: ')} target="_blank" rel="noopener" data-track="whatsapp"><Icon name="whatsapp" /> WhatsApp</a>
+          <a class="btn btn--ghost" href={site.phoneHref}><Icon name="phone" /> {site.phoneDisplay}</a>
+        </div>
+      </div>
     </div>
   </section>
 
@@ -93,5 +114,14 @@ const included = ['Professional face paints, cosmetic glitters & make-up', 'All 
   .plan .muted { flex: 1; }
   .head { margin-bottom: 36px; }
   .tailored { margin: 36px auto 0; max-width: 62ch; font-size: 1.08rem; }
+  .quote-box { margin-top: 48px; display: grid; gap: 28px; align-items: center; padding: 32px 28px; border-radius: var(--radius-lg); background: var(--paper); border: 1px solid rgba(155,47,217,.55); }
+  .quote-box h2 { margin: 0 0 10px; }
+  .drivers-h { margin: 20px 0 0; font-size: .8rem; letter-spacing: .14em; text-transform: uppercase; color: var(--pink-text); }
+  .drivers { list-style: none; padding: 0; margin: 10px 0 0; display: grid; gap: 8px; }
+  .drivers li { display: flex; gap: 10px; align-items: flex-start; }
+  .drivers :global(svg) { width: 18px; height: 18px; color: var(--pink); flex: none; margin-top: 5px; }
+  .ways { display: grid; gap: 12px; }
+  .ways :global(.btn) { justify-content: center; }
+  @media (min-width: 900px) { .quote-box { grid-template-columns: 1.4fr 1fr; padding: 40px 44px; } }
   .note { margin-top: 16px; max-width: 70ch; margin-inline: auto; }
 </style>

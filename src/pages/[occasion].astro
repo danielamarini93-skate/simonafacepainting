@@ -1,4 +1,5 @@
 ---
+import { linkify } from '../lib/links';
 import Base from '../layouts/Base.astro';
 import PageHero from '../components/PageHero.astro';
 import GalleryGrid from '../components/GalleryGrid.astro';
@@ -33,7 +34,7 @@ const others = occasions.filter((x) => x.slug !== o.slug);
   <section class="section">
     <div class="wrap split">
       <div class="prose" data-reveal>
-        {o.intro.map((p, i) => <p class={i === 0 ? 'lead strong' : ''}>{p}</p>)}
+        {o.intro.map((p, i) => <p class={i === 0 ? 'lead strong' : ''} set:html={linkify(p)} />)}
         <div class="btn-row cta-row"><QuoteButton event={o.name} corporate={o.corporate} /><WaLink message={o.waText} /></div>
       </div>
       <aside class="card" data-reveal>
