@@ -75,7 +75,7 @@ export const services: Service[] = [
     heroImage: 'glitter-bar-642f25d3.jpg',
     name: 'Glitter Bar',
     title: 'Glitter Bar Hire in London',
-    metaTitle: 'Glitter Bar Hire London | Glitter Face Painter for Events',
+    metaTitle: 'Glitter Bar Hire & Glitter Artist London | Events',
     metaDescription:
       'Glitter bar hire in London for weddings, festivals, birthdays and corporate events. Eco-friendly biodegradable glitter applied by professional artists.',
     tagline: 'Instant sparkle and glam: festival glitter for faces, hair and body.',

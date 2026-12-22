@@ -74,7 +74,7 @@ const waText = `Hello Simona, I would like a quote for an event in ${a.name}.\nD
       <div class="prose" data-reveal>
         {sp ? (<>
           <h2>{sp.heading}</h2>
-          {sp.paras.map((t) => <p>{t}</p>)}
+          {sp.paras.map((t) => <p set:html={linkify(t)} />)}
           <h3 class="h3 mt">Popular bookings in {a.name}</h3>
           <ul class="svc-links">
             {bookings.map((b) => <li><a href={b.href}><Icon name="sparkle" /> {b.label}</a></li>)}
