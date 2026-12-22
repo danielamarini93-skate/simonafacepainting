@@ -135,4 +135,54 @@ export const spotlights: Record<string, Spotlight> = {
       { q: 'Do you do festival-style glitter for adults?', a: 'Yes. Our [glitter bar](/services/glitter-bar-kids-adults/) does bold [festival](/festival-glitter-bar/) looks with cosmetic-grade, [biodegradable glitter](/insurance-dbs-safety/) and gems, applied in a few minutes per guest.' },
     ],
   },
+  brentwood: {
+    metaTitle: 'Face Painters Brentwood | Parties, Glitter & Events',
+    metaDescription: 'Face painters and glitter bar hire in Brentwood, Shenfield, Hutton and Ingatestone for birthdays, school fairs, hen parties and events. From £130, DBS checked.',
+    h1: 'Face Painters in Brentwood',
+    heading: 'Birthday parties, glitter nights and school fairs in Brentwood',
+    paras: [
+      'We bring professional face painting, glitter tattoos and our glitter bar to Brentwood and the villages around it: Shenfield, Hutton, Ingatestone, Warley, Pilgrims Hatch and Doddinghurst. Families book us for children’s birthday parties at home or in village and church halls, and schools and PTAs book us for summer fairs and Christmas fairs.',
+      'For adults, the glitter bar is a favourite for birthdays, hen parties and nights out in Brentwood: face gems, rhinestones and biodegradable, cosmetic-grade glitter applied in a few minutes per guest. We also paint at garden parties and outdoor events near Weald and Thorndon Country Parks.',
+      'Brentwood is just outside London, so a small travel fee may apply for some locations; we include it in your quote so there are no surprises.',
+    ],
+    venues: ['Private homes and gardens', 'Village and church halls', 'Schools and PTA fairs', 'Restaurants and bars', 'Country park events', 'Sports and social clubs'],
+    bookings: ['/birthday-party-face-painter-london/', '/hen-party-glitter-bar/', '/school-fair-face-painting/', '/luxury-glitter-bar/', '/adult-face-painting-london/', '/christmas-face-painting-london/'],
+    faqs: [
+      { q: 'Do you do glitter for hen parties and nights out in Brentwood?', a: 'Yes. Our [hen party glitter bar](/hen-party-glitter-bar/) comes to your home, venue or restaurant in Brentwood, with face gems, rhinestones and biodegradable glitter for every guest.' },
+      { q: 'Can you come to a school fair in Shenfield or Hutton?', a: 'Yes. For [school fairs](/school-fair-face-painting/) we can do quick designs of about 2 minutes to keep queues moving, and bring more than one artist for busy events.' },
+    ],
+  },
+  chelmsford: {
+    metaTitle: 'Face Painters Chelmsford | Parties, Festivals & Glitter',
+    metaDescription: 'Face painters and glitter bar hire in Chelmsford, Great Baddow, Springfield and Writtle for birthdays, summer fairs, festivals and corporate events. DBS checked.',
+    h1: 'Face Painters in Chelmsford',
+    heading: 'Birthdays, summer fairs and festival glitter in Chelmsford',
+    paras: [
+      'We bring face painting, glitter tattoos and our glitter bar to Chelmsford and the surrounding villages, including Great Baddow, Springfield, Writtle, Broomfield, Chelmer Village, Danbury and Galleywood. Families book us for children’s birthday parties at home or in community halls, and schools and community groups book us for summer and Christmas fairs.',
+      'In summer, our festival glitter and face gems suit outdoor events and fun days in places like Hylands Park, Central Park and Admirals Park. We can bring several artists for busy events, and our insurance and DBS details are ready for organisers.',
+      'Chelmsford is outside London, so a small travel fee may apply; we include it in your quote.',
+    ],
+    venues: ['Private homes and gardens', 'Community and village halls', 'Schools and PTA fairs', 'Parks and outdoor events', 'Offices and business parks', 'Restaurants and bars'],
+    bookings: ['/birthday-party-face-painter-london/', '/festival-glitter-bar/', '/school-fair-face-painting/', '/family-fun-day-face-painting/', '/corporate-event-face-painting/', '/adult-face-painting-london/'],
+    faqs: [
+      { q: 'Can you paint at an outdoor summer event in Chelmsford?', a: 'Yes. We work at [festivals](/festival-glitter-bar/) and [family fun days](/family-fun-day-face-painting/) outdoors. Please plan a shaded or covered spot, or ask us to bring a gazebo.' },
+      { q: 'How many children can you paint at a Chelmsford school fair?', a: 'Around 10 detailed designs or up to 15 quick designs [per artist, per hour](/pricing/). For bigger [school fairs](/school-fair-face-painting/) we can bring more artists.' },
+    ],
+  },
+  surrey: {
+    metaTitle: 'Face Painter Surrey | Weddings, Hen Parties & Glitter',
+    metaDescription: 'Face painting and glitter bars across Surrey: weddings, hen parties, garden parties and corporate family days in Guildford, Woking, Epsom, Esher and Weybridge.',
+    h1: 'Face Painter in Surrey',
+    heading: 'Weddings, hen parties and garden parties across Surrey',
+    paras: [
+      'We bring face painting, glitter tattoos and our glitter bar across Surrey, from Weybridge, Esher, Cobham and Walton-on-Thames to Guildford, Woking, Epsom, Reigate and Dorking. Garden parties, weddings and children’s birthdays at home are popular bookings, along with corporate family days.',
+      'For adults, our [hen party glitter bar](/hen-party-glitter-bar/) and [adult face painting](/adult-face-painting-london/) bring face gems, rhinestones, florals and festival looks to hen dos, birthdays and summer parties, at your home, venue or Airbnb.',
+      'Surrey is outside London, so a small travel fee may apply for some locations; we include it in your quote.',
+    ],
+    venues: ['Private homes and gardens', 'Wedding venues and marquees', 'Hotels and Airbnbs', 'Village halls and schools', 'Golf and country clubs', 'Corporate campuses'],
+    bookings: ['/hen-party-glitter-bar/', '/wedding-face-painting/', '/adult-face-painting-london/', '/birthday-party-face-painter-london/', '/festival-glitter-bar/', '/family-fun-day-face-painting/'],
+    faqs: [
+      { q: 'Do you do hen party glitter in Surrey?', a: 'Yes. Our [hen party glitter bar](/hen-party-glitter-bar/) comes to homes, venues and Airbnbs across Surrey, with face gems, rhinestones and biodegradable, cosmetic-grade glitter.' },
+    ],
+  },
 };
